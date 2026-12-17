@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <title>Border Control 2048</title>
+  <desc>A warm beam of light from a shelter gate inside a hexagonal seal.</desc>
   <defs>
     <linearGradient id="rim" x1="0.22" y1="0" x2=".58" y2="1">
       <stop stop-color="#fff1bd"/><stop offset=".22" stop-color="#ffbe55"/><stop offset=".75" stop-color="#e2762d"/><stop offset="1" stop-color="#aa411c"/>

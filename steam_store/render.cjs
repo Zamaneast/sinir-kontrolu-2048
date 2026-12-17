@@ -1,7 +1,8 @@
 // Offline art export. Only the authoring tool needs Node and a Chromium browser.
 // Nothing in this file is loaded by the game.
-// node steam_store/render.cjs          — original four capsules and application icons
+// node steam_store/render.cjs          — all store images and Windows icons
 // node steam_store/render.cjs --extra  — library hero, logo, vertical capsule and page background
+// node steam_store/render.cjs --icons  — Steam client and shortcut icons only
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
@@ -9,6 +10,7 @@ const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { spawnSync } = require("node:child_process");
 const assert = require("node:assert/strict");
+const { checkPng, checkJpeg } = require("../scripts/check-image.cjs");
 
 const root = path.dirname(__dirname);
 const read = file => fs.readFileSync(path.join(root, file), "utf8").trim();
@@ -208,13 +210,32 @@ function extraLayouts() {
   ];
 }
 
+// Render the badge at four times the final resolution. JPEG needs an opaque
+// background while the shortcut keeps the original icon's transparent corners.
+function steamIcons() {
+  const badge = icon.replace(/width="256" height="256"/, 'width="1024" height="1024"');
+  const client = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288" width="736" height="736">
+    <defs>
+      <radialGradient id="matte" cx=".48" cy=".3" r=".78">
+        <stop stop-color="#425955"/><stop offset=".68" stop-color="#1b3032"/><stop offset="1" stop-color="#0d1a20"/>
+      </radialGradient>
+    </defs>
+    <rect width="288" height="288" fill="url(#matte)"/>
+    <g transform="translate(16 16)">${icon}</g>
+  </svg>`;
+  return [
+    {file:"client_icon_184x184.jpg",w:184,h:184,svg:client,jpeg:true},
+    {file:"shortcut_icon_128x128.png",w:128,h:128,svg:badge}
+  ];
+}
+
 // One private headless render pass for all sizes. Downsample the artwork,
 // then add stable monochrome print grain at the final resolution.
 function rasterize() {
   const results=[];
   for (const image of document.images) {
     if (!image.naturalWidth) throw Error("SVG load failed");
-    const {w,h,art}=image.dataset;
+    const {w,h,art,jpeg}=image.dataset;
     const canvas=document.createElement("canvas");
     canvas.width=+w;
     canvas.height=+h;
@@ -235,7 +256,8 @@ function rasterize() {
       }
       ctx.putImageData(pixels,0,0);
     }
-    results.push(canvas.toDataURL("image/png").split(",")[1]);
+    const url=jpeg ? canvas.toDataURL("image/jpeg",.98) : canvas.toDataURL("image/png");
+    results.push(url.split(",")[1]);
   }
   document.body.textContent=JSON.stringify(results);
 }
@@ -247,8 +269,8 @@ function render(images) {
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome","/usr/bin/google-chrome","/usr/bin/chromium"
   ].find(p=>p && fs.existsSync(p));
   assert(browser,"Set CHROME_PATH to a local Chrome/Edge executable.");
-  const markup=images.map(({svg,w,h,art})=>
-    `<img data-w="${w}" data-h="${h}" data-art="${art?'yes':''}" src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}">`
+  const markup=images.map(({svg,w,h,art,jpeg})=>
+    `<img data-w="${w}" data-h="${h}" data-art="${art?'yes':''}" data-jpeg="${jpeg?'yes':''}" src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}">`
   ).join("");
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),"border-art-"));
   try {
@@ -263,9 +285,9 @@ function render(images) {
     const buffers=JSON.parse(matches[1]).map(b=>Buffer.from(b,"base64"));
     assert.equal(buffers.length,images.length);
     for(const [i,b] of buffers.entries()){
-      assert.equal(b.toString("hex",0,8),"89504e470d0a1a0a");
-      assert.equal(b.readUInt32BE(16),images[i].w);
-      assert.equal(b.readUInt32BE(20),images[i].h);
+      const { file, w, h, jpeg } = images[i];
+      if (jpeg) checkJpeg(b, w, h);
+      else checkPng(b, w, h, file === "library_logo_1280x720.png");
     }
     return buffers;
   } finally {
@@ -292,24 +314,26 @@ function ico(pngs) {
   return Buffer.concat([directory,...pngs]);
 }
 
-if (process.argv.includes("--extra")) {
-  const art=extraLayouts();
-  const buffers=render(art);
-  fs.mkdirSync(path.join(__dirname,"capsules"),{recursive:true});
-  for(const [i, {file}] of art.entries()) {
-    fs.writeFileSync(path.join(__dirname,"capsules",file),buffers[i]);
-    console.log(file);
-  }
-} else {
-  const art=layouts.map(l=>({svg:compose(l),w:l.w,h:l.h,art:true}));
-  const buffers=render(art.concat(sizes.map(n=>({svg:icon,w:n,h:n}))));
-  fs.mkdirSync(path.join(__dirname,"capsules"),{recursive:true});
-  for (const {type,w,h} of layouts) {
-    const file=`${type}_capsule_${w}x${h}.png`;
-    fs.writeFileSync(path.join(__dirname,"capsules",file),buffers.shift());
-    console.log(file);
-  }
-  fs.writeFileSync(path.join(root,"desktop/icon.png"),buffers.at(-1));
-  fs.writeFileSync(path.join(root,"desktop/icon.ico"),ico(buffers));
+function writeAsset(file, bytes) {
+  const dest=path.join(root,file);
+  if(!fs.existsSync(dest) || !fs.readFileSync(dest).equals(bytes)) fs.writeFileSync(dest,bytes);
+  console.log(file);
+}
+
+const options=process.argv.slice(2);
+assert(options.every(s=>s==="--extra" || s==="--icons"),"Usage: node steam_store/render.cjs [--icons] [--extra]");
+const all=options.length===0;
+const art=all ? layouts.map(l=>({
+  svg:compose(l),w:l.w,h:l.h,art:true,file:`${l.type}_capsule_${l.w}x${l.h}.png`
+})) : [];
+if(all || options.includes("--extra")) art.push(...extraLayouts());
+if(all || options.includes("--icons")) art.push(...steamIcons());
+const windows=all ? sizes.map(n=>({svg:icon,w:n,h:n})) : [];
+const buffers=render([...art,...windows]);
+fs.mkdirSync(path.join(__dirname,"capsules"),{recursive:true});
+for (const [i, {file}] of art.entries()) writeAsset("steam_store/capsules/"+file,buffers[i]);
+if (all) {
+  writeAsset("desktop/icon.png",buffers.at(-1));
+  writeAsset("desktop/icon.ico",ico(buffers.slice(art.length)));
   console.log("icon.ico",sizes);
 }

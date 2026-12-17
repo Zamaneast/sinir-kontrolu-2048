@@ -1,14 +1,18 @@
 # Sınır Kontrolü: 2048 · Yayın kontrol listesi
 
-**v0.6.0 · Windows x64**
+**v0.7.0 · Windows x64**
 
 Her kutuyu ilgili testi veya işlemi tamamladığında işaretle.
 
-## 1. Windows paketini düşük donanımda dene
+Kaynak klasöründe Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Denetimin çıkış kodu 0 olmalı. Windows iş akışı da bu kontrolü paketlemeden önce yapar.
 
-- [ ] [GitHub Actions](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) içinde hedef sürümün son başarılı çalışmasını aç. **Artifacts** bölümünden `Border-Control-2048-0.6.0-Windows-x64.zip` arşivini indir. Arşivi çıkar ve `Border Control 2048.exe` dosyasını çalıştır.
-- [ ] Düşük donanımlı Windows 10 ve 11 x64 bilgisayarlarda 720p ve 1080p dene. Açılış süresini, en yüksek RAM ve disk kullanımını kaydet. [Sistem gereksinimleri tahminlerini](STEAM_LISTING.md) ölçümlere göre düzelt.
-- [ ] Üç günü oyna. Tarama, iki damga, kredi kesintisi, rapor ve finali doğrula. Türkçe ve İngilizce arasında geçiş yap. Esc, tam ekran, ses, kapatıp kayıttan devam ve sıfırlamayı dene.
+## 1. Düşük donanımlı Windows 10 ve 11 x64 cihazlarında beş kontrol
+
+- [ ] **Dosyayı doğrula.** [GitHub Actions](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) içindeki başarılı sürümden `Border-Control-2048-0.7.0-Windows-x64.zip` arşivini indir ve çıkar. PowerShell'de `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Border Control 2048.exe'` sonucunu aynı çalışmanın **Smoke test** adımındaki EXE özetiyle karşılaştır. Eşleşmezse dur.
+- [ ] **İlk açılışı dene.** Paket imzasız. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) uyarısı çıkarsa metni ve sürümü kaydet. Uyarıyı atlama veya korumayı kapatma. Engellenen cihazda testi durdur ve imzalı paketle yeniden dene.
+- [ ] **Performansı ölç.** İşletim sistemi, işlemci, grafik birimi ve RAM'i kaydet. 1280 × 720 ve 1920 × 1080'de soğuk açılış süresini, en yüksek bellek ve disk kullanımını ölç. [Gereksinim tahminlerini](STEAM_LISTING.md) gerçek sonuçlarla güncelle.
+- [ ] **Bir vardiyayı tamamla.** Üç günde 18 başvuru, tarama, iki damga ve günlük 20 kredi giderini doğrula. Hatasız oynadığında 40, 80 ve 120 kredi ile Örnek Memur rütbesini bekle. Türkçe ve İngilizce metinleri, sesi, Esc ve tam ekranı dene.
+- [ ] **Kaydı geri yükle.** İkinci bir vardiyada bir karardan sonra uygulamayı kapatıp aç. Devam Et ile sıradaki belgeyi, bakiyeyi ve dil tercihini kontrol et. Sıfırla ile ilk güne dön. İlk gün iki yanlış ve dört doğru kararla −10 kredi, iflas ve yeniden başlatmayı doğrula.
 
 ## 2. Beş gerçek ses kaydını ekle ve yeniden paketle
 
@@ -33,10 +37,11 @@ Her kutuyu ilgili testi veya işlemi tamamladığında işaretle.
   - `library_hero_3840x1240.png`
   - `library_logo_1280x720.png`
   - `page_background_1438x810.png` (isteğe bağlı)
-- [ ] Kütüphane başlığı için 920 × 430 başlık görselini, kısayol için `desktop/icon.png` dosyasını önizle. Uygulama simgesini 184 × 184 JPG olarak ayrıca hazırla.
+- [x] Uygulama simgesi [184 × 184 JPG](capsules/client_icon_184x184.jpg) ve ek kısayol simgesi [128 × 128 PNG](capsules/shortcut_icon_128x128.png) hazır.
+- [ ] [Steamworks simge alanlarında](https://partner.steamgames.com/doc/store/assets/community) uygulama için 184 × 184 JPG, kısayol için [256 × 256 PNG](../desktop/icon.png) kullan. Kütüphane başlığını 920 × 430 boyutunda önizle.
 - [ ] [Kayıt rehberine](trailer/README.md) göre 39 saniyelik İngilizce MP4 dosyasını indir. İki damgayı, düşük ve yüksek doz seslerini ve finali kontrol et.
 - [ ] [En az beş gerçek oyun görüntüsü](https://partner.steamgames.com/doc/store/assets/standard) yükle. 1920 × 1080 boyutundaki altı sahneyi son sürümle karşılaştır ve Türkçe ile İngilizce karşılıklarını eşleştir. [Oynanış fragmanını](https://partner.steamgames.com/doc/store/trailer) yükle, **Gameplay** olarak işaretle ve işlenince mağazada görünür olduğunu doğrula.
-- [ ] [İçerik anketinde](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) genel içerik, yetişkin içeriği ve üretken yapay zekâ bölümlerini eksiksiz yanıtla. Oyuncuya sunulan görseller, metinler, çeviriler ve seslerde kullanılan üretim yöntemlerini doğru beyan et.
+- [ ] [İnceleme ve lisans notlarını](COMPLIANCE_NOTES.md) son yapıyla karşılaştır. [İçerik anketinde](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) genel içerik, yetişkin içeriği ve üretken yapay zekâ bölümlerini eksiksiz yanıtla.
 - [ ] **Store Presence** listesini tamamlayıp mağaza sayfasını incelemeye gönder. Onaydan sonra [Yakında sayfasını](https://partner.steamgames.com/doc/store/coming_soon) çıkıştan önce en az **iki hafta** herkese açık tut.
 
 ## 5. SteamPipe yüklemesini ve son kontrolü yap

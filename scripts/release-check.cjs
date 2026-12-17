@@ -1,0 +1,98 @@
+"use strict";
+// Read-only release checks. Run from any directory with Node.js 24.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { checkPng, checkJpeg } = require("./check-image.cjs");
+
+const root = path.resolve(__dirname, "..");
+const workflow = ".github/workflows/build-windows.yml";
+const checklist = "steam_store/LAUNCH_CHECKLIST.md";
+const images = [
+  "header_capsule_920x430.png", "small_capsule_462x174.png",
+  "main_capsule_1232x706.png", "library_capsule_600x900.png",
+  "vertical_capsule_748x896.png", "library_hero_3840x1240.png",
+  "library_logo_1280x720.png", "page_background_1438x810.png",
+  "client_icon_184x184.jpg", "shortcut_icon_128x128.png"
+];
+const required = [
+  "index.html", "style.css", "game.js", "README.md", workflow, checklist,
+  "audio/manifest.js", "audio/prepare.cjs", "desktop/icon.ico", "desktop/icon.svg",
+  "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md",
+  "steam_store/steampipe/app_build.vdf", "steam_store/steampipe/depot_build_win64.vdf"
+];
+
+function read(file) {
+  const full = path.join(root, file);
+  const stat = fs.lstatSync(full, { throwIfNoEntry: false });
+  assert(stat?.isFile() && stat.size, file + " yok veya boş");
+  return fs.readFileSync(full);
+}
+const text = file => read(file).toString("utf8").replaceAll("\r\n", "\n");
+
+function checkVersion() {
+  const html = text("index.html");
+  const version = html.match(/<small class="build">v(\d+\.\d+\.\d+)<\/small>/)?.[1];
+  assert(version, "index.html içinde sürüm yok");
+  const tag = "v" + version;
+  const artifact = "Border-Control-2048-" + version + "-Windows-x64";
+  const { GITHUB_REF_TYPE, GITHUB_REF_NAME, GITHUB_REF } = process.env;
+  const gitTag = GITHUB_REF_TYPE === "tag" ? GITHUB_REF_NAME : GITHUB_REF?.match(/^refs\/tags\/(.+)$/)?.[1];
+  if (gitTag) assert(gitTag === tag, "Git etiketi " + gitTag + " ile " + tag + " uyuşmuyor");
+  for (const url of ["style.css", "audio/manifest.js", "game.js"]) {
+    assert(html.includes('"' + url + '?v=' + version + '"'), "index.html içinde " + url + " sürümü " + version + " olmalı");
+  }
+  for (const file of ["README.md", checklist]) {
+    const doc = text(file);
+    assert(doc.includes("**" + tag) && doc.includes(artifact) &&
+      doc.match(/\bv\d+\.\d+\.\d+\b/g).every(item => item === tag),
+      file + " içindeki yayın ve Windows arşivi " + tag + " ile eşleşmeli");
+  }
+  const win = text(workflow);
+  const pattern = "^" + version.replaceAll(".", "\\.") + "(?:\\.\\d+)?$";
+  for (const field of ['"version": "' + version + '"', 'app.getVersion() !== "' + version + '"',
+    "name: " + artifact, "ProductVersion -notmatch '" + pattern + "'", "FileVersion -notmatch '" + pattern + "'"]) {
+    assert(win.includes(field), workflow + " sürüm alanı eksik veya hatalı — " + field);
+  }
+  return tag;
+}
+
+function checkManifest() {
+  // Comparing to a fresh, in-memory rendering also detects stale or missing MP3s,
+  // unknown keys, invalid base64 and any extra JS without running the submitted code.
+  const { generateManifest } = require("../audio/prepare.cjs");
+  const { output, count } = generateManifest(message => { throw Error(message); });
+  assert(text("audio/manifest.js") === output,
+    "audio/manifest.js kaynaklarla eşleşmiyor. MP3 dosyalarını kontrol et ve node audio/prepare.cjs çalıştır.");
+  return count;
+}
+
+function main() {
+  for (const file of required) read(file);
+  const tag = checkVersion();
+  console.log("OK", tag, "·", required.length, "dosya · web, belgeler ve Windows sürümü");
+  const sounds = checkManifest();
+  console.log("OK audio/manifest.js ·", sounds, "MP3 · Web Audio yedeği");
+  checkPng(read("desktop/icon.png"), 256, 256, true);
+  console.log("OK desktop/icon.png · 256×256");
+  for (const name of images) {
+    const [, w, h] = name.match(/_(\d+)x(\d+)\./);
+    const data = read("steam_store/capsules/" + name);
+    const alpha = name.startsWith("library_logo_") || name.startsWith("shortcut_icon_");
+    try {
+      if (name.endsWith(".jpg")) checkJpeg(data, +w, +h);
+      else checkPng(data, +w, +h, alpha);
+    } catch (error) {
+      throw Error(name + " — " + error.message);
+    }
+    console.log("OK", name, alpha ? "· saydamlık doğrulandı" : "");
+  }
+  console.log(tag, "yayın denetimi tamamlandı ·", images.length, "Steam görseli");
+}
+
+try {
+  main();
+} catch (error) {
+  console.error("Yayın denetimi başarısız —", error.message);
+  process.exitCode = 1;
+}

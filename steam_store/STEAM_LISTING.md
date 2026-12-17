@@ -56,7 +56,7 @@ In this 2D single-player sim, everything you need fits on one screen. Play with 
 
 ---
 
-## Ekip içi hazırlık notları · v0.6.0
+## Ekip içi hazırlık notları · v0.7.0
 
 Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir. Yüklemeleri ve Windows testlerini [yayın kontrol listesinden](LAUNCH_CHECKLIST.md) takip edin.
 
@@ -94,8 +94,10 @@ Dağıtılacak Windows paketinde soğuk açılışı, geçici dosyalar dahil en 
 | [Library Header Capsule](capsules/header_capsule_920x430.png) | 920 × 430 | Mağaza başlığını kullan. Son oynananlar görünümünde koyu zeminde logo kontrastını denetle. |
 | [Library Hero](capsules/library_hero_3840x1240.png) | 3840 × 1240 PNG | Yazısız panorama. Işıklı giriş ortada, masa sağda. |
 | [Library Logo](capsules/library_logo_1280x720.png) | 1280 × 720 şeffaf PNG | Bağımsız İngilizce oyun logosunu panoramanın karanlık sol alt köşesinde önizle. |
-| [Shortcut Icon](../desktop/icon.png) | 256 × 256 ICO veya PNG | Altıgen sığınak mührü ve kapı ışığı. [Windows simgesi](../desktop/icon.ico) yedi çözünürlük içerir. |
-| App Icon | 184 × 184 JPG | Aynı simgeyi koyu, opak zemine al. Küçük önizlemede ince çizgileri sadeleştir. |
+| [Shortcut Icon](../desktop/icon.png) | 256 × 256 PNG | **Hazır.** Steam'e bu boyutu yükle. [Windows simgesi](../desktop/icon.ico) yedi çözünürlük içerir. |
+| [App Icon](capsules/client_icon_184x184.jpg) | 184 × 184 JPG | **Hazır.** Koyu zemin üzerinde sığınak mührü ve giriş ışığı. |
+
+[Ek kısayol simgesi](capsules/shortcut_icon_128x128.png) **hazır**. 128 × 128 PNG küçük önizlemeler içindir. [Steamworks kısayol alanı](https://partner.steamgames.com/doc/store/assets/community) için tabloda bağlantısı verilen 256 × 256 PNG'yi kullan. Gönderim öncesinde [içerik ve lisans notlarını](COMPLIANCE_NOTES.md) gözden geçir.
 
 [İsteğe bağlı mağaza arka planı](capsules/page_background_1438x810.png) 1438 × 810 boyutundadır. Etkinlik veya duyuru yayımlanırsa ayrıca gereken Event Cover (800 × 450) için o duyuruyla ilgili oyun sahnesini seçin.
 

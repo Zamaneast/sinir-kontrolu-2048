@@ -1,6 +1,6 @@
 # Border Control: 2048 · İngilizce oynanış fragmanı
 
-**v0.6.0** · 39 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
+**v0.7.0** · 39 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
 
 [Fragman kayıtlarını aç](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml). İlgili etiketin başarılı çalışmasında **Artifacts → Border-Control-2048-Trailer-1080p** seçeneğiyle arşivi indir. GitHub oturumu gerekebilir. MP4 dosyası Git geçmişine, tarayıcı oyununa veya Windows uygulamasına eklenmez.
 
@@ -10,7 +10,7 @@
 
 **Yerelde.** Yalnızca fragman üretimi için Node.js 24, kurulu Google Chrome, Playwright Core ve `libx264` ile AAC destekli FFmpeg gerekir. FFmpeg sistem yolunda yoksa `FFMPEG_PATH` ile çalıştırılabilir dosyayı belirt. Oyunu çalıştırmak için bunlar gerekmez.
 
-PowerShell'de temiz v0.6.0 kaynak klasöründen aşağıdaki komutları çalıştır. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
+PowerShell'de temiz v0.7.0 kaynak klasöründen aşağıdaki komutları çalıştır. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
 
 ```powershell
 $tools = Join-Path $env:TEMP 'border-2048-video-tools'
@@ -36,7 +36,7 @@ node steam_store/record_trailer.cjs
 
 Betik 18 başvurunun tamamını fare ve klavyeyle oynar. Kesilen bölümlerin sesi de atılır. Menü, belgeler, sayaçlar ve sonuçlar oyundan gelir. Chrome ekran görüntülerinde sistem imleci bulunmadığından kayıt katmanı fare konumunda bir ok gösterir. Oyun saati ve animasyonlar kare kare ilerletilir. Durağan anlarda aynı kare korunur. Kâğıdın rastgele açısı ve oyun seslerinin doğal çeşitliliği çekimler arasında değişebilir.
 
-Fragman oyunun Web Audio örneklerini zamanlarıyla toplar. Harici müzik kullanılmaz. Bu sürüm, lisanslı kayıtların yanlışlıkla fragmana eklenmesini önlemek için dolu bir `audio/manifest.js` ile çalışmayı durdurur. Orijinal sesler için v0.6.0 etiketinin temiz bir kopyasını kullan.
+Fragman oyunun Web Audio örneklerini zamanlarıyla toplar. Harici müzik kullanılmaz. Bu sürüm, lisanslı kayıtların yanlışlıkla fragmana eklenmesini önlemek için dolu bir `audio/manifest.js` ile çalışmayı durdurur. Orijinal sesler için v0.7.0 etiketinin temiz bir kopyasını kullan.
 
 ## Teslim kontrolü
 

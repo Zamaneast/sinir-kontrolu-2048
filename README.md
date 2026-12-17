@@ -2,7 +2,7 @@
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v0.6.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+**v0.7.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
 
 ## English quick start
 
@@ -73,8 +73,8 @@ v0.3 kaydı aynı adreste doğrudan okunur. Bu kayıt yoksa v0.2 kaydı ilk aç�
 ## Windows x64 sürümünü indirme
 
 1. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) sayfasını GitHub oturumun açıkken ziyaret et.
-2. Yeşil işaretli v0.6.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.6.0-Windows-x64** bağlantısına tıkla.
-3. İnen ZIP'i çıkarıp `Border Control 2048.exe` dosyasını çalıştır. Kurulum gerekmez. Uygulama kod imzası taşımadığı için Windows yayıncı uyarısı gösterebilir.
+2. Yeşil işaretli v0.7.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.7.0-Windows-x64** bağlantısına tıkla.
+3. ZIP'i çıkar. Uygulama imzasızdır. [Dosya doğrulama ve SmartScreen adımlarını](steam_store/LAUNCH_CHECKLIST.md) izle. `Border Control 2048.exe` kurulum gerektirmez.
 
 Yeni derleme başlatmak için depoya yazma yetkisiyle aynı iş akışında **Run workflow → main → Run workflow** seç. `v` ile başlayan bir Git etiketi gönderildiğinde de derleme otomatik başlar. Süresi dolmuş bir indirme için yeni bir çalışma gerekir.
 
@@ -90,14 +90,15 @@ Electron paketi GitHub'ın Windows makinesinde oluşturulur. İş akışı önce
 
 Görseller hazır olarak gelir. Yeniden üretmek için proje kökünde Node.js ve Chrome veya Edge kullan. Tarayıcı farklı bir konumdaysa `CHROME_PATH` ortam değişkeniyle yolunu belirt.
 
-- `node steam_store/render.cjs` ilk dört PNG'yi ve Windows simgelerini yeniler.
+- `node steam_store/render.cjs` tüm mağaza görsellerini ve Windows simgelerini yeniler.
 - `node steam_store/render.cjs --extra` dikey kapsülü, panoramayı, şeffaf logoyu ve mağaza arka planını yeniler.
+- `node steam_store/render.cjs --icons` yalnızca [184 × 184 uygulama simgesini](steam_store/capsules/client_icon_184x184.jpg) ve [128 × 128 ek kısayol simgesini](steam_store/capsules/shortcut_icon_128x128.png) üretir. Steam kısayolu için [256 × 256 PNG](desktop/icon.png) hazır.
 
 Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfleri `steam_store/desk.svg` ile birleştirir. Oyun çalışırken mağaza görselleri yüklenmez.
 
 ## Fragman ve SteamPipe
 
-[Record gameplay trailer](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml) bölümünde v0.6.0 kaydını aç. **Artifacts** altındaki **Border-Control-2048-Trailer-1080p** arşivinde İngilizce oynanışın 39 saniyelik, sesli MP4 kaydı bulunur. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
+[Record gameplay trailer](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml) bölümünde v0.7.0 kaydını aç. **Artifacts** altındaki **Border-Control-2048-Trailer-1080p** arşivinde İngilizce oynanışın 39 saniyelik, sesli MP4 kaydı bulunur. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
 
 [SteamPipe kılavuzunda](steam_store/steampipe/README.md) Windows paketini hazırlama, dosya listesini önizleme ve SteamCMD ile yükleme adımları yer alır. VDF dosyalarında uygulama ve depo kimlikleri yer tutucudur. GitHub Actions, Steam'e yükleme veya dal değişikliği yapmaz.
 
@@ -115,7 +116,9 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 | `audio/prepare.cjs` ve `audio/README.md` | İsteğe bağlı sesleri hazırlama aracı ve rehberi |
 | [steam_store/STEAM_LISTING.md](steam_store/STEAM_LISTING.md) | Türkçe ve İngilizce mağaza taslağı, etiket, sistem ve görsel planı |
 | [steam_store/LAUNCH_CHECKLIST.md](steam_store/LAUNCH_CHECKLIST.md) | Donanım ve ses testleri, Steamworks başvurusu, mağaza ve SteamPipe adımları |
-| `steam_store/capsules/` · `steam_store/render.cjs` · `steam_store/desk.svg` | Sekiz mağaza ve kütüphane görseli, üretim aracı ve masa çizimi |
+| `steam_store/capsules/` · `steam_store/render.cjs` · `steam_store/desk.svg` | Sekiz mağaza ve kütüphane görseli, iki simge, üretim aracı ve masa çizimi |
+| [steam_store/COMPLIANCE_NOTES.md](steam_store/COMPLIANCE_NOTES.md) | İçerik anketi için üretim yöntemleri, yapay zekâ desteği ve ses lisansı kayıtları |
+| `scripts/release-check.cjs` · `scripts/check-image.cjs` | Sürüm, dosya, ses ve görsel denetimi |
 | `steam_store/record_trailer.cjs` · `.github/workflows/record-trailer.yml` | Oyun içi seslerle çevrimdışı kayıt, kodlama ve bulut çıktısı |
 | `steam_store/steampipe/` | Uygulama ve Windows deposu için VDF şablonları, SteamCMD kılavuzu |
 | `desktop/icon.svg` · `desktop/icon.png` · `desktop/icon.ico` | Sığınak amblemi, 256 piksel önizleme ve yedi boyutlu Windows simgesi |
@@ -123,6 +126,10 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 İlk beş dosyayı deponun kökünde tut. Alt klasörleri koru. Tarayıcıda oyunu açarken `audio/manifest.js` dosyası da bulunmalı. GitHub'da **Settings → Pages → Build and deployment** bölümünden **Deploy from a branch**, **main** ve **/(root)** seçimlerini kaydet. Mevcut depoda yayın bu konumdan yapılır. Değişiklikler `main` dalına gönderildiğinde Pages dağıtımı otomatik çalışır.
 
 ## Hızlı doğrulama
+
+Yayın öncesinde proje kökünde Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Ek paket gerekmez. Araç dosyalara yazmadan zorunlu kaynakları, sürüm numaralarını, Steam görsellerinin ölçülerini, saydamlığı ve ses listesini denetler. GitHub Actions, etiketin de eşleşmesini bekler. Hata varsa komut 1 döndürür ve Windows paketlemesi başlamaz.
+
+Ses dosyaları değiştiyse `node audio/prepare.cjs` ile listeyi güncelle. Görsel hatasında ilgili üretim komutunu çalıştır. Ardından yayın denetimini tekrarla.
 
 İlk günün doğru karar sırası onay, ret, onay, ret, ret, onay şeklindedir. Kusursuz oyunda raporlar sırasıyla 40, 80 ve 120 kredi gösterir. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
 

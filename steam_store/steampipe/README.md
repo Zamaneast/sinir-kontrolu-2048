@@ -1,6 +1,6 @@
 # Border Control 2048 · Windows x64 SteamPipe kılavuzu
 
-**v0.6.0** için bu şablon yalnızca `Border Control 2048.exe` dosyasını kurulum köküne eşler. Alt klasörleri taramaz. Varsayılan `"Preview" "1"` ayarı içerik yüklemeden yerel günlük ve dosya listesi oluşturur. SteamCMD oturumu için internet bağlantısı gerekir.
+**v0.7.0** için bu şablon yalnızca `Border Control 2048.exe` dosyasını kurulum köküne eşler. Alt klasörleri taramaz. Varsayılan `"Preview" "1"` ayarı içerik yüklemeden yerel günlük ve dosya listesi oluşturur. SteamCMD oturumu için internet bağlantısı gerekir.
 
 ## 1. Steamworks ve SDK hazırlığı
 
