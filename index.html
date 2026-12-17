@@ -3,85 +3,175 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#202321">
-  <meta name="description" content="Sınır Kontrolü: 2048 — kıyamet sonrası belge kontrol oyunu.">
+  <meta name="theme-color" content="#181e1d">
+  <meta name="description" content="Kuzey Sığınağı'nda üç günlük nöbet. Belgeleri incele, radyasyonu ölç ve kapıdan kimin geçeceğine karar ver.">
   <title>Sınır Kontrolü: 2048</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23202321'/%3E%3Cpath d='M14 48V18h36v30M24 48V30h16v18' fill='none' stroke='%23c79464' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=0.1.1">
-  <script src="game.js" defer></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23212625' d='M0 0H60V60H0Z'/%3E%3Cpath fill='%23eab36e' d='M5 48L30 6 55 48H39V32H21V48Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=0.2.0">
+  <script src="game.js?v=0.2.0" defer></script>
 </head>
 <body>
-  <main class="bunker" aria-label="Sınır kontrol masası">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">▥</span><div><h1>SINIR KONTROLÜ <span>2048</span></h1><p>KUZEY SIĞINAĞI / KONTROL NOKTASI 07</p></div></div>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="emblem" viewBox="0 0 64 64">
+    <path fill="currentColor" fill-rule="evenodd" d="M32 1 61 17V47L32 63 3 47V17ZM32 6 7 20V44L32 58 57 44V20ZM11 32 32 13 53 32V37H11ZM26 24 32 30 38 24 32 26ZM11 40H26V50L11 42ZM38 40H53V42L38 50Z"/>
+  </symbol>
+  <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 5 18"/></symbol>
+  <symbol id="bio" viewBox="0 0 40 40"><g fill="currentColor"><circle cx="20" cy="20" r="4"/><path id="sector" d="M2 20A18 18 0 0 1 11 4.41L17 14.8A6 6 0 0 0 14 20Z"/><use href="#sector" transform="rotate(120 20 20)"/><use href="#sector" transform="rotate(240 20 20)"/></g></symbol>
+  <symbol id="check" viewBox="0 0 32 32"><path d="M4 16 12 24 28 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 32 32"><path d="M6 6 26 26M6 26 26 6"/></symbol>
+</svg>
+
+<main class="bunker" aria-label="Sınır kontrol masası">
+  <div id="console">
+    <header class="topbar steel">
+      <div class="brand">
+        <svg aria-hidden="true"><use href="#emblem"/></svg>
+        <div><h1>SINIR KONTROLÜ <span>2048</span></h1><p>KUZEY SIĞINAĞI &nbsp; // &nbsp; KAPI 07</p></div>
+      </div>
       <div class="metrics">
-        <div class="metric"><span>VARDİYA</span><strong>GÜN <b id="day">01</b></strong></div>
-        <div class="metric"><span>KASA / KREDİ</span><strong id="credits">0</strong></div>
-        <div class="metric"><span>DOĞRU / YANLIŞ</span><strong><b id="correct" class="green">0</b><i> / </i><b id="wrong" class="red">0</b></strong></div>
-        <div class="metric"><span>KALAN BAŞVURU</span><strong id="remaining">6</strong></div>
+        <div><small id="station-date"></small><strong>GÜN <b id="day"></b></strong></div>
+        <div><small>KASA</small><strong class="gold"><b id="credits"></b> <em>KR</em></strong></div>
+        <div><small>DOĞRU / YANLIŞ</small><strong><b id="correct" class="green"></b><i> / </i><b id="wrong" class="red"></b></strong></div>
+        <div><small>KALAN BAŞVURU</small><strong><b id="remaining"></b><i> / 6</i></strong></div>
+      </div>
+      <div class="settings">
+        <button type="button" id="sound">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/>
+            <path class="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/>
+            <path class="mute" d="M15 9L21 15M21 9L15 15"/>
+          </svg>
+          <span id="sound-label"></span>
+        </button>
+        <button type="button" id="reset" aria-label="Sıfırla" title="Oyunu sıfırla"><svg aria-hidden="true"><use href="#reset-icon"/></svg></button>
       </div>
     </header>
-
-    <div class="station-strip"><span><i class="signal"></i> İÇ HAT AKTİF</span><span id="station-date">17 ARALIK 2048</span><span>DIŞ ORTAM: −18°C <b> / </b> KAPI: KİLİTLİ</span></div>
-
-    <section class="workspace">
-      <section class="applicant-panel" aria-labelledby="applicant-title">
-        <div class="panel-label"><h2 id="applicant-title">01 / BAŞVURU SAHİBİ</h2><span id="queue-number">01—06</span></div>
+    <div class="workspace">
+      <section class="applicant-panel steel" aria-label="Başvuru sahibi">
         <div class="window">
-          <div class="outside" aria-hidden="true"><span class="tower"></span><span class="fence"></span><span class="light-beam"></span></div>
-          <div id="portrait" class="portrait" aria-hidden="true"></div>
-          <span class="window-tag">KAMERA 07 <i>●</i></span>
-          <div class="window-sill" aria-hidden="true"></div>
+          <svg class="landscape" viewBox="0 0 324 242" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#607979"/><stop offset=".47" stop-color="#e2c89e"/><stop offset=".74" stop-color="#dab581"/><stop offset="1" stop-color="#73695d"/></linearGradient>
+    <pattern id="mesh" width="13" height="22" patternUnits="userSpaceOnUse"><path d="M0 0 13 22M13 0 0 22" stroke="#233332" opacity=".55" stroke-width=".9"/></pattern>
+    <pattern id="holes" width="11" height="10" patternUnits="userSpaceOnUse"><path fill="#273535" d="M1 0h5v6H1z"/></pattern>
+    <g id="barb" stroke="#263233" stroke-width="1.3" fill="none"><path d="M0 0H32 M8 -3l5 6 M24 -3l-5 6 M7 1Q10 -10 18 -8Q29 -6 25 6Q22 13 14 10Q6 8 7 1"/></g>
+    <pattern id="wire" width="32" height="22" patternUnits="userSpaceOnUse"><use href="#barb" y="10"/></pattern>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0H324V242H0Z"/>
+  <circle cx="58" cy="76" r="29" fill="#ffe6ae" opacity=".92"/>
+  <path fill="#fce5b2" opacity=".25" d="M0 43 68 45 102 35 121 41 192 45 151 55 63 52 0 58ZM150 65 253 42 324 41V56ZM0 92 18 88 52 90 96 85 182 93Z"/>
+  <path fill="#586662" opacity=".42" d="M0 22 80 25 151 12 201 20 324 6V0H0ZM324 74 295 69 257 80 198 84 307 82 324 77Z"/>
+  <path fill="#6a7470" opacity=".6" d="M0 104V86L18 91 40 107 53 103 80 116 90 110 169 121 181 100 200 112 236 102 256 85 281 92 306 79 324 73V192H0Z"/>
+  <g fill="#53605b"><path d="M0 87H14V104H29V136H44V120H52V115H58V121H62V142H85V96H104V105H121V150H192V134H223V85H234V78H248V107H260V123H278V92H301V117H324V182H0Z"/>
+    <path fill="url(#holes)" opacity=".55" d="M221 91H248V134H221ZM0 104H26V176H0Z"/>
+    <path d="M53 125 54 75H58L59 125M71 135 72 87H75L76 135" fill="#5b5e53"/>
+    <path d="M55 74Q38 72 28 64T-6 60V28Q4 53 33 55T55 74M72 86Q56 82 49 77T21 71Q47 64 72 86" opacity=".43"/>
+  </g>
+  <g stroke="#293b3a" fill="none"><path d="M-3 18Q103 81 198 3M-8 36Q75 64 161 19 M324 46Q269 98 194 61M324 40Q239 123 131 32" stroke-width="1.4"/>
+    <path d="M29 49 19 160M8 43 49 48" stroke-width="4"/><path d="M16 36 15 43M42 39 41 46M7 49 51 55M42 47 25 69" stroke-width="2"/></g>
+  <g transform="translate(255 23)" fill="#273533">
+    <path d="M-2 35H56V40H-2ZM0 59H58V66H0ZM6 39H52V61H6ZM1 34 7 29H47L56 34Z"/>
+    <path fill="#dfa367" d="M9 42H19V51H9ZM21 42H31V51H21Z"/><path fill="#77867a" d="M33 42H49V51H33Z"/>
+    <path stroke="#273533" stroke-width="5" d="M10 65 0 146M46 65 56 146M8 70 52 127M49 70 3 127"/>
+    <path fill="none" stroke="#273533" stroke-width="1.5" d="M-4 64V54H61V64M5 55H53M37 33V4M43 32V19M16 44V13M35 11H40"/>
+    <circle fill="#e06342" cx="37" cy="3" r="2.6"/>
+  </g>
+  <path fill="#384642" d="M0 145 124 158 324 128V242H0Z"/><path fill="url(#mesh)" d="M0 144H324V202H0Z"/>
+  <g stroke="#1c2c2d" fill="none"><path d="M0 149H324M0 181H324" stroke-width="3"/><path d="M15 204V119L5 105M311 205V119L301 105M74 191V122L66 112M241 192V118L231 105" stroke-width="4"/></g>
+  <path fill="url(#wire)" d="M0 110H324V134H0Z"/>
+  <path fill="#1c2726" d="M0 192 86 201 270 197 324 186V242H0Z"/>
+  <path fill="#b2b5a4" d="M0 190 29 189 50 195 88 195 88 199 0 194ZM324 184 280 189 241 200 324 189Z"/>
+</svg>
+          <div id="portrait" aria-hidden="true"></div>
+          <div class="glass" aria-hidden="true"></div>
+          <div class="rec"><i></i> KAM 07</div><div class="temp" id="temp"></div>
         </div>
-        <div class="applicant-info"><span class="eyebrow">KİMLİK BEYANI</span><h3 id="applicant-name"></h3><p id="applicant-role"></p></div>
-        <blockquote id="dialogue"></blockquote>
-        <div class="intercom"><span aria-hidden="true">▤</span><span>İNTERKOM BAĞLANTISI</span><i aria-hidden="true">▂ ▄ ▆ ▃ ▅ ▂</i></div>
+        <div class="rail"></div>
+        <div class="applicant-info">
+          <div class="declaration">
+            <div><h2 id="applicant-name"></h2><p id="applicant-role"></p></div>
+            <div class="exit"><small>ÇIKIŞ NOKTASI</small><b id="origin"></b></div>
+          </div>
+          <blockquote id="dialogue"></blockquote>
+        </div>
+        <div class="intercom"><span class="screw"></span><span class="grille"></span><span class="screw"></span></div>
       </section>
 
-      <section class="desk-panel" aria-labelledby="document-title">
-        <div class="panel-label"><h2 id="document-title">02 / BELGE İNCELEME</h2><span>ASLI GİBİDİR?</span></div>
-        <div class="desk-surface">
-          <span class="desk-note">HER BELGE BİR HAYAT.<br>HER KARAR BİR SORUMLULUK.</span>
-          <article class="document" id="document" aria-label="Geçiş belgesi">
-            <div class="document-header"><span class="seal-icon" aria-hidden="true">✣</span><div><span>SIĞINAKLAR BİRLİĞİ</span><h3>GEÇİŞ BELGESİ</h3></div><span class="doc-series">K–07<br>2048</span></div>
-            <div class="doc-subtitle">SİVİL KABUL VE YERLEŞİM DAİRESİ</div>
-            <dl>
-              <div><dt>01 / İSİM SOYİSİM</dt><dd id="doc-name"></dd></div>
-              <div class="doc-row"><div><dt>02 / BÖLGE KODU</dt><dd id="doc-region"></dd></div><div><dt>03 / SON GEÇERLİLİK</dt><dd id="doc-expiry"></dd></div></div>
-              <div><dt>04 / MÜHÜR DURUMU</dt><dd id="doc-seal" class="official-seal"></dd></div>
-            </dl>
-            <div class="document-footer"><div class="barcode" aria-hidden="true"></div><span id="doc-number"></span></div>
-            <div id="decision-stamp" class="decision-stamp" hidden></div>
-          </article>
-          <div class="paperclip" aria-hidden="true"></div>
-          <span class="desk-index">KABUL MASASI / 07</span>
-        </div>
+      <section class="desk-panel" aria-label="Belge inceleme">
+        <div class="folder"></div>
+        <article id="document" class="document paper" aria-label="Geçiş belgesi">
+          <header class="doc-header">
+            <svg aria-hidden="true"><use href="#emblem"/></svg>
+            <div><small>SIĞINAKLAR BİRLİĞİ</small><h2>GEÇİŞ BELGESİ</h2></div>
+            <span class="series">SB<br>04</span>
+          </header>
+          <dl>
+            <div class="name-row"><dt>AD SOYAD</dt><dd id="doc-name"></dd></div>
+            <div><dt>BÖLGE KODU</dt><dd id="doc-region"></dd></div>
+            <div><dt>SON GEÇERLİLİK</dt><dd id="doc-expiry"></dd></div>
+            <div><dt>RESMÎ MÜHÜR</dt><dd id="doc-seal"></dd></div>
+            <div id="med-row"><dt>TIBBİ ONAY</dt><dd id="medical"></dd></div>
+          </dl>
+          <svg class="watermark" aria-hidden="true"><use href="#emblem"/></svg>
+          <div class="ink-seal" aria-hidden="true"><svg><use href="#emblem"/></svg></div>
+          <div class="document-footer"><div class="barcode"></div><span id="doc-number"></span></div>
+          <div id="decision-stamp" hidden></div>
+        </article>
+        <span class="clip" aria-hidden="true"></span>
       </section>
 
-      <aside class="rules-panel" aria-labelledby="rules-title">
-        <div class="panel-label"><h2 id="rules-title">03 / KURAL KİTAPÇIĞI</h2><span>REV. 01</span></div>
-        <div class="rulebook">
-          <div class="book-heading"><span>İÇ İŞLERİ MÜDÜRLÜĞÜ</span><h3>KABUL<br>PROTOKOLÜ</h3><p>1. GÜN KURALLARI</p></div>
-          <ol class="rules">
-            <li><span class="rule-number">01</span><div><h4>Geçerlilik tarihi</h4><p>Belge <strong>2048-12-17</strong> veya<br>sonrasına ait olmalıdır.</p></div></li>
-            <li><span class="rule-number">02</span><div><h4>Yetkili bölgeler</h4><p>Yalnızca aşağıdaki kodlar:</p><div class="region-tags"><b>A-01</b><b>B-02</b><b>C-03</b></div></div></li>
-            <li><span class="rule-number">03</span><div><h4>Resmî mühür</h4><p>Mühür durumu<br><strong>“GEÇERLİ”</strong> olmalıdır.</p></div></li>
-          </ol>
-          <div class="rule-warning"><span aria-hidden="true">△</span><p>Tek bir ihlal bile<br><strong>ret gerekçesidir.</strong></p></div>
-          <div class="book-footer">BİRLİĞİN DEVAMLILIĞI İÇİN <span>01</span></div>
-        </div>
+      <aside class="rulebook paper" aria-labelledby="rules-title">
+        <div class="rings" aria-hidden="true"></div>
+        <header><small>İÇ İŞLERİ &nbsp;/&nbsp; GENELGE <b id="revision"></b></small>
+          <h2 id="rules-title">KURAL KİTAPÇIĞI</h2></header>
+        <div class="chapter"><b id="chapter-day"></b><span id="chapter-name"></span></div>
+        <ol id="rules"></ol>
+        <div class="book-footer">Tek ihlal bile ret gerekçesidir.</div>
       </aside>
-    </section>
-
-    <footer class="decision-panel">
-      <div class="decision-status"><span class="eyebrow" id="status-label">KARAR BEKLENİYOR</span><p id="feedback" role="status" aria-live="polite">Belgeyi inceleyin. Kurallara göre karar verin.</p><span class="reward-note">DOĞRU KARAR +10 KR <b> / </b> HATALI KARAR −15 KR</span></div>
-      <div class="decision-actions"><button id="reject" class="stamp-button reject" type="button"><span aria-hidden="true">✕</span> REDDET <kbd>R</kbd></button><button id="approve" class="stamp-button approve" type="button"><span aria-hidden="true">✓</span> ONAYLA <kbd>A</kbd></button></div>
+    </div>
+    <div class="decision-status" role="status" aria-live="polite" aria-atomic="true">
+      <strong id="status-label"></strong><span id="feedback"></span>
+      <span class="reward-note"><b class="green">+10</b> doğru &nbsp; / &nbsp; <b class="red">−15</b> yanlış</span>
+      <span id="storage-warning" hidden>Kayıt kapalı</span>
+    </div>
+    <footer class="decision-panel steel">
+      <section class="geiger" aria-label="Geiger sayacı">
+        <div class="display" id="meter" role="status" aria-live="polite" aria-atomic="true">
+          <svg aria-hidden="true"><use href="#bio"/></svg>
+          <div><div class="readout"><b id="dose">---</b> mSv</div><small id="warning">BEKLEMEDE</small></div>
+          <span class="level" aria-hidden="true"></span>
+        </div>
+        <button id="scan" type="button" aria-keyshortcuts="T">RADYASYON TARA <kbd>T</kbd></button>
+      </section>
+      <button type="button" id="approve" class="stamp-button" aria-keyshortcuts="A ArrowLeft"><svg aria-hidden="true"><use href="#check"/></svg>ONAYLA <kbd>← A</kbd></button>
+      <button type="button" id="reject" class="stamp-button" aria-keyshortcuts="D ArrowRight R"><svg aria-hidden="true"><use href="#cross"/></svg>REDDET <kbd>D →</kbd></button>
     </footer>
-    <div class="bottom-edge"><span>GÖREVLİ NO. 048 / DENEME VARDİYASI</span><span>DIŞARIDA KIŞ. İÇERİDE KURAL.</span><span>MVP 0.1</span></div>
+  </div>
 
-    <section id="day-report" class="report-overlay" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
-      <div class="report-sheet"><span class="eyebrow">KUZEY SIĞINAĞI / VARDİYA KAYDI</span><h2 id="report-title">GÜN SONU RAPORU</h2><p id="report-subtitle"></p><div class="report-stats"><div><span>DOĞRU</span><strong id="report-correct"></strong></div><div><span>YANLIŞ</span><strong id="report-wrong"></strong></div></div><dl class="report-ledger"><div><dt>Kazanılan kredi</dt><dd id="report-earned"></dd></div><div><dt>Kaybedilen kredi</dt><dd id="report-lost"></dd></div><div class="report-total"><dt>NET KASA</dt><dd id="report-net"></dd></div></dl><p class="report-note">Yeni vardiyada sayaçlar sıfırlanır.<br>Aynı 6 başvuru ve 1. gün kuralları yeniden oynanır.</p><button id="restart" type="button">YENİ GÜNE BAŞLA <span aria-hidden="true">→</span></button></div>
-    </section>
-  </main>
+  <section id="day-report" class="overlay" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
+    <div class="sheet paper">
+      <div class="sheet-top"><svg aria-hidden="true"><use href="#emblem"/></svg><div>KUZEY SIĞINAĞI / KAPI 07<small id="report-subtitle"></small></div></div>
+      <h2 id="report-title"></h2>
+      <div class="tally"><span>Doğru <b id="report-correct"></b></span><span>Yanlış <b id="report-wrong"></b></span></div>
+      <dl class="ledger">
+        <div><dt>Devir</dt><dd id="report-start"></dd></div>
+        <div><dt>Kazanılan kredi</dt><dd id="report-earned"></dd></div>
+        <div><dt>Kaybedilen kredi</dt><dd id="report-lost"></dd></div>
+        <div><dt>Sığınak gideri · Elektrik ve su</dt><dd id="report-cost"></dd></div>
+        <div><dt>Günlük değişim</dt><dd id="report-change"></dd></div>
+        <div><dt>KALAN BAKİYE</dt><dd id="report-net"></dd></div>
+      </dl>
+      <p id="report-note"></p>
+      <button id="restart" type="button"><span id="restart-label"></span><kbd>ENTER ↵</kbd></button>
+    </div>
+  </section>
+  <section class="overlay" id="reset-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title" hidden>
+    <div class="sheet paper">
+      <h2 id="reset-title">Oyunu sıfırla?</h2>
+      <p>Vardiya kaydın ve kredilerin silinecek. İlk güne döneceksin.</p>
+      <div class="choices"><button type="button" id="cancel-reset">Vazgeç</button><button type="button" id="confirm-reset">Sıfırla</button></div>
+    </div>
+  </section>
+</main>
 </body>
 </html>

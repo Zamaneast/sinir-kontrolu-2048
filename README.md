@@ -1,48 +1,64 @@
 # Sınır Kontrolü: 2048
 
-Papers, Please tarzında, kıyamet sonrası bir sığınakta geçen tek ekranlı belge kontrol oyununun ilk oynanabilir prototipi. HTML, CSS ve düz JavaScript kullanır; harici kütüphane, npm paketi, build aracı, uzaktan font, görsel veya ağ bağlantısı gerektirmez. Portreler özgün, kod içinde üretilen SVG çizimleridir.
+[Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-Canlı oyun: [GitHub Pages](https://zamaneast.github.io/sinir-kontrolu-2048/) · Kaynak kod: [Zamaneast/sinir-kontrolu-2048](https://github.com/Zamaneast/sinir-kontrolu-2048).
+**Sürüm 0.2.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
 
-## Yerel çalıştırma
+## Kurulum ve çalıştırma
 
-`index.html` dosyasını güncel bir masaüstü tarayıcısında açın. Kurulum gerekmiyor; `file://` üzerinden çalışır. Alternatif olarak Python yüklüyse bu klasörde `python -m http.server 8080 --bind 127.0.0.1` çalıştırıp `http://127.0.0.1:8080` adresini açın.
+ZIP paketini bir klasöre çıkar ve `index.html` dosyasını güncel bir masaüstü tarayıcısında aç. HTML, CSS, JavaScript ve gömülü SVG çizimler çevrimdışı çalışır. Harici dosya indirme, npm kurulumu veya derleme gerekmez.
 
-Masa 1280×720 olarak tasarlanmıştır ve pencereye bütünüyle sığacak şekilde ölçeklenir. Küçük telefon ekranlarında metinler küçülür; prototip masaüstü kullanımı hedefler. Animasyonlar, sistemin azaltılmış hareket tercihine uyar.
+İstersen Python yüklü bir bilgisayarda proje klasöründen `python -m http.server 8080 --bind 127.0.0.1` komutuyla yerel sunucu başlatıp [yerel oyunu açabilirsin](http://127.0.0.1:8080/).
 
-## Oynanış
+Masa 1280×720 boyutunda tasarlandı. Ekran oranı değiştiğinde arayüz ortalanır ve bütünüyle pencereye sığar. Küçük ekranlarda yazılar da küçülür. Hareketi azaltma tercihi desteklenir.
 
-- Altı başvurunun belgesini sağdaki kurallarla karşılaştırın.
-- Tarih **2048-12-17 veya sonrası**, bölge **A-01 / B-02 / C-03**, mühür **GEÇERLİ** olmalıdır. Tek ihlal ret nedenidir.
-- **ONAYLA** / **A** ve **REDDET** / **R** ile karar verin. Düğmeler Tab ve Enter/Boşluk ile de kullanılabilir.
-- Doğru karar +10 kredi, hatalı karar −15 kredi. Kasa sıfırın altına inebilir.
-- Damga oyuncunun verdiği kararı, alt açıklama kararın doğruluğunu gösterir. Sonraki kişi 1,6 saniyede otomatik gelir; bu sırada yeni karar kilitlidir.
-- Altıncı karardan sonra rapor açılır. **Yeni Güne Başla** gün sayısını artırır; kasa, doğru/yanlış ve başvuru sayacı sıfırlanır. Aynı başvurular ve sabit 1. gün kuralları tekrar oynanır. Takvim tarihi bu MVP'de değişmez.
-- Yenileme oyunu ilk güne döndürür. Kayıt sistemi, su ekonomisi ve sonraki günlere özgü kurallar bu kapsamda bulunmaz.
+## Masadaki kontroller
 
-## Dosyalar
+| İşlem | Tuş |
+| --- | --- |
+| Radyasyon tara | T |
+| Onayla | A veya sol ok |
+| Reddet | D, sağ ok veya R |
+| Rapordan ilerle veya yeniden başla | Enter |
+| Sıfırlamaktan vazgeç | Esc |
+
+Tüm işlemleri fareyle de yapabilirsin. Üst bardaki ses düğmesi kâğıt hışırtısını, Geiger tıkırtısını, damgayı ve sonuç tonunu açar veya kapatır. Sesler Web Audio API ile üretilir. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
+
+## Üç nöbet
+
+| Gün | Yürürlükteki talimat |
+| --- | --- |
+| 17 Aralık 2048 | Belgenin süresi dolmamış olmalı. Yalnızca A-01, B-02 ve C-03 bölgelerini ve GEÇERLİ mührünü kabul et. |
+| 18 Aralık 2048 | Önceki kurallar sürer. 3.0 mSv ve üzerini reddet. C-03 için ayrıca tıbbi onay iste. |
+| 19 Aralık 2048 | Önceki kurallara ek olarak kişinin beyan ettiği çıkış noktasını belgedeki bölge koduyla karşılaştır. Uyuşmazlık, ŞÜPHELİ veya SİLİNMİŞ mühür ret nedenidir. |
+
+Geçerlilik sınırı her sabah günün tarihine ilerler. O gün sona eren belge kabul edilir. Kitapçık yeni kuralları **YENİ** etiketiyle gösterir.
+
+Her başvuruda ölçüm gizlidir. **Radyasyon Tara** ile yaklaşık 0,68 saniyede sonucu alırsın. Yüksek dozda gösterge kırmızıya döner ve tıkırtı sıklaşır. Tarama yapmadan karar verebilirsin. İkinci günden itibaren dozu görmesen bile sınır uygulanır.
+
+## Kasa, rapor ve kayıt
+
+- İlk gün kasa 0 krediyle açılır. Doğru kararda 10 kredi kazanır, yanlış kararda 15 kredi kaybedersin. Damga kararını, alt satır kararın gerekçesini gösterir. Sonraki başvuru 1,6 saniye sonra gelir.
+- Altıncı kararın ardından elektrik ve su için 20 kredi kesilir. Gün sonu raporu devri, kazancı, kaybı, gideri, günlük değişimi ve kalan bakiyeyi ayrı gösterir.
+- Gider sonrası kasa 0 veya üstündeyse bakiye ertesi güne devreder. Negatifse vardiya iflasla biter. İflas veya üçüncü günün ardından **Yeniden Başla** ilk güne döndürür.
+- Gün, başvuru sırası, karar sayıları, kasa, tamamlanmış tarama ve ses tercihi tarayıcının `localStorage` alanına yazılır. Yenileme sırasında son kararı tekrar veremezsin. Rapora dönersen gider ikinci kez kesilmez.
+- Üst sağdaki dairesel ok ile ilerlemeyi sıfırlayabilirsin. Onay penceresinde **Sıfırla** ilk güne döner ve ses tercihini korur. **Vazgeç** oyuna geri döner.
+- Kayıt, kullanılan tarayıcı profiline ve adrese bağlıdır. Yerel dosya ve GitHub Pages kayıtları birbirinden ayrıdır. Depolama engellendiğinde oyun uyarı gösterir ve o oturumda çalışmaya devam eder. Sekmeyi yenilersen kayıt kaybolabilir.
+
+## Dosyalar ve GitHub Pages
 
 | Dosya | İşlev |
 | --- | --- |
-| `index.html` | Beş ana bölge, belge ve gün sonu raporu |
-| `style.css` | Beton/pas/kâğıt teması, ekran ölçeklemesi, damga animasyonu |
-| `game.js` | Altı senaryo, doğrulama, puanlama ve gün döngüsü |
-| `.nojekyll` | GitHub Pages için Jekyll işlemesini devre dışı bırakır |
-| `README.md` | Yerel kullanım ve yayın talimatları |
+| `index.html` | Kontrol masası, gözetleme penceresi, belge, kitapçık ve rapor |
+| `style.css` | Metal ve kâğıt yüzeyler, ekran ölçeği, tarama ve damga animasyonları |
+| `game.js` | 18 başvuru ve portre, kurallar, puanlama, ses, kayıt ve kontroller |
+| `README.md` | Kullanım ve yayın rehberi |
+| `.nojekyll` | GitHub Pages için doğrudan statik yayın |
 
-## GitHub Pages yayını
+Bu beş dosyayı deponun kökünde tut. GitHub'da **Settings → Pages → Build and deployment** bölümünden **Deploy from a branch**, **main** ve **/(root)** seçimlerini kaydet. Mevcut depoda yayın bu konumdan yapılır. Değişiklikler `main` dalına gönderildiğinde Pages dağıtımı otomatik çalışır.
 
-1. Hedef GitHub deposunun köküne bu beş dosyayı yükleyin. ZIP paketini kullanıyorsanız önce çıkarın; `index.html` doğrudan yayın kökünde olmalıdır.
-2. Depoda **Settings → Pages → Build and deployment** bölümünü açın.
-3. **Deploy from a branch** seçin; dosyaların bulunduğu dalı (genellikle `main`) ve **/(root)** klasörünü seçip kaydedin.
-4. Pages dağıtımı tamamlandığında aynı sayfada verilen canlı adresi açın. Dosya yolları göreli olduğu için proje alt dizininde de çalışır.
+## Hızlı doğrulama
 
-Bu proje `Zamaneast/sinir-kontrolu-2048` deposunda `main` dalının kökünden yayınlanır. Sonraki güncellemelerde beş dosyayı aynı konumda güncellemek yeterlidir; Pages dağıtımı otomatik tetiklenir. Oyun herhangi bir sunucu koduna ihtiyaç duymaz.
+İlk günün doğru karar sırası onay, ret, onay, ret, ret, onay şeklindedir. Kusursuz oyunda raporlar sırasıyla 40, 80 ve 120 kredi gösterir. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
 
-## Doğrulama ve kapsam
-
-Senaryolar: geçerli belge; bir gün geçmiş belge; son geçerlilik tarihi tam sınırda olan geçerli belge; yetkisiz bölge; geçersiz mühür; ileri tarihli geçerli belge. İlk gün için beklenen doğru kararlar: **onay, ret, onay, ret, ret, onay**. Kusursuz vardiya: 6 doğru / 0 yanlış / +60 kredi.
-
-Temel sözdizimi kontrolü için Node.js varsa `node --check game.js` kullanılabilir. Node.js oyunu çalıştırmak için gerekli değildir.
-
-Bu bir MVP'dir; Steam paketi, ticari sistem gereksinimi ölçümü, kalıcı kayıt, ses, çok günlük içerik ve kapsamlı platform testleri sonraki aşamalardır. Teknik/tasarımsal kapsam değişikliklerini proje yöneticisi Gemini belirler.
+Bu sürüm üç günlük tarayıcı prototipidir. Steam paketi ve cihazlar arasında kayıt eşitleme içermez.
