@@ -177,8 +177,8 @@ blockquote{font:italic 17.5px/1.27 Georgia,serif;color:#f2e2c4;margin-top:15px;p
 .stamp-button kbd{position:absolute;right:17px;color:#fff4db;font:700 14px var(--type)}
 .stamp-button::after{content:"";position:absolute;inset:5px;border:1px solid #fff5d967;pointer-events:none}
 #scan::before,.stamp-button::before{mix-blend-mode:multiply;opacity:.42}
-#approve,#restart,#cancel-reset{--hi:#517f63;--lo:#346048;--rim:#739778;--base:#233e31}
-#reject,#confirm-reset{--hi:#ac5141;--lo:#873c2f;--rim:#c8775d;--base:#51251d}
+#approve,#restart,#cancel-reset,#cancel-erase{--hi:#517f63;--lo:#346048;--rim:#739778;--base:#233e31}
+#reject,#confirm-reset,#confirm-erase{--hi:#ac5141;--lo:#873c2f;--rim:#c8775d;--base:#51251d}
 button:disabled{filter:saturate(.46) brightness(.75)}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0d1211d9;z-index:5}
 .sheet{width:502px;box-shadow:2px 3px #746a51,5px 7px #c9b993,8px 10px 0 #4c4032,15px 19px 32px #070806ae;padding:29px 36px 33px;outline:1px solid #796443;outline-offset:-12px}
@@ -364,3 +364,70 @@ html:lang(tr) .language span:first-child,html:lang(en) .language span:last-child
 @media(prefers-reduced-motion:reduce){
   #console.surge::after{background:#b9593810}
 }
+
+/* Gate 07 personnel file. All controls remain inside the scaled desk. */
+.medal{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.terminal nav{margin-top:30px;gap:11px}
+.terminal #title-awards{font-size:17px;background:#252f2bf2;border:1px solid #9a9983;height:51px;
+  color:#f4e6c9;text-transform:uppercase}
+#title-awards .medal{color:#e9b667;width:24px;height:27px}
+#title-awards b{margin-left:auto;color:#ffce89;font:700 15px var(--type);letter-spacing:.5px}
+.terminal #title-reset{height:46px}
+#checkpoint{margin-top:13px}
+#checkpoint:not(:empty)+#menu-warning{position:absolute;bottom:-28px;margin:0}
+.options #pause-awards b{color:#ffd18f}
+.dossier{width:890px;padding:26px 37px 29px}
+.dossier .sheet-top{gap:14px;padding-bottom:11px}
+.dossier .sheet-top svg{width:49px;height:49px}
+.dossier h2{font-size:27px;letter-spacing:1.2px;margin:2px 0 0;text-transform:uppercase}
+.dossier .sheet-top small{margin:0;color:#67563a;letter-spacing:1.8px}
+.file-code{margin-left:auto;font:700 14px var(--type);text-align:right;letter-spacing:2px}
+.file-code .barcode{display:block;height:22px;width:101px;margin-top:4px}
+.file-tabs{display:flex;gap:6px;margin-top:14px;border-bottom:3px solid #753929}
+.file-tabs button{padding:9px 22px;background:#735e3924;border-radius:3px 3px 0 0;font:700 17px var(--type)}
+.file-tabs button[aria-selected=true]{background:#753929;color:#fff1cf}
+.file-tabs b{color:#ffd291}
+.file-tabs [aria-selected=false] b{color:#624327}
+.dossier [role=tabpanel]{height:346px}
+#achievement-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;
+  grid-template-rows:repeat(4,1fr);height:100%}
+#achievement-list li{display:flex;align-items:center;gap:12px;border-bottom:1px solid #5146304d;color:#5a5649}
+#achievement-list li svg{flex:none;width:49px;height:49px;padding:6px;color:#777059;border:3px double currentColor;
+  background:#716c5921;border-radius:50%;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#achievement-list strong{font:800 18px/1.2 var(--bold)}
+#achievement-list span{display:block;font-size:15.5px;line-height:1.22;margin-top:3px;text-wrap:balance}
+#achievement-list li i{flex:none;margin:0 7px 0 auto;color:#655e4c;position:relative}
+#achievement-list li:not(.unlocked) i{width:13px;height:10px;background:currentColor;border-radius:1px;margin-right:12px;margin-top:5px}
+#achievement-list li:not(.unlocked) i::before{content:"";position:absolute;bottom:8px;left:1.5px;width:6px;height:7px;
+  border:2px solid;border-bottom:none;border-radius:5px 5px 0 0}
+#achievement-list li.unlocked{color:#362913;background:linear-gradient(90deg,#efb0393b,transparent)}
+#achievement-list li.unlocked svg{color:#593a11;background:radial-gradient(circle at 35% 28%,#ffe6a2,#eeb34f 60%,#b4762e);
+  border-color:#7a4f1d;box-shadow:inset 0 0 0 2px #ffe198,0 1px #fff4b1}
+#achievement-list li.unlocked i{border:2px solid currentColor;transform:rotate(-9deg);font:900 17px/19px var(--bold);
+  width:23px;height:23px;text-align:center;color:#8d3e26;opacity:.91}
+#history-table{width:100%;border-collapse:collapse;font:700 16px var(--type);text-align:left}
+#history-table th{font:700 14px var(--type);text-transform:uppercase;padding:15px 9px;color:#655334;border-bottom:2px solid #897453}
+#history-table td{height:58px;padding:0 9px;white-space:nowrap;border-bottom:1px solid #5146305e}
+#history-table tr:nth-child(even){background:#82602e0b}
+#history-table td:last-child{font:700 17px var(--bold)}
+#history-table .misconduct td:nth-child(5),#history-table .insolvent td:last-child,#history-table .insolvent td:nth-child(3){color:#8a3122}
+#empty-history{text-align:center;padding:57px 15px;color:#635439}
+#empty-history svg{width:64px;height:64px;margin:0 auto 18px}
+#empty-history strong{font:700 19px var(--type)}
+.dossier footer{display:flex;align-items:center;justify-content:space-between;margin-top:19px}
+#erase-data{background:none;color:#813323;font:700 15px var(--type);text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+#archive-close{display:flex;align-items:center;justify-content:space-between;gap:36px;background:linear-gradient(#515b4a,#354033);
+  color:#fff4dd;font:700 16px var(--bold);text-transform:uppercase;letter-spacing:1.1px;padding:10px 17px;box-shadow:0 3px #1c261d}
+#erase-title{color:var(--rust);font-size:26px}
+
+/* During play the strip occupies the book's decorative heading only. */
+#award-toast{position:absolute;top:15px;right:17px;width:296px;height:62px;z-index:8;display:flex;gap:12px;align-items:center;
+  border:1px solid #ba9453;border-left:5px solid #ffca74;border-radius:3px;padding:6px 12px;
+  box-shadow:0 4px 11px #0c0b0882,inset 0 1px #fff2;pointer-events:none;color:#fff0ca;animation:award-in .21s ease-out}
+.bunker:has(#console:not([hidden]):not([inert])) #award-toast{top:116px;right:45px;width:302px}
+.bunker:has(#award-toast:not([hidden])) #console:not([inert]) .rulebook header{opacity:0}
+#award-toast .medal{width:35px;height:39px;color:#ffd077;flex:none}
+#award-toast small{display:block;color:#efbd70;font-size:13px;letter-spacing:1.2px;text-transform:uppercase}
+#award-toast strong{display:block;font:700 18px var(--bold);margin-top:2px}
+.bunker:has(#archive-dialog:not([hidden])) #award-toast{visibility:hidden}
+@keyframes award-in{from{opacity:0;translate:10px 0}to{opacity:1;translate:0 0}}

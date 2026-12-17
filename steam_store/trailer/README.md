@@ -1,6 +1,6 @@
 # Border Control: 2048 · İngilizce oynanış fragmanı
 
-**v0.8.0** · 54 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
+**v0.9.0 RC1** · 54 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
 
 [Fragman kayıtlarını aç](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml). İlgili etiketin başarılı çalışmasında **Artifacts → Border-Control-2048-Trailer-1080p** seçeneğiyle arşivi indir. GitHub oturumu gerekebilir. MP4 dosyası Git geçmişine, tarayıcı oyununa veya Windows uygulamasına eklenmez.
 
@@ -10,7 +10,7 @@
 
 **Yerelde.** Yalnızca fragman üretimi için Node.js 24, kurulu Google Chrome, Playwright Core ve `libx264` ile AAC destekli FFmpeg gerekir. FFmpeg sistem yolunda yoksa `FFMPEG_PATH` ile çalıştırılabilir dosyayı belirt. Oyunu çalıştırmak için bunlar gerekmez.
 
-PowerShell'de temiz v0.8.0 kaynak klasöründen aşağıdaki komutları çalıştır. İlk komut, buluttaki kayıt iş akışıyla aynı yayın denetimini yapar. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
+PowerShell'de temiz v0.9.0 kaynak klasöründen aşağıdaki komutları çalıştır. İlk komut, buluttaki kayıt iş akışıyla aynı yayın denetimini yapar. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
 
 ```powershell
 node scripts/release-check.cjs
@@ -43,10 +43,12 @@ node steam_store/record_trailer.cjs
 
 Betik beş gün boyunca 30 başvurunun tamamını fare ve klavyeyle oynar. Her vardiyada telsiz bültenini açar. Kurguda birinci ve dördüncü günlerin bültenleri yer alır. Kesilen bölümlerin sesi de atılır. Menü, belgeler, sayaçlar ve sonuçlar oyundan gelir. Chrome ekran görüntülerinde sistem imleci bulunmadığından kayıt katmanı fare konumunda bir ok gösterir. Oyun saati ve animasyonlar kare kare ilerletilir. Durağan anlarda aynı kare korunur. Kâğıdın rastgele açısı ve oyun seslerinin doğal çeşitliliği çekimler arasında değişebilir.
 
-Fragman oyunun Web Audio örneklerini zamanlarıyla toplar. Harici müzik kullanılmaz. Bu sürüm, lisanslı kayıtların yanlışlıkla fragmana eklenmesini önlemek için dolu bir `audio/manifest.js` ile çalışmayı durdurur. Orijinal sesler için v0.8.0 etiketinin temiz bir kopyasını kullan.
+Başarım kazanıldığında oyunun sağ üst köşesinde üç saniyelik bir bildirim belirir. Kayıt betiği bildirim görünürken her kareyi ayrı yakalar. Kurguda kesilen bir sahnedeki bildirimin yalnızca bir bölümü görünebilir.
+
+Fragman oyunun Web Audio örneklerini zamanlarıyla toplar. Harici müzik kullanılmaz. Bu sürüm, lisanslı kayıtların yanlışlıkla fragmana eklenmesini önlemek için dolu bir `audio/manifest.js` ile çalışmayı durdurur. Orijinal sesler için v0.9.0 etiketinin temiz bir kopyasını kullan.
 
 ## Teslim kontrolü
 
-- Betik `Under Watch` sonucunu, 30 kararı, 1.620 kareyi ve 25 ses kaynağını denetler. Tarayıcı uyarısı ya da hatası varsa veya FFmpeg görüntü ve sesi baştan sona çözemezse kayıt başarısız olur.
+- Betik oyun sürümünü, en az bir görünür başarım bildirimini, `Under Watch` sonucunu, 30 kararı, 1.620 kareyi ve 25 ses kaynağını denetler. Tarayıcı uyarısı ya da hatası varsa veya FFmpeg görüntü ve sesi baştan sona çözemezse kayıt başarısız olur.
 - Oynatıcıda damga seslerinin görüntüyle eşleşmesini ve yüksek doz Geiger tıkırtısını kontrol et. FFprobe kuruluysa teknik özellikleri `ffprobe -hide_banner steam_store/trailer/gameplay_trailer_1080p.mp4` ile görebilirsin.
 - [Valve'ın fragman kılavuzuna](https://partner.steamgames.com/doc/store/trailer) göre **Trailers** alanında İngilizce temel video olarak seç, **Gameplay** kategorisini kullan ve işlenmiş önizlemeyi kontrol et. Kayıt aracı Steam'e dosya göndermez.

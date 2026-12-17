@@ -1,0 +1,42 @@
+[
+  {
+    "id": "FIRST_SHIFT",
+    "tr": {"name":"İlk Vardiyayı Tamamla","description":"İlk günü iflas etmeden bitir."},
+    "en": {"name":"First Shift","description":"Finish day one without going broke."}
+  },
+  {
+    "id": "CLEAN_HANDS",
+    "tr": {"name":"Temiz Eller","description":"Rüşvet almadan beş günü tamamla."},
+    "en": {"name":"Clean Hands","description":"Finish all five days without taking a bribe."}
+  },
+  {
+    "id": "BRIBE_TAKER",
+    "tr": {"name":"Karanlık Pazarlık","description":"Nora’nın teklifini kabul et."},
+    "en": {"name":"A Shady Deal","description":"Accept Nora’s offer."}
+  },
+  {
+    "id": "MERCIFUL_GUARD",
+    "tr": {"name":"Vicdanlı Nöbetçi","description":"Sema veya İnci için kuralı esnet."},
+    "en": {"name":"Merciful Guard","description":"Bend the rules for Sema or İnci."}
+  },
+  {
+    "id": "RADIATION_HAWK",
+    "tr": {"name":"Geiger Gözcüsü","description":"Yüksek dozu ölç ve geçişi reddet."},
+    "en": {"name":"Geiger Watch","description":"Scan a high dose and turn the applicant away."}
+  },
+  {
+    "id": "PERFECT_RUN",
+    "tr": {"name":"Kusursuz Vardiya","description":"30 doğru ve 200 krediyle Örnek Memur ol."},
+    "en": {"name":"Perfect Shift","description":"Earn Model Officer with 30 correct calls and 200 CR."}
+  },
+  {
+    "id": "SURVIVOR_FIVE",
+    "tr": {"name":"Beş Gün Hayatta","description":"Beş günü iflas etmeden bitir."},
+    "en": {"name":"Five Days Alive","description":"Get through five days without going broke."}
+  },
+  {
+    "id": "BANKRUPT_SHIFT",
+    "tr": {"name":"Kasa Çöktü","description":"Vardiyayı iflasla bitir."},
+    "en": {"name":"Empty Till","description":"End a shift in bankruptcy."}
+  }
+]

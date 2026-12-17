@@ -26,6 +26,8 @@ Kuzey Sığınağı’nın 07 numaralı kapısında nöbettesin. Her gün altı 
 
 Beşinci gün son belgeyi damgaladığında en uzun doğru karar serini, toplam cezanı ve kalan kredini görürsün. Üç rütbeden hangisini alacağını isabet oranın, cezaların ve disiplin kaydın belirler.
 
+Rüşvet almadan beş günü tamamlayıp **Temiz Eller** başarımını kazanabilir misin? Sekiz yerel başarımı takip et. Son beş vardiyandaki doğru kararlarını, kasa bakiyelerini ve rütbelerini karşılaştır.
+
 Tek oyunculu bu 2D simülasyonda bütün kontroller aynı masada. Fareyle veya klavyeyle oyna, tam ekrana geç, Esc ile duraklat ve oyun sırasında Türkçe ile İngilizce arasında geçiş yap. İlerlemen otomatik olarak cihazına kaydedilir.
 
 ## English
@@ -54,13 +56,17 @@ You’re on duty at Gate 07, the entrance to the northern shelter. Six people st
 
 Make it through all five days to see your longest streak of correct calls, total penalties and remaining credits. Your accuracy, penalties and disciplinary record determine which of three ranks you earn.
 
+Can you earn **Clean Hands** by finishing all five days without taking a bribe? Track eight local achievements and compare your correct calls, closing balance and rank across your last five shifts.
+
 In this 2D single-player sim, everything you need fits on one screen. Play with a mouse or keyboard. Go fullscreen, pause with Esc or switch between English and Turkish mid-shift. Your progress saves automatically on your device.
 
 ---
 
-## Ekip içi hazırlık notları · v0.8.0
+## Ekip içi hazırlık notları · v0.9.0 RC1
 
 Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir. Yüklemeleri ve Windows testlerini [yayın kontrol listesinden](LAUNCH_CHECKLIST.md) takip edin.
+
+[Sekiz başarım](ACHIEVEMENTS.json) ve vardiya geçmişi yerel olarak saklanır. Steamworks bağlantısı bulunmadığı için mağazada Steam Başarımları veya Steam Cloud desteğini işaretlemeyin.
 
 ### Önerilen Steam etiketleri
 

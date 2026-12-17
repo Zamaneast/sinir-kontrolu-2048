@@ -79,6 +79,11 @@ async function capture(tmp, browser) {
   const tap = id => page.locator("#"+id).evaluate(el=>el.click());
   if (await page.getAttribute("html","lang") !== "en") await tap("title-lang");
   assert.equal(await page.getAttribute("html","lang"), "en");
+  const release=(await page.locator("small.build").textContent()).trim();
+  assert.equal(release,process.env.TRAILER_VERSION || "v0.9.0","Wrong game version for this trailer");
+  const award=page.locator("#award-toast");
+  assert.equal(await award.count(),1);
+  let sawAward=false;
   assert.equal(await page.getAttribute("#title-sound","aria-pressed"),"true");
   assert.equal(await page.evaluate(()=>Object.keys(window.SINIR_AUDIO).length),0,
     "Use a clean release copy with the original empty manifest for this Web Audio trailer.");
@@ -128,11 +133,19 @@ async function capture(tmp, browser) {
     frame+=count;
     await advance(count);
   }
-  // The game has no ambient animation. Reuse frames only on still views.
+  // Preserve the three-second achievement banners even on otherwise still views.
   async function hold(count,moving=0) {
     assert(count>=moving && count>0);
     for(let i=0;i<moving;i++) await snap();
-    if (count>moving) await snap(count-moving);
+    if (count===moving) return;
+    if (await award.isVisible()) {
+      const message=(await award.innerText()).trim();
+      if (!sawAward && message) {
+        label("Achievement / "+message.replace(/\s+/g," "));
+        sawAward=true;
+      }
+      for(let i=moving;i<count;i++) await snap();
+    } else await snap(count-moving);
   }
 
   async function move(id,n,fx=.68,fy=.62) {
@@ -291,6 +304,7 @@ async function capture(tmp, browser) {
     const [code] = await closed;
     assert.equal(code,0);
     assert.deepEqual(errors,[]);
+    assert(sawAward,"Expected a visible achievement banner during the campaign");
     assert.equal(frame,seconds*fps);
     assert.equal(clipCount,25,"Expected ten papers, ten stamps, three scans and two broadcasts");
     const mix=audio.subarray(0,frame*rate/fps);
@@ -302,7 +316,7 @@ async function capture(tmp, browser) {
     run(["-y","-i",video,"-f","f32le","-ar",String(rate),"-ac","1","-i",pcm,
       "-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-ar","48000",
       "-af","volume="+(.76/peak)+",pan=stereo|c0=c0|c1=c0","-b:a","192k",
-      "-metadata","title=Border Control: 2048 - Gameplay","-movflags","+faststart",movie]);
+      "-metadata","title=Border Control: 2048 - Gameplay "+release,"-movflags","+faststart",movie]);
     run(["-xerror","-i",movie,"-map","0:v","-map","0:a","-f","null","-"]);
     fs.mkdirSync(path.dirname(output),{recursive:true});
     fs.copyFileSync(movie,output);

@@ -1,18 +1,24 @@
 # Sınır Kontrolü: 2048 · Yayın kontrol listesi
 
-**v0.8.0 · Windows x64**
+**v0.9.0 RC1 · Windows x64**
 
-Her kutuyu ilgili testi veya işlemi tamamladığında işaretle.
+Bu sürüm ilk yayın adayıdır. Steam mağaza yayını henüz yapılmadı. Her kutuyu ilgili testi veya işlemi tamamladığında işaretle.
 
 Kaynak klasöründe Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Denetimin çıkış kodu 0 olmalı. Windows iş akışı da bu kontrolü paketlemeden önce yapar.
 
 ## 1. Düşük donanımlı Windows 10 ve 11 x64 cihazlarında beş kontrol
 
-- [ ] **Dosyayı doğrula.** [GitHub Actions](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) içindeki başarılı sürümden `Border-Control-2048-0.8.0-Windows-x64.zip` arşivini indir ve çıkar. PowerShell'de `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Border Control 2048.exe'` sonucunu aynı çalışmanın **Smoke test** adımındaki EXE özetiyle karşılaştır. Eşleşmezse dur.
+- [ ] **Dosyayı doğrula.** [GitHub Actions](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) içindeki başarılı sürümden `Border-Control-2048-0.9.0-Windows-x64.zip` arşivini indir ve çıkar. PowerShell'de `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Border Control 2048.exe'` sonucunu aynı çalışmanın **Smoke test** adımındaki EXE özetiyle karşılaştır. Eşleşmezse dur.
 - [ ] **İlk açılışı dene.** Paket imzasız. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) uyarısı çıkarsa metni ve sürümü kaydet. Uyarıyı atlama veya korumayı kapatma. Engellenen cihazda testi durdur ve imzalı paketle yeniden dene.
 - [ ] **Performansı ölç.** İşletim sistemi, işlemci, grafik birimi ve RAM'i kaydet. 1280 × 720 ve 1920 × 1080'de soğuk açılış süresini, en yüksek bellek ve disk kullanımını ölç. [Gereksinim tahminlerini](STEAM_LISTING.md) gerçek sonuçlarla güncelle.
 - [ ] **Bir vardiyayı tamamla.** Beş günde 30 başvuruyu incele. Her sabah telsiz bültenini Enter ile veya tek tıkla geç. Kısa paraziti, taramayı, iki damgayı ve günlük 20 kredi giderini doğrula. [Hatasız karar dizileriyle](../README.md#hızlı-doğrulama) 40, 80, 120, 160 ve 200 kredi ile Örnek Memur rütbesini bekle. Türkçe ve İngilizce ipuçlarını, sesi, Esc ve tam ekranı dene. Dördüncü gün ışık 1,3 saniye hafifçe dalgalanmalı. Azaltılmış harekette yalnız sabit ton değişimini görmelisin.
 - [ ] **Kaydı geri yükle.** İkinci bir vardiyada bir karardan sonra uygulamayı kapatıp aç. Devam Et ile sıradaki belgeyi, bakiyeyi ve dil tercihini kontrol et. Sıfırla ile ilk güne dön. İlk gün iki yanlış ve dört doğru kararla −10 kredi, iflas ve yeniden başlatmayı doğrula. Varsa eski üçüncü gün kaydından dördüncü güne geç. Bilinmeyen geçmiş seçimlere sonuç atanmamalı.
+
+### Yerel başarımlar ve geçmiş
+
+- [ ] **Paneli dene.** Başlık ve Esc menülerinden **Başarımlar (X/8)** panelini aç. [Sekiz tanımı](ACHIEVEMENTS.json) iki dilde karşılaştır. Enter ve Boşluk ile düğmeleri etkinleştir. Bildirimler sağ üstte sırayla üçer saniye görünmeli. Hareketi azaltma ayarını da dene.
+- [ ] **Arşivi doğrula.** Altı vardiya bitir. **Son 5 Vardiya** sekmesinde yalnızca son beş kaydın tarih, gün, kasa, doğru ve yanlış sayıları, rüşvet durumu ve rütbesini kontrol et. Normal sıfırlama ve uygulamayı yeniden açma arşivi korumalı.
+- [ ] **Kayıt aktarımını ve silmeyi sına.** Ayrı bir test profilinde v0.2–v0.8 kayıtlarının `shift-v5` biçimine aktarımını dene. Eski kayıtta tarama kanıtı yoksa **Geiger Gözcüsü** açılmamalı. Yeni oyunda yüksek dozu ölçüp reddederek başarımı doğrula. Panelde **Tüm Verileri ve Başarımları Sil** seçeneğinden önce vazgeç, ardından yeniden açıp onayla. Yalnız dil ve ses tercihleri kalmalı.
 
 **Ek senaryolar** · İnsani istisnayı onaylayınca 15 kredi ceza alıp ertesi sabah olumlu haber aldığını doğrula. Rüşveti kabul edince kasa 10 kredi artmalı, yanlış sayısı yükselmeli ve disiplin notu düşmeli. Vardiya notunu kontrol et. 30 kararda üç yanlış ve rüşvet yoksa Örnek Memur, rüşvet varsa Şüpheli Nöbetçi, dört yanlışta Sınır İhlali bekle.
 
@@ -29,7 +35,7 @@ Kaynak klasöründe Node.js 24 ile `node scripts/release-check.cjs` çalıştır
 
 ## 4. Mağazayı ve inceleme materyallerini hazırla
 
-- [ ] [STEAM_LISTING.md](STEAM_LISTING.md) içindeki Türkçe ve İngilizce adları ve açıklamaları ilgili dil alanlarına aktar. Etiketleri, dil desteğini, gerçek geliştirici ve yayıncı bilgilerini, sistem gereksinimlerini, çıkış tarihini ve fiyatları doğrula.
+- [ ] [STEAM_LISTING.md](STEAM_LISTING.md) içindeki Türkçe ve İngilizce adları ve açıklamaları ilgili dil alanlarına aktar. Etiketleri, dil desteğini, gerçek geliştirici ve yayıncı bilgilerini, sistem gereksinimlerini, çıkış tarihini ve fiyatları doğrula. Başarımlar yerel olduğu için Steam Başarımları özelliğini işaretleme.
 - [ ] `steam_store/capsules/` altındaki dosyaları [ilgili görsel alanlarına](https://partner.steamgames.com/doc/store/assets) yükle. Logo ve panoramayı ayrı katmanlarda tut.
   - `header_capsule_920x430.png`
   - `small_capsule_462x174.png`

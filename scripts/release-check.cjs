@@ -10,6 +10,11 @@ const workflow = ".github/workflows/build-windows.yml";
 const trailerWorkflow = ".github/workflows/record-trailer.yml";
 const trailerGuide = "steam_store/trailer/README.md";
 const checklist = "steam_store/LAUNCH_CHECKLIST.md";
+const achievements = "steam_store/ACHIEVEMENTS.json";
+const awardIds = [
+  "FIRST_SHIFT", "CLEAN_HANDS", "BRIBE_TAKER", "MERCIFUL_GUARD",
+  "RADIATION_HAWK", "PERFECT_RUN", "SURVIVOR_FIVE", "BANKRUPT_SHIFT"
+];
 const images = [
   "header_capsule_920x430.png", "small_capsule_462x174.png",
   "main_capsule_1232x706.png", "library_capsule_600x900.png",
@@ -21,7 +26,7 @@ const required = [
   "index.html", "style.css", "game.js", "README.md", workflow, checklist,
   trailerWorkflow, trailerGuide, "steam_store/record_trailer.cjs",
   "audio/manifest.js", "audio/prepare.cjs", "desktop/icon.ico", "desktop/icon.svg",
-  "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md",
+  "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md", achievements,
   "steam_store/steampipe/app_build.vdf", "steam_store/steampipe/depot_build_win64.vdf"
 ];
 
@@ -63,6 +68,8 @@ function checkVersion() {
     const gate = job.indexOf("run: node scripts/release-check.cjs");
     assert(gate >= 0 && gate < job.indexOf(command), file + " içinde yayın denetimi " + command + " öncesinde çalışmalı");
   }
+  assert(text(trailerWorkflow).includes("TRAILER_VERSION: '" + tag + "'"),
+    trailerWorkflow + " içindeki fragman sürümü " + tag + " olmalı");
   return tag;
 }
 
@@ -71,9 +78,49 @@ function checkVersion() {
 function checkCampaignUI() {
   const ids = Array.from(text("index.html").matchAll(/\sid\s*=\s*["']([^"']+)["']/g), match => match[1]);
   for (const id of ["title-play", "radio-bulletin", "radio-text", "begin-shift", "shift-note",
-    "discipline", "day-report", "final-screen", "final-count", "total-correct", "total-wrong"]) {
+    "discipline", "day-report", "final-screen", "final-count", "total-correct", "total-wrong",
+    "title-awards", "pause-awards", "archive-dialog", "archive-close", "achievement-list", "history-list", "award-toast"]) {
     assert(ids.filter(value => value === id).length === 1, "index.html içinde bir adet #" + id + " olmalı");
   }
+}
+
+function checkAchievements() {
+  let records;
+  try {
+    records = JSON.parse(text(achievements));
+  } catch (error) {
+    throw Error(achievements + " geçerli JSON olmalı — " + error.message);
+  }
+  assert(Array.isArray(records) && records.length === awardIds.length,
+    achievements + " tam olarak " + awardIds.length + " başarım içeren bir dizi olmalı");
+  const seen = new Set();
+  for (const [index, record] of records.entries()) {
+    const id = record?.id;
+    assert(awardIds.includes(id), achievements + " içinde tanınmayan kimlik, kayıt " + (index + 1));
+    assert(!seen.has(id), achievements + " içinde tekrarlanan kimlik — " + id);
+    seen.add(id);
+    for (const lang of ["tr", "en"]) {
+      for (const key of ["name", "description"]) {
+        const value = record[lang]?.[key];
+        assert(typeof value === "string" && value.trim(),
+          achievements + " içinde " + id + "." + lang + "." + key + " dolu bir metin olmalı");
+      }
+    }
+  }
+  // Read only the data literal. Never execute the game during release checks.
+  const game = text("game.js");
+  const declaration = "const ACHIEVEMENTS = ";
+  const start = game.indexOf(declaration);
+  assert(start >= 0, "game.js içinde ACHIEVEMENTS dizisi eksik");
+  const end = game.indexOf("];", start + declaration.length);
+  assert(end >= 0, "game.js içinde ACHIEVEMENTS dizisi tamamlanmamış");
+  let embedded;
+  try {
+    embedded = JSON.parse(game.slice(start + declaration.length, end + 1));
+  } catch (error) {
+    throw Error("game.js içindeki ACHIEVEMENTS geçerli JSON olmalı — " + error.message);
+  }
+  assert.deepEqual(embedded, records, "game.js içindeki başarımlar " + achievements + " ile eşleşmiyor");
 }
 
 function checkManifest() {
@@ -92,6 +139,8 @@ function main() {
   console.log("OK", tag, "·", required.length, "dosya · web, belgeler ve Windows sürümü");
   checkCampaignUI();
   console.log("OK kampanya · telsiz bülteni, vardiya, disiplin ve final alanları");
+  checkAchievements();
+  console.log("OK", achievements, "·", awardIds.length, "benzersiz kimlik · TR/EN ad ve açıklama · arşiv");
   const sounds = checkManifest();
   console.log("OK audio/manifest.js ·", sounds, "MP3 · Web Audio yedeği");
   checkPng(read("desktop/icon.png"), 256, 256, true);

@@ -32,6 +32,23 @@ const COPY = {
   fsError: ["Tam ekrana geçilemedi.","Full screen is unavailable."],
   unavailable: ["Desteklenmiyor","Unavailable"],
   startOver: ["Yeni vardiya","New shift"],
+  archive: ["Nöbetçi sicili","Officer file"],
+  awards: ["Başarımlar","Achievements"],
+  earnedAward: ["Başarım açıldı","Achievement unlocked"],
+  locked: ["Kilitli","Locked"],
+  unlocked: ["Açık","Unlocked"],
+  records: ["Son 5 vardiya","Last 5 shifts"],
+  noHistory: ["Henüz kapanmış vardiya yok.","No completed shifts on file."],
+  fileHelp: ["Beşinci günün sonunda veya iflas ettiğinde sonuç burada görünür.","Finish day five or go bankrupt to log a shift here."],
+  filedOn: ["Tarih","Date"],
+  conduct: ["Disiplin","Conduct"],
+  clearRecord: ["Temiz","Clear"],
+  grade: ["Rütbe","Rank"],
+  close: ["Kapat","Close"],
+  erase: ["Tüm verileri ve başarımları sil","Erase all data and achievements"],
+  eraseTitle: ["Sicili tamamen sil?","Erase the entire file?"],
+  eraseMessage: ["Vardiyan, geçmişin ve tüm başarımların kalıcı olarak silinecek. Dil ve ses tercihlerin korunacak.","Your shift, history and achievements will be permanently erased. Language and sound settings will be kept."],
+  eraseYes: ["Tümünü sil","Erase all"],
   storageShort: ["Kayıt kapalı","Saving disabled"],
   storageLong: ["Kayıt kapalı. Bu oturum saklanmayacak.","Saving is disabled. Progress will be lost."],
   day: ["GÜN","DAY"],
@@ -334,18 +351,66 @@ function inspect(day, person) {
   return { valid: true, reason: t("valid") };
 }
 
+// Embedded also in the offline build. The release check compares these texts
+// to the public Steam mapping without requesting a JSON file over file://.
+const ACHIEVEMENTS = [
+  {
+    "id": "FIRST_SHIFT",
+    "tr": {"name":"İlk Vardiyayı Tamamla","description":"İlk günü iflas etmeden bitir."},
+    "en": {"name":"First Shift","description":"Finish day one without going broke."}
+  },
+  {
+    "id": "CLEAN_HANDS",
+    "tr": {"name":"Temiz Eller","description":"Rüşvet almadan beş günü tamamla."},
+    "en": {"name":"Clean Hands","description":"Finish all five days without taking a bribe."}
+  },
+  {
+    "id": "BRIBE_TAKER",
+    "tr": {"name":"Karanlık Pazarlık","description":"Nora’nın teklifini kabul et."},
+    "en": {"name":"A Shady Deal","description":"Accept Nora’s offer."}
+  },
+  {
+    "id": "MERCIFUL_GUARD",
+    "tr": {"name":"Vicdanlı Nöbetçi","description":"Sema veya İnci için kuralı esnet."},
+    "en": {"name":"Merciful Guard","description":"Bend the rules for Sema or İnci."}
+  },
+  {
+    "id": "RADIATION_HAWK",
+    "tr": {"name":"Geiger Gözcüsü","description":"Yüksek dozu ölç ve geçişi reddet."},
+    "en": {"name":"Geiger Watch","description":"Scan a high dose and turn the applicant away."}
+  },
+  {
+    "id": "PERFECT_RUN",
+    "tr": {"name":"Kusursuz Vardiya","description":"30 doğru ve 200 krediyle Örnek Memur ol."},
+    "en": {"name":"Perfect Shift","description":"Earn Model Officer with 30 correct calls and 200 CR."}
+  },
+  {
+    "id": "SURVIVOR_FIVE",
+    "tr": {"name":"Beş Gün Hayatta","description":"Beş günü iflas etmeden bitir."},
+    "en": {"name":"Five Days Alive","description":"Get through five days without going broke."}
+  },
+  {
+    "id": "BANKRUPT_SHIFT",
+    "tr": {"name":"Kasa Çöktü","description":"Vardiyayı iflasla bitir."},
+    "en": {"name":"Empty Till","description":"End a shift in bankruptcy."}
+  }
+];
+const awardById = new Map(ACHIEVEMENTS.map(a => [a.id, a]));
+
 // Storing the settled counts makes both charging and restoring a report idempotent.
 function newShift(day = 1, carry = 0, sound = true, previous = null) {
   return { day, carry, sound, correct: 0, wrong: 0, scanned: false, credits: carry,
     active: true, streak: previous?.streak ?? 0, longest: previous?.longest ?? 0,
     partial: previous?.partial ?? false, briefed: false, surgeSeen: false,
-    choices: { ...previous?.choices } };
+    choices: { ...previous?.choices }, filed: false,
+    achievements: [...(previous?.achievements ?? [])], history: [...(previous?.history ?? [])] };
 }
 const processed = record => record.correct + record.wrong;
 const settled = record => processed(record) === PER_DAY;
 const bribeIncome = s => s.day === 4 && s.choices.bribe ? BRIBE : 0;
 const netChange = s => s.correct * AWARD - s.wrong * PENALTY + bribeIncome(s) - (settled(s) ? COST : 0);
-const SAVE = "sinir-kontrolu-2048:shift-v4";
+const SAVE = "sinir-kontrolu-2048:shift-v5";
+const CAMPAIGN_SAVE = "sinir-kontrolu-2048:shift-v4";
 const OLD_SAVE = "sinir-kontrolu-2048:shift-v3";
 const PREVIOUS_SAVE = "sinir-kontrolu-2048:shift-v2";
 
@@ -381,9 +446,9 @@ function score(s, correct, approved) {
 function emptySlot(sound = true) {
   return { ...newShift(1, 0, sound), active: false };
 }
-function loadShift() {
+function readShift() {
   try {
-    const current = localStorage.getItem(SAVE);
+    const current = localStorage.getItem(SAVE) ?? localStorage.getItem(CAMPAIGN_SAVE);
     const raw = current ?? localStorage.getItem(OLD_SAVE);
     const legacy = raw === null;
     const s = JSON.parse(raw ?? localStorage.getItem(PREVIOUS_SAVE));
@@ -424,8 +489,66 @@ function loadShift() {
   } catch { /* Unsupported storage or an interrupted write. */ }
   return emptySlot();
 }
+const finished = s => settled(s) && (s.credits < 0 || s.day === DAYS.length);
+function validSummary(row) {
+  return row && Number.isSafeInteger(row.date) && row.date > 0 && row.date < 8640000000000000
+    && Number.isInteger(row.day) && row.day >= 1 && row.day <= DAYS.length
+    && Number.isInteger(row.correct) && Number.isInteger(row.wrong)
+    && row.correct >= 0 && row.wrong >= 0 && row.correct + row.wrong === row.day * PER_DAY
+    && Number.isSafeInteger(row.credits) && typeof row.bribe === "boolean"
+    && ["failed","exemplary","watch","breach"].includes(row.rank);
+}
+
+// Only infer awards backed by a decision or by a settled shift. In particular,
+// a stored scan at the desk does not prove how the player used its result.
+function recordProgress(s, scannedRejection = false) {
+  const earned = [];
+  const add = id => {
+    if (!s.achievements.includes(id)) {
+      s.achievements.push(id);
+      earned.push(id);
+    }
+  };
+  if (s.day > 1 || (settled(s) && s.credits >= 0)) add("FIRST_SHIFT");
+  if (s.choices.antenna || s.choices.insulin) add("MERCIFUL_GUARD");
+  if (s.choices.bribe) add("BRIBE_TAKER");
+  if (scannedRejection) add("RADIATION_HAWK");
+  if (finished(s)) {
+    const failed = s.credits < 0;
+    const { id, correct, wrong } = assessment(s);
+    if (failed) add("BANKRUPT_SHIFT");
+    else {
+      add("SURVIVOR_FIVE");
+      if (s.choices.bribe === false) add("CLEAN_HANDS");
+      if (correct === 30 && s.credits === 200 && id === "exemplary") add("PERFECT_RUN");
+    }
+    if (!s.filed) {
+      s.history.unshift({ date: Date.now(), day: s.day, credits: s.credits, correct, wrong,
+        bribe: !!s.choices.bribe, rank: failed ? "failed" : id });
+      s.history.length = Math.min(s.history.length, 5);
+      s.filed = true;
+    }
+  }
+  return earned;
+}
+function loadShift() {
+  const s = readShift();
+  s.achievements = Array.isArray(s.achievements)
+    ? [...new Set(s.achievements.filter(id => awardById.has(id)))] : [];
+  s.history = Array.isArray(s.history) ? s.history.filter(validSummary).slice(0, 5) : [];
+  s.filed = s.filed === true && finished(s) && s.history.length > 0;
+  recordProgress(s);
+  return s;
+}
+function resetProgress(s, active = false) {
+  const clean = active ? newShift(1, 0, s.sound) : emptySlot(s.sound);
+  clean.achievements = s.achievements;
+  clean.history = s.history;
+  return clean;
+}
 function save() {
   try {
+    // One synchronous write commits the decision, credits, awards and history together.
     localStorage.setItem(SAVE, JSON.stringify(state));
     $("storage-warning").hidden = true;
     $("menu-warning").hidden = true;
@@ -908,6 +1031,130 @@ let displayed;
 let decision;
 let pausedFocus;
 
+// Each notice has its own three seconds, independent of the decision timer.
+const awardQueue = [];
+let noticeTimer;
+function drawAwards() {
+  for (const el of document.querySelectorAll(".award-count"))
+    el.textContent = "(" + state.achievements.length + "/" + ACHIEVEMENTS.length + ")";
+  if (awardQueue.length) text("award-name", awardById.get(awardQueue[0])[lang].name);
+}
+function showNotice() {
+  const band = $("award-toast");
+  band.hidden = !awardQueue.length;
+  if (band.hidden) return;
+  band.dataset.id = awardQueue[0];
+  drawAwards();
+  noticeTimer = setTimeout(() => {
+    awardQueue.shift();
+    showNotice();
+  }, 3000);
+}
+function notifyAwards(ids) {
+  if (!ids.length) return;
+  const idle = !awardQueue.length;
+  awardQueue.push(...ids);
+  drawAwards();
+  if (idle) showNotice();
+}
+
+// Single-colour insignia punched into the officer's file.
+const badges = {
+  FIRST_SHIFT: "M5 27V5h22v22H5M10 11h12M10 16h4m-3 6 3 3 8-8",
+  CLEAN_HANDS: "M16 3 5 7v8q0 9 11 14 11-5 11-14V7ZM10 15l4 4 8-9",
+  BRIBE_TAKER: "M3 8h26v16H3ZM7 12l2-1m14 10 2-1M16 11a5 5 0 1 0 .01 10A5 5 0 0 0 16 11",
+  MERCIFUL_GUARD: "M16 27 5 16C-1 7 10 1 16 10c6-9 17-3 11 6ZM12 16h8m-4-4v8",
+  RADIATION_HAWK: "M3 23a14 14 0 1 1 26 0ZM16 4v4M6 10l3 3m17-3-3 3M16 19l5-8m-9 16h8",
+  PERFECT_RUN: "M16 3l4 9 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1Z",
+  SURVIVOR_FIVE: "M5 24h22M3 28h26M8 23a8 8 0 1 1 16 0M16 4v6M5 10l4 4m18-4-4 4",
+  BANKRUPT_SHIFT: "M3 9h26v15H3ZM13 4l-2 11 9-2-4 15M7 14v5m18-5v5"
+};
+function renderArchive() {
+  $("achievement-list").replaceChildren(...ACHIEVEMENTS.map(entry => {
+    const unlocked = state.achievements.includes(entry.id);
+    const item = document.createElement("li");
+    item.dataset.id = entry.id;
+    item.classList.toggle("unlocked", unlocked);
+    item.innerHTML = '<svg aria-hidden="true" viewBox="0 0 32 32"><path d="' + badges[entry.id] +
+      '"/></svg><div><strong></strong><span></span></div><i></i>';
+    item.querySelector("strong").textContent = entry[lang].name;
+    item.querySelector("span").textContent = entry[lang].description;
+    const stamp = item.querySelector("i");
+    stamp.textContent = unlocked ? "✓" : "";
+    stamp.setAttribute("role", "img");
+    stamp.setAttribute("aria-label", t(unlocked ? "unlocked" : "locked"));
+    return item;
+  }));
+  $("history-list").replaceChildren(...state.history.map(row => {
+    const tr = document.createElement("tr");
+    const date = new Date(row.date);
+    const label = [pad(date.getDate()),pad(date.getMonth()+1),date.getFullYear()].join(".");
+    const cells = [label,pad(row.day),money(row.credits),row.correct+" / "+row.wrong,
+      t(row.bribe ? "illicit" : "clearRecord"),t(row.rank)];
+    for (const value of cells) tr.insertCell().textContent = value;
+    tr.cells[0].title = date.toLocaleString(lang);
+    tr.classList.toggle("misconduct",row.bribe);
+    tr.classList.toggle("insolvent",row.rank === "failed");
+    return tr;
+  }));
+  $("empty-history").hidden = state.history.length > 0;
+}
+function selectArchiveTab(history) {
+  for (const [id, selected] of [["achievements-tab", !history],["history-tab", history]]) {
+    $(id).setAttribute("aria-selected", String(selected));
+    $(id).tabIndex = selected ? 0 : -1;
+  }
+  $("awards-page").hidden = history;
+  $("history-page").hidden = !history;
+  focusOn(history ? "history-tab" : "achievements-tab");
+}
+function openArchive() {
+  if (phase !== "title" && dialog !== "pause") return;
+  dialog = "archive";
+  $("title-screen").inert = true;
+  $("pause-dialog").hidden = true;
+  renderArchive();
+  $("archive-dialog").hidden = false;
+  selectArchiveTab(false);
+}
+function closeArchive() {
+  $("archive-dialog").hidden = true;
+  if (phase === "title") {
+    dialog = null;
+    $("title-screen").inert = false;
+    focusOn("title-awards");
+  } else {
+    dialog = "pause";
+    $("pause-dialog").hidden = false;
+    focusOn("pause-awards");
+  }
+}
+function cancelErase() {
+  dialog = "archive";
+  $("erase-dialog").hidden = true;
+  $("archive-dialog").hidden = false;
+  focusOn("erase-data");
+}
+function eraseArchive() {
+  if (dialog !== "erase") return;
+  cancelTimer();
+  resetLamp();
+  clearTimeout(noticeTimer);
+  awardQueue.length = 0;
+  $("award-toast").hidden = true;
+  audio.stop();
+  audio.resume();
+  dialog = null;
+  $("erase-dialog").hidden = true;
+  $("console").classList.remove("frozen");
+  state = emptySlot(state.sound);
+  // Preserve sound and locale. Never clear unrelated storage on the Pages origin.
+  showTitle();
+  try {
+    for (const key of [CAMPAIGN_SAVE,OLD_SAVE,PREVIOUS_SAVE]) localStorage.removeItem(key);
+  } catch { /* A restricted browser may only permit in-memory progress. */ }
+}
+
 // A single pending transition covers both scans and the delay after stamping.
 // Opening a dialog pauses the clock without repeating a decision or a sound.
 let pending;
@@ -1100,9 +1347,11 @@ function decide(approved) {
   audio.unlock();
   audio.stamp(approved, correct);
   score(state, correct, approved);
+  const awards = recordProgress(state, decision.scanned && displayed.dose >= LIMIT && !approved && correct);
   if (!correct) $("console").classList.add("fault");
   // Persist the next file before animating. Reloading cannot replay a decision.
   save();
+  notifyAwards(awards);
   drawCounters();
   drawApplicantText();
   const stamp = $("decision-stamp");
@@ -1187,7 +1436,7 @@ function startShift(next) {
 function nextDay() {
   if (phase !== "report" && phase !== "final") return;
   startShift(state.credits < 0 || state.day === DAYS.length
-    ? newShift(1, 0, state.sound) : newShift(state.day + 1, state.credits, state.sound, state));
+    ? resetProgress(state, true) : newShift(state.day + 1, state.credits, state.sound, state));
 }
 
 function fullscreenLabel() {
@@ -1210,6 +1459,7 @@ async function toggleFullscreen() {
 function localize() {
   document.documentElement.lang = lang;
   document.title = t("title");
+  drawAwards();
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-label]").forEach(el => el.setAttribute("aria-label", t(el.dataset.label)));
   $("pause").title = t("pause");
@@ -1277,8 +1527,20 @@ function cancelReset() {
 }
 
 $("title-play").onclick = () => {
-  if (phase === "title" && !dialog) startShift(state.active ? state : newShift(1, 0, state.sound));
+  if (phase === "title" && !dialog) startShift(state.active ? state : resetProgress(state, true));
 };
+$("title-awards").onclick = $("pause-awards").onclick = openArchive;
+$("archive-close").onclick = closeArchive;
+$("achievements-tab").onclick = () => selectArchiveTab(false);
+$("history-tab").onclick = () => selectArchiveTab(true);
+$("erase-data").onclick = () => {
+  dialog = "erase";
+  $("archive-dialog").hidden = true;
+  $("erase-dialog").hidden = false;
+  focusOn("cancel-erase");
+};
+$("cancel-erase").onclick = cancelErase;
+$("confirm-erase").onclick = eraseArchive;
 $("begin-shift").onclick = () => { if (phase === "radio") enterDesk(); };
 $("sound").onclick = $("title-sound").onclick = $("pause-sound").onclick = () => {
   state.sound = !state.sound;
@@ -1303,9 +1565,9 @@ $("confirm-reset").onclick = () => {
   if (phase === "title") {
     dialog = null;
     $("reset-dialog").hidden = true;
-    state = emptySlot(state.sound);
+    state = resetProgress(state);
     showTitle();
-  } else startShift(newShift(1, 0, state.sound));
+  } else startShift(resetProgress(state, true));
 };
 
 document.addEventListener("keydown", event => {
@@ -1316,8 +1578,9 @@ document.addEventListener("keydown", event => {
     return;
   }
   if (key === "tab") {
-    const panel = {title: "title-screen", radio: "radio-bulletin", report: "day-report", reset: "reset-dialog", final: "final-screen", pause: "pause-dialog"}[dialog || phase] || "console";
-    const controls = [...$(panel).querySelectorAll("button:enabled")];
+    const panel = {title: "title-screen", radio: "radio-bulletin", report: "day-report", reset: "reset-dialog",
+      final: "final-screen", pause: "pause-dialog", archive: "archive-dialog", erase: "erase-dialog"}[dialog || phase] || "console";
+    const controls = [...$(panel).querySelectorAll("button:enabled")].filter(b => b.tabIndex >= 0);
     const edge = event.shiftKey ? 0 : controls.length - 1;
     if (controls.length && (document.activeElement === controls[edge] || !controls.includes(document.activeElement))) {
       event.preventDefault();
@@ -1327,21 +1590,28 @@ document.addEventListener("keydown", event => {
   }
   if (key === "escape") {
     event.preventDefault();
-    if (dialog === "reset") cancelReset();
+    if (dialog === "archive") closeArchive();
+    else if (dialog === "erase") cancelErase();
+    else if (dialog === "reset") cancelReset();
     else if (dialog === "pause") resume();
     else pause();
     return;
   }
+  if (dialog === "archive" && event.target.matches('[role="tab"]') && ["arrowleft","arrowright","home","end"].includes(key)) {
+    event.preventDefault();
+    selectArchiveTab(key === "end" || (key !== "home" && $("history-page").hidden));
+    return;
+  }
   if (dialog || phase === "title") return;
   if (phase === "radio") {
-    if (key === "enter") {
+    if (key === "enter" || key === " ") {
       event.preventDefault();
       enterDesk();
     }
     return;
   }
   if (phase === "report" || phase === "final") {
-    if (key === "enter") {
+    if (key === "enter" || key === " ") {
       event.preventDefault();
       nextDay();
     }

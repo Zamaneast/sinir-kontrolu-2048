@@ -7,9 +7,9 @@
   <meta name="description" content="Kuzey Sığınağı'nda beş gün, otuz kişi. Telsizi dinle, belgeleri incele, radyasyonu ölç ve kapıdan kimin geçeceğine karar ver.">
   <title>Sınır Kontrolü: 2048</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23212625' d='M0 0H60V60H0Z'/%3E%3Cpath fill='%23eab36e' d='M5 48L30 6 55 48H39V32H21V48Z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=0.8.0">
-  <script src="audio/manifest.js?v=0.8.0" defer></script>
-  <script src="game.js?v=0.8.0" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.9.0">
+  <script src="audio/manifest.js?v=0.9.0" defer></script>
+  <script src="game.js?v=0.9.0" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -17,6 +17,10 @@
     <path fill="currentColor" fill-rule="evenodd" d="M32 1 61 17V47L32 63 3 47V17ZM32 6 7 20V44L32 58 57 44V20ZM11 32 32 13 53 32V37H11ZM26 24 32 30 38 24 32 26ZM11 40H26V50L11 42ZM38 40H53V42L38 50Z"/>
   </symbol>
   <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 5 18"/></symbol>
+  <symbol id="medal-icon" viewBox="0 0 32 32">
+    <path d="m9 18-3 12 7-3 3 4 3-4 7 3-3-12M16 2l3 2 4 .4 1 3.6 2.5 3.2-1.9 3.5-.7 4-4 1-3.9 2-3.9-2-4-1-.7-4-1.9-3.5L8 8l1-3.6 4-.4Z"/>
+    <path d="m16 6 1.7 3.6 4 .5-2.9 2.8.7 4-3.5-1.8-3.5 1.8.7-4-2.9-2.8 4-.5Z" fill="currentColor" stroke="none"/>
+  </symbol>
   <symbol id="bio" viewBox="0 0 40 40"><g fill="currentColor"><circle cx="20" cy="20" r="4"/><path id="sector" d="M2 20A18 18 0 0 1 11 4.41L17 14.8A6 6 0 0 0 14 20Z"/><use href="#sector" transform="rotate(120 20 20)"/><use href="#sector" transform="rotate(240 20 20)"/></g></symbol>
   <symbol id="check" viewBox="0 0 32 32"><path d="M4 16 12 24 28 7"/></symbol>
   <symbol id="cross" viewBox="0 0 32 32"><path d="M6 6 26 26M6 26 26 6"/></symbol>
@@ -215,7 +219,10 @@
           <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 1 18 10 3 19Z"/></svg>
           <span id="play-label">BAŞLA</span><kbd>ENTER ↵</kbd>
         </button>
-        <button id="title-reset" type="button" disabled>
+          <button id="title-awards" type="button" aria-haspopup="dialog">
+            <svg class="medal" aria-hidden="true"><use href="#medal-icon"/></svg><span data-i18n="awards"></span><b class="award-count"></b>
+          </button>
+          <button id="title-reset" type="button" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#reset-icon"/></svg><span data-i18n="reset"></span>
         </button>
       </nav>
@@ -230,7 +237,7 @@
         <span id="menu-sound-label"></span>
       </button>
     </div>
-    <small class="build">v0.8.0</small>
+    <small class="build">v0.9.0</small>
   </section>
   <div id="console" tabindex="-1" hidden>
     <header class="topbar steel">
@@ -428,6 +435,7 @@
       <h2 id="pause-heading" data-i18n="paused"></h2>
       <button id="resume" type="button"><span data-i18n="back"></span><kbd>ESC</kbd></button>
       <div class="options">
+        <button id="pause-awards" type="button" aria-haspopup="dialog"><span data-i18n="awards"></span><b class="award-count"></b></button>
         <button id="pause-sound" type="button"><span data-i18n="sound"></span><b id="pause-sound-state"></b></button>
         <button id="pause-lang" type="button"><span data-i18n="locale"></span><b class="language"><span>TR</span> / <span>EN</span></b></button>
         <button id="fullscreen" type="button"><span data-i18n="fullscreen"></span><b id="fs-state"></b></button>
@@ -437,6 +445,45 @@
     </article>
   </section>
 
+  <section class="overlay" id="archive-dialog" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
+    <article class="sheet paper dossier">
+      <header class="sheet-top">
+        <svg aria-hidden="true"><use href="#emblem"/></svg>
+        <div><small><span data-i18n="station"></span> / <span data-i18n="gate"></span></small><h2 id="archive-title" data-i18n="archive"></h2></div>
+        <div class="file-code" aria-hidden="true">SB · 07 <i class="barcode"></i></div>
+      </header>
+      <div class="file-tabs" role="tablist" aria-labelledby="archive-title">
+        <button type="button" role="tab" id="achievements-tab" aria-controls="awards-page" aria-selected="true"><span data-i18n="awards"></span> <b class="award-count"></b></button>
+        <button type="button" role="tab" id="history-tab" aria-controls="history-page" aria-selected="false" tabindex="-1" data-i18n="records"></button>
+      </div>
+      <div id="awards-page" role="tabpanel" aria-labelledby="achievements-tab"><ul id="achievement-list"></ul></div>
+      <div id="history-page" role="tabpanel" aria-labelledby="history-tab" hidden>
+        <table id="history-table">
+          <thead><tr><th data-i18n="filedOn"></th><th data-i18n="day"></th><th data-i18n="balance"></th><th data-i18n="tally"></th><th data-i18n="conduct"></th><th data-i18n="grade"></th></tr></thead>
+          <tbody id="history-list"></tbody>
+        </table>
+        <div id="empty-history"><svg class="medal" aria-hidden="true"><use href="#medal-icon"/></svg><strong data-i18n="noHistory"></strong><p data-i18n="fileHelp"></p></div>
+      </div>
+      <footer>
+        <button type="button" id="erase-data" data-i18n="erase" aria-haspopup="dialog"></button>
+        <button type="button" id="archive-close"><span data-i18n="close"></span> <kbd>ESC</kbd></button>
+      </footer>
+    </article>
+  </section>
+  <section class="overlay" id="erase-dialog" role="alertdialog" aria-modal="true" aria-labelledby="erase-title" aria-describedby="erase-message" hidden>
+    <div class="sheet paper">
+      <h2 id="erase-title" data-i18n="eraseTitle"></h2>
+      <p id="erase-message" data-i18n="eraseMessage"></p>
+      <div class="choices">
+        <button type="button" id="cancel-erase" data-i18n="cancel"></button>
+        <button type="button" id="confirm-erase" data-i18n="eraseYes"></button>
+      </div>
+    </div>
+  </section>
+  <aside id="award-toast" class="steel" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <svg class="medal" aria-hidden="true"><use href="#medal-icon"/></svg>
+    <div><small data-i18n="earnedAward"></small><strong id="award-name"></strong></div>
+  </aside>
   <section class="overlay" id="reset-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title" hidden>
     <div class="sheet paper">
       <h2 id="reset-title"><span data-i18n="resetTitle"></span></h2>

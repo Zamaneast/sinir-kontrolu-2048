@@ -2,11 +2,11 @@
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v0.8.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+**v0.9.0 RC1** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
 
 ## English quick start
 
-[Play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/) or extract the source ZIP and open `index.html`. Press **TR / EN** on the title screen to switch to English. Select **Start** for five days at Gate 07. Read each morning’s radio bulletin, then press **Enter** or click **Begin Shift**. Check six permits a day against the rulebook. Watch the hints below the desk. Your decisions can change the next bulletin, and a bribe can cost you the top rank. Press **T** to scan, **A** or **←** to approve, **D** or **→** to reject. Press **Esc** to pause, change language or sound, toggle full screen or start over. Your language and progress are stored locally. A negative balance after the 20-credit daily expense ends the run.
+[Play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/) or extract the source ZIP and open `index.html`. Press **TR / EN** on the title screen to switch to English. Select **Start** for five days at Gate 07. Read each morning’s radio bulletin, then press **Enter** or click **Begin Shift**. Check six permits a day against the rulebook. Watch the hints below the desk. Your decisions can change the next bulletin, and a bribe can cost you the top rank. Press **T** to scan, **A** or **←** to approve, **D** or **→** to reject. Press **Esc** to pause, change language or sound, toggle full screen or start over. Use **Enter** or **Space** to activate a focused button. Open **Achievements** from the title screen or pause menu to check eight local achievements and compare your last five shifts. A shift is logged after day five or bankruptcy. Starting over keeps your history and achievements. **Erase all data and achievements** asks for confirmation and keeps only your language and sound preferences. Progress stays on this device. A negative balance after the 20-credit daily expense ends the run.
 
 ## Kurulum ve çalıştırma
 
@@ -16,12 +16,13 @@ ZIP paketini bir klasöre çıkar ve `index.html` dosyasını güncel bir masaü
 
 Masa 1280×720 boyutunda tasarlandı. Ekran oranı değiştiğinde arayüz ortalanır ve bütünüyle pencereye sığar. Küçük ekranlarda yazılar da küçülür. Sisteminde hareketi azaltmayı seçersen kâğıt, damga ve sarsıntı animasyonları kapanır. Dördüncü gün 1,3 saniye süren hafif ışık dalgalanması da bu ayarda sabit bir ton değişimine dönüşür.
 
-Açılışta **Başla** ile ilk telsiz bültenini aç. Her vardiyanın başında kısa bir parazit duyarsın. Mesajı okuduktan sonra **Vardiyaya Başla** düğmesine bir kez tıkla veya Enter tuşuna bas. **Devam Et** kayıtlı bültene, sıradaki başvuruya veya rapora döner. **Sıfırla** onay ister ve ses tercihini korur. Tab ve Shift+Tab ile düğmeler arasında dolaşabilirsin.
+Açılışta **Başla** ile ilk telsiz bültenini aç. Her vardiyanın başında kısa bir parazit duyarsın. Mesajı okuduktan sonra **Vardiyaya Başla** düğmesine bir kez tıkla veya Enter tuşuna bas. **Devam Et** kayıtlı bültene, sıradaki başvuruya veya rapora döner. **Sıfırla** onay ister. Tab ve Shift+Tab ile düğmeler arasında dolaşabilirsin.
 
 ## Masadaki kontroller
 
 | İşlem | Tuş |
 | --- | --- |
+| Odaktaki düğmeyi etkinleştir | Enter veya Boşluk (Space) |
 | Bültenden masaya geç | Enter |
 | Radyasyon tara | T |
 | Onayla | A veya sol ok |
@@ -35,6 +36,15 @@ Tüm işlemleri fareyle de yapabilirsin. **TR / EN** düğmesi başlık ekranın
 **Esc** veya üst çubuktaki duraklatma düğmesi taramayı ve damga sonrası beklemeyi durdurur. Bu menüden **Tam ekran** ile görünümü değiştirebilirsin. Bazı tarayıcılarda Esc önce tam ekrandan çıkar. Bu durumda menü için tekrar Esc kullan.
 
 Ses düğmesi telsiz parazitini, kâğıt hışırtısını, Geiger tıkırtısını, damgayı ve sonuç tonunu açar veya kapatır. Harici kayıt bulunmadığında sesler Web Audio ile üretilir. Dağıtımına izin verilen MP3 dosyalarını eklemek için [ses kılavuzuna](audio/README.md) bak. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
+
+## Başarımlar ve vardiya geçmişi
+
+Başlık ekranından veya oyun sırasında **Esc** menüsünden **Başarımlar (X/8)** panelini aç. Sayaç kazandığın yerel başarımların sayısını gösterir. Yeni bir başarım açıldığında sağ üstte üç saniye görünür. Birkaçını aynı anda kazanırsan bildirimler sırayla gelir. **Geiger Gözcüsü** için yüksek bir dozu ölçüp başvuruyu reddetmen gerekir.
+
+Beşinci günü bitirdiğinde veya iflas ettiğinde vardiyanın özeti **Son 5 Vardiya** sekmesine eklenir. Burada tarih, ulaştığın gün, kasa, doğru ve yanlış karar sayıları, rüşvet durumu ve rütbeyi karşılaştırabilirsin. Başarımlar ve geçmiş bu cihazdaki profile kaydedilir. Steam hesabına aktarılmaz.
+
+- **Sıfırla** mevcut oyunu başa alır. Başarımların ve vardiya geçmişin korunur.
+- Paneldeki **Tüm Verileri ve Başarımları Sil** seçeneği ayrıca onay ister. **Tümünü sil** ile onaylarsan oyun kaydı, geçmiş ve başarımlar silinir. Yalnızca dil ve ses tercihlerin kalır.
 
 ## Beş günlük vardiya
 
@@ -73,12 +83,12 @@ Beşinci günü borçsuz bitirirsen 30 dosyadaki doğru ve yanlış sayıların�
 
 Önce iflas, ardından ceza eşiği kontrol edilir. Dördüncü yanlışta ceza 60 krediye ulaşır ve sonuç **Sınır İhlali** olur. Rüşvet alındığında en iyi sonuç **Şüpheli Nöbetçi** olur.
 
-Aynı profilde ve adreste v0.2–v0.7 kayıtları `sinir-kontrolu-2048:shift-v4` biçimine aktarılır. Üçüncü günü borçsuz tamamlayan eski bir kayıttan dördüncü güne geçebilirsin. Önceki kayıtta bulunmayan seçimler boş bırakılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
+Aynı profilde ve adreste v0.2–v0.8 kayıtları `sinir-kontrolu-2048:shift-v5` biçimine aktarılır. Yalnızca eski kayıttan doğrulanabilen başarımlar açılır. Tarama yapıldığına dair kayıt yoksa **Geiger Gözcüsü** verilmez. Üçüncü günü borçsuz tamamlayan eski bir kayıttan dördüncü güne geçebilirsin. Önceki kayıtta bulunmayan seçimler boş bırakılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
 
 ## Windows x64 sürümünü indirme
 
 1. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) sayfasını GitHub oturumun açıkken ziyaret et.
-2. Yeşil işaretli v0.8.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.8.0-Windows-x64** bağlantısına tıkla.
+2. Yeşil işaretli v0.9.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.9.0-Windows-x64** bağlantısına tıkla.
 3. ZIP'i çıkar. Uygulama imzasızdır. [Dosya doğrulama ve SmartScreen adımlarını](steam_store/LAUNCH_CHECKLIST.md) izle. `Border Control 2048.exe` kurulum gerektirmez.
 
 Yeni derleme başlatmak için depoya yazma yetkisiyle aynı iş akışında **Run workflow → main → Run workflow** seç. `v` ile başlayan bir Git etiketi gönderildiğinde de derleme otomatik başlar. Süresi dolmuş bir indirme için yeni bir çalışma gerekir.
@@ -103,7 +113,7 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 ## Fragman ve SteamPipe
 
-[Record gameplay trailer](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml) bölümünde v0.8.0 kaydını aç. **Artifacts** altındaki **Border-Control-2048-Trailer-1080p** arşivinde İngilizce oynanışın 54 saniyelik, sesli MP4 kaydı bulunur. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
+[Record gameplay trailer](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml) bölümünde v0.9.0 kaydını aç. **Artifacts** altındaki **Border-Control-2048-Trailer-1080p** arşivinde İngilizce oynanışın 54 saniyelik, sesli MP4 kaydı bulunur. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
 
 [SteamPipe kılavuzunda](steam_store/steampipe/README.md) Windows paketini hazırlama, dosya listesini önizleme ve SteamCMD ile yükleme adımları yer alır. VDF dosyalarında uygulama ve depo kimlikleri yer tutucudur. GitHub Actions, Steam'e yükleme veya dal değişikliği yapmaz.
 
@@ -113,13 +123,14 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 | --- | --- |
 | `index.html` | Başlık çizimi, telsiz bülteni, kontrol masası, belge, kitapçık, rapor ve final |
 | `style.css` | Metal ve kâğıt yüzeyler, ekran ölçeği, tarama ve damga animasyonları |
-| `game.js` | 30 başvuru ve portre, kurallar, seçimler, puanlama, ses, kayıt ve kontroller |
+| `game.js` | 30 başvuru ve portre, kurallar, seçimler, puanlama, ses, kayıt, yerel başarımlar, vardiya geçmişi ve kontroller |
 | `README.md` | Kullanım ve yayın rehberi |
 | `.nojekyll` | GitHub Pages için doğrudan statik yayın |
 | `.github/workflows/build-windows.yml` | Windows için taşınabilir uygulama derlemesi ve açılış testi |
 | `audio/manifest.js` | Harici ses listesi. Kayıt yoksa boş listeyle gelir. |
 | `audio/prepare.cjs` ve `audio/README.md` | İsteğe bağlı sesleri hazırlama aracı ve rehberi |
 | [steam_store/STEAM_LISTING.md](steam_store/STEAM_LISTING.md) | Türkçe ve İngilizce mağaza taslağı, etiket, sistem ve görsel planı |
+| [steam_store/ACHIEVEMENTS.json](steam_store/ACHIEVEMENTS.json) | Sekiz yerel başarımın Türkçe ve İngilizce tanımları |
 | [steam_store/LAUNCH_CHECKLIST.md](steam_store/LAUNCH_CHECKLIST.md) | Donanım ve ses testleri, Steamworks başvurusu, mağaza ve SteamPipe adımları |
 | `steam_store/capsules/` · `steam_store/render.cjs` · `steam_store/desk.svg` | Sekiz mağaza ve kütüphane görseli, iki simge, üretim aracı ve masa çizimi |
 | [steam_store/COMPLIANCE_NOTES.md](steam_store/COMPLIANCE_NOTES.md) | İçerik anketi için üretim yöntemleri, yapay zekâ desteği ve ses lisansı kayıtları |
@@ -132,7 +143,7 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 ## Hızlı doğrulama
 
-Yayın öncesinde proje kökünde Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Ek paket gerekmez. Araç dosyalara yazmadan zorunlu kaynakları, sürüm numaralarını, beş günlük akışın ekran öğelerini, Steam görsellerinin ölçülerini, saydamlığı ve ses listesini denetler. GitHub Actions, etiketin de eşleşmesini bekler. Hata varsa komut 1 döndürür ve Windows paketlemesi başlamaz.
+Yayın öncesinde proje kökünde Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Ek paket gerekmez. Araç dosyalara yazmadan zorunlu kaynakları, sürüm numaralarını, beş günlük akışın ekran öğelerini, oyundaki sekiz başarımın Türkçe ve İngilizce tanımlarla eşleşmesini, Steam görsellerinin ölçülerini, saydamlığı ve ses listesini denetler. GitHub Actions, etiketin de eşleşmesini bekler. Hata varsa komut 1 döndürür ve Windows paketlemesi başlamaz.
 
 Ses dosyaları değiştiyse `node audio/prepare.cjs` ile listeyi güncelle. Görsel hatasında ilgili üretim komutunu çalıştır. Ardından yayın denetimini tekrarla.
 
@@ -153,6 +164,6 @@ Her sabah bültende Enter’a bas. A onay, D ret anlamına gelir. İlk dört gü
 
 </details>
 
-Hatasız oyunda 30 doğruyla **Örnek Memur** olursun. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
+Hatasız oyunda 30 doğru ve 200 krediyle **Örnek Memur** olur, **Kusursuz Vardiya** başarımını açarsın. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
 
-Bu sürüm beş günlük tarayıcı ve Windows prototipidir. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.
+v0.9.0 RC1, beş günlük tarayıcı ve Windows sürümünün ilk yayın adayıdır. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.
