@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="rim" x1="0.22" y1="0" x2=".58" y2="1">
+      <stop stop-color="#fff1bd"/><stop offset=".22" stop-color="#ffbe55"/><stop offset=".75" stop-color="#e2762d"/><stop offset="1" stop-color="#aa411c"/>
+    </linearGradient>
+    <linearGradient id="vault" x1=".28" y1="0" x2=".74" y2="1">
+      <stop stop-color="#334e4d"/><stop offset=".54" stop-color="#162728"/><stop offset="1" stop-color="#080f13"/>
+    </linearGradient>
+    <linearGradient id="stone" x2=".22" y2="1">
+      <stop stop-color="#fffacc"/><stop offset=".5" stop-color="#ffdf8e"/><stop offset="1" stop-color="#ec973d"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#ffe180"/><stop offset=".3" stop-color="#ff9d22"/><stop offset="1" stop-color="#c23f19"/>
+    </linearGradient>
+  </defs>
+  <path d="M128 8 232 66V190L128 248 24 190V66Z" stroke="#0b1619" stroke-width="13" stroke-linejoin="round" fill="url(#rim)"/>
+  <path fill="url(#vault)" d="M128 26 216 76V180L128 230 40 180V76Z"/>
+  <path fill="#060f13" d="M128 60 206 128V185L128 230 50 185V128Z"/>
+  <path fill="url(#stone)" fill-rule="evenodd" d="M128 47 202 113V133H54V113ZM104 88 128 110 152 88 128 96ZM54 144H102V197L54 170ZM154 144H202V170L154 197Z"/>
+  <path fill="#fff3b2" d="M54 113 128 47 202 113 128 57ZM54 144H102V149H54ZM154 144H202V149H154Z"/>
+  <path fill="url(#beam)" d="M120 144H136V193L170 211 128 235 86 211 120 193Z"/>
+  <path fill="#fff7b1" d="M120 144H136V193H120L97 211 89 210 120 193Z"/>
+  <path fill="#fff0b0" d="M128 8 232 66V73L128 16 24 73V66Z"/>
+</svg>

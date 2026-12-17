@@ -56,9 +56,9 @@ In this 2D single-player sim, everything you need fits on one screen. Play with 
 
 ---
 
-## Ekip içi hazırlık notları · v0.4.0
+## Ekip içi hazırlık notları · v0.5.0
 
-Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir.
+Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir. Yüklemeleri ve Windows testlerini [yayın kontrol listesinden](LAUNCH_CHECKLIST.md) takip edin.
 
 ### Önerilen Steam etiketleri
 
@@ -85,16 +85,16 @@ Dağıtılacak Windows paketinde soğuk açılışı, geçici dosyalar dahil en 
 
 | Zorunlu görsel | Boyut ve biçim | Kadraj ve üretim notu |
 | --- | --- | --- |
-| Header Capsule | 920 × 430 | Sol gölgede iki satırlık logo, sağda ışığı yanan sığınak girişi. |
-| Small Capsule | 462 × 174 | Logoyu kadrajın büyük bölümüne yay. Geriye yalnızca kapının ışığını ve paslı çizgileri al. 120 × 45 önizlemede okunurluğu kontrol et. |
-| Main Capsule | 1232 × 706 | Geniş sahnede kuleyi, kapıyı ve yol bariyerini koru. Logoyu güneşin önünü kapatmadan sola yerleştir. |
+| [Header Capsule](capsules/header_capsule_920x430.png) | 920 × 430 | Solda üç satırlık logo ve kontrol masası, sağda ışığı yanan sığınak girişi. |
+| [Small Capsule](capsules/small_capsule_462x174.png) | 462 × 174 | Logo ve ışıklı kapı. 120 × 45 ve 184 × 69 önizlemelerde okunurluğu kontrol et. |
+| [Main Capsule](capsules/main_capsule_1232x706.png) | 1232 × 706 | Kule, giriş ve bariyer arka planda. Ön planda lamba, damga ve geçiş belgesi. |
 | Vertical Capsule | 748 × 896 | Kule ve kapıyı aynı düşey eksene yaklaştır. Logoya üst üçte birlik alanda yer aç. |
 | Screenshots | En az 5 adet, 16∶9, en az 1920 × 1080 | Aşağıdaki sahneleri doğrudan çalışan oyundan al. |
-| Library Capsule | 600 × 900 | Kapı ışığını merkeze, insan siluetini alt kenara yakın yerleştir. Üstteki logoyu 300 × 450 boyutta da kontrol et. |
+| [Library Capsule](capsules/library_capsule_600x900.png) | 600 × 900 | Üstte oyun adı, aşağıda kapı ve masa. 300 × 450 boyutta da kontrol et. |
 | Library Header Capsule | 920 × 430 | Mağaza başlığındaki düzeni koru. Son oynananlar görünümünde koyu zeminde logo kontrastını denetle. |
 | Library Hero | 3840 × 1240 PNG | Kesintisiz, yazısız panorama oluştur. Logo ve kapı numarasını kaldır. Işıklı girişi merkezdeki 860 × 380 güvenli alanda tut. |
 | Library Logo | 1280 piksel genişlik veya 720 piksel yükseklik, şeffaf PNG | Yalnızca oyun logosunu oranını koruyarak çıkar. Hero üzerinde sol alt ve orta yerleşimleri dene. |
-| Shortcut Icon | 256 × 256 ICO veya PNG | Sığınak kapısı ile sarı ışığını tek, sade bir simgeye dönüştür. |
+| [Shortcut Icon](../desktop/icon.png) | 256 × 256 ICO veya PNG | Altıgen sığınak mührü ve kapı ışığı. [Windows simgesi](../desktop/icon.ico) yedi çözünürlük içerir. |
 | App Icon | 184 × 184 JPG | Aynı simgeyi koyu, opak zemine al. Küçük önizlemede ince çizgileri sadeleştir. |
 
 İsteğe bağlı mağaza arka planında (1438 × 810) kenarlara sisli şehir silueti yerleştirin. Etkinlik veya duyuru yayımlanırsa ayrıca gereken Event Cover (800 × 450) için o duyuruyla ilgili oyun sahnesini seçin.

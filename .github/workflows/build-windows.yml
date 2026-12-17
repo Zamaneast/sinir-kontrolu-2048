@@ -24,6 +24,7 @@ jobs:
       - name: Prepare the isolated desktop project
         shell: pwsh
         run: |
+          if (-not (Test-Path -LiteralPath desktop/icon.ico -PathType Leaf)) { throw 'Missing desktop/icon.ico' }
           node audio/prepare.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Path desktop/audio -Force
@@ -32,8 +33,9 @@ jobs:
           @'
           {
             "name": "sinir-kontrolu-2048",
-            "version": "0.4.0",
-            "description": "Sınır Kontrolü: 2048",
+            "productName": "Border Control 2048",
+            "version": "0.5.0",
+            "description": "Border Control 2048",
             "author": "Zamaneast",
             "private": true,
             "main": "main.cjs",
@@ -46,8 +48,8 @@ jobs:
             },
             "build": {
               "appId": "io.github.zamaneast.sinirkontrolu2048",
-              "productName": "Sinir-Kontrolu-2048",
-              "artifactName": "Sinir-Kontrolu-2048-${version}-win-x64.${ext}",
+              "artifactName": "${productName}.${ext}",
+              "win": { "icon": "icon.ico" },
               "files": ["main.cjs", "index.html", "game.js", "style.css", "audio/manifest.js"],
               "npmRebuild": false,
               "asar": true
@@ -58,10 +60,17 @@ jobs:
           @'
           "use strict";
           const { app, BrowserWindow, Menu, net, protocol } = require("electron");
+          const { mkdirSync } = require("node:fs");
           const path = require("node:path");
           const { pathToFileURL } = require("node:url");
           const check = process.argv.includes("--check-game");
           const files = new Set(["/index.html", "/game.js", "/style.css", "/audio/manifest.js"]);
+
+          // Keep localStorage in the pre-0.5 Windows profile after the product rename.
+          const profile = path.join(app.getPath("appData"), "Sinir-Kontrolu-2048");
+          mkdirSync(profile, { recursive: true });
+          app.setPath("userData", profile);
+          app.setPath("sessionData", profile);
 
           // A stable origin keeps saves valid when the portable EXE extracts to a new directory.
           protocol.registerSchemesAsPrivileged([
@@ -81,9 +90,10 @@ jobs:
             game = new BrowserWindow({
               width: 1280, height: 720, useContentSize: true,
               minWidth: 960, minHeight: 540, center: true, resizable: true,
-              show: false, backgroundColor: "#101513", title: "Sınır Kontrolü: 2048",
+              show: false, backgroundColor: "#101513", title: app.getName(),
               webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false }
             });
+            game.on("page-title-updated", event => event.preventDefault());
             game.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
             game.webContents.on("will-navigate", event => event.preventDefault());
             const allow = (wc, perm) => wc === game.webContents && perm === "fullscreen" &&
@@ -94,6 +104,8 @@ jobs:
             if (!check) return game.show();
 
             // Exercise the packaged renderer on the Windows runner before uploading.
+            if (app.getName() !== "Border Control 2048" || app.getVersion() !== "0.5.0" ||
+                app.getPath("sessionData") !== profile) throw new Error("Unexpected packaged app identity or save path.");
             const ok = await game.webContents.executeJavaScript(`(async () => {
               localStorage.setItem("sk2048-check", "ok");
               const saved = localStorage.getItem("sk2048-check") === "ok";
@@ -138,19 +150,49 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npm run package
+      - name: Verify Windows metadata and embedded icons
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          function Get-IconFingerprint([string]$File) {
+            $icon = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path -LiteralPath $File).Path)
+            $bitmap = $icon.ToBitmap()
+            $stream = [System.IO.MemoryStream]::new()
+            try {
+              $bitmap.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
+              $stream.Position = 0
+              (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash
+            } finally {
+              $stream.Dispose()
+              $bitmap.Dispose()
+              $icon.Dispose()
+            }
+          }
+          $expectedIcon = Get-IconFingerprint 'icon.ico'
+          foreach ($file in 'dist/Border Control 2048.exe', 'dist/win-unpacked/Border Control 2048.exe') {
+            $info = (Get-Item -LiteralPath $file).VersionInfo
+            $info | Format-List FileName, ProductName, ProductVersion, FileVersion
+            if ($info.ProductName -cne 'Border Control 2048' -or
+                $info.ProductVersion -notmatch '^0\.5\.0(?:\.\d+)?$' -or
+                $info.FileVersion -notmatch '^0\.5\.0(?:\.\d+)?$') {
+              throw "Unexpected product or version in $file"
+            }
+            if ((Get-IconFingerprint $file) -ne $expectedIcon) { throw "Wrong icon in $file" }
+          }
       - name: Smoke test the packaged Windows app
         working-directory: desktop
         shell: pwsh
         run: |
-          $exe = Resolve-Path -LiteralPath 'dist/win-unpacked/Sinir-Kontrolu-2048.exe'
+          $exe = Resolve-Path -LiteralPath 'dist/win-unpacked/Border Control 2048.exe'
           $test = Start-Process -FilePath $exe.Path -ArgumentList '--check-game' -WindowStyle Hidden -PassThru
           if (-not $test.WaitForExit(45000)) { throw 'The game did not start within 45 seconds.' }
           if ($test.ExitCode -ne 0) { throw "Renderer smoke test failed ($($test.ExitCode))." }
-          Get-FileHash -Path 'dist/Sinir-Kontrolu-2048-*-win-x64.exe' -Algorithm SHA256 | Format-List
+          Get-FileHash -LiteralPath 'dist/Border Control 2048.exe' -Algorithm SHA256 | Format-List
       - name: Upload the portable game
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Sinir-Kontrolu-2048-Windows-x64
-          path: desktop/dist/Sinir-Kontrolu-2048-*-win-x64.exe
+          name: Border-Control-2048-0.5.0-Windows-x64
+          path: desktop/dist/Border Control 2048.exe
           if-no-files-found: error
           compression-level: 0

@@ -2,7 +2,7 @@
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v0.4.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+**v0.5.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
 
 ## English quick start
 
@@ -73,12 +73,20 @@ v0.3 kaydı aynı adreste doğrudan okunur. Bu kayıt yoksa v0.2 kaydı ilk aç�
 ## Windows x64 sürümünü indirme
 
 1. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) sayfasını GitHub oturumun açıkken ziyaret et.
-2. Yeşil işaretli son başarılı çalışmayı aç. **Artifacts** altında **Sinir-Kontrolu-2048-Windows-x64** bağlantısına tıkla.
-3. İnen ZIP'i çıkarıp `Sinir-Kontrolu-2048-0.4.0-win-x64.exe` dosyasını çalıştır. Kurulum gerekmez. Uygulama kod imzası taşımadığı için Windows yayıncı uyarısı gösterebilir.
+2. Yeşil işaretli v0.5.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.5.0-Windows-x64** bağlantısına tıkla.
+3. İnen ZIP'i çıkarıp `Border Control 2048.exe` dosyasını çalıştır. Kurulum gerekmez. Uygulama kod imzası taşımadığı için Windows yayıncı uyarısı gösterebilir.
 
 Yeni derleme başlatmak için depoya yazma yetkisiyle aynı iş akışında **Run workflow → main → Run workflow** seç. `v` ile başlayan bir Git etiketi gönderildiğinde de derleme otomatik başlar. Süresi dolmuş bir indirme için yeni bir çalışma gerekir.
 
-Electron paketi ve geçici `desktop/` projesi GitHub'ın Windows makinesinde oluşturulur. Çıktı, bir açılış ve kayıt denetiminden sonra yüklenir. Oyuncunun bilgisayarında yerel derleme araçlarına ihtiyaç yoktur. Çalıştırma sırasında taşınabilir uygulama geçici dizin kullanır. Kayıtlar Windows profilinde, tarayıcıdan ayrı tutulur.
+Electron paketi GitHub'ın Windows makinesinde oluşturulur. İş akışı önce EXE adını, sürümü ve gömülü simgeyi, ardından uygulamanın açılışını ve kayıt erişimini denetler. Oyuncunun bilgisayarında derleme araçlarına ihtiyaç yoktur. Taşınabilir uygulama açılırken geçici dizin kullanır. Windows kayıtları, önceki sürümle aynı `%APPDATA%\Sinir-Kontrolu-2048` profilinde tutulur. Tarayıcı kayıtları ayrıdır.
+
+## Steam mağaza görselleri
+
+![Border Control 2048 mağaza başlığı](steam_store/capsules/header_capsule_920x430.png)
+
+[Ana kapsül](steam_store/capsules/main_capsule_1232x706.png) · [Başlık](steam_store/capsules/header_capsule_920x430.png) · [Küçük kapsül](steam_store/capsules/small_capsule_462x174.png) · [Kütüphane](steam_store/capsules/library_capsule_600x900.png) · [Yayın kontrol listesi](steam_store/LAUNCH_CHECKLIST.md)
+
+Görseller hazır olarak gelir. Yeniden üretmek istersen proje kökünde Node.js ve Chrome veya Edge ile `node steam_store/render.cjs` çalıştır. Tarayıcı farklı bir konumdaysa `CHROME_PATH` ortam değişkeniyle yolunu belirt. Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfleri `steam_store/desk.svg` çizimiyle birleştirir. Dört PNG dosyasını ve `desktop/icon.svg` kaynağından üretilen PNG ve ICO dosyalarını yeniler. Oyun bunları tarayıcıya yüklemez.
 
 ## Dosyalar ve GitHub Pages
 
@@ -93,6 +101,9 @@ Electron paketi ve geçici `desktop/` projesi GitHub'ın Windows makinesinde olu
 | `audio/manifest.js` | Harici ses listesi. Kayıt yoksa boş listeyle gelir. |
 | `audio/prepare.cjs` ve `audio/README.md` | İsteğe bağlı sesleri hazırlama aracı ve rehberi |
 | [steam_store/STEAM_LISTING.md](steam_store/STEAM_LISTING.md) | Türkçe ve İngilizce mağaza taslağı, etiket, sistem ve görsel planı |
+| [steam_store/LAUNCH_CHECKLIST.md](steam_store/LAUNCH_CHECKLIST.md) | Donanım ve ses testleri, Steamworks başvurusu, mağaza ve SteamPipe adımları |
+| `steam_store/capsules/` · `steam_store/render.cjs` · `steam_store/desk.svg` | Dört mağaza ve kütüphane görseli, üretim aracı ve masa çizimi |
+| `desktop/icon.svg` · `desktop/icon.png` · `desktop/icon.ico` | Sığınak amblemi, 256 piksel önizleme ve yedi boyutlu Windows simgesi |
 
 İlk beş dosyayı deponun kökünde tut. Alt klasörleri koru. Tarayıcıda oyunu açarken `audio/manifest.js` dosyası da bulunmalı. GitHub'da **Settings → Pages → Build and deployment** bölümünden **Deploy from a branch**, **main** ve **/(root)** seçimlerini kaydet. Mevcut depoda yayın bu konumdan yapılır. Değişiklikler `main` dalına gönderildiğinde Pages dağıtımı otomatik çalışır.
 
