@@ -1,0 +1,280 @@
+// Authoring only. Run from the tagged game tree with playwright-core, Chrome and FFmpeg.
+"use strict";
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+const { spawn, spawnSync } = require("node:child_process");
+const { once } = require("node:events");
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright-core");
+const ffmpeg = process.env.FFMPEG_PATH || "ffmpeg";
+const output = path.join(__dirname, "trailer", "gameplay_trailer_1080p.mp4");
+const game = pathToFileURL(path.resolve(__dirname, "../index.html")).href;
+const fps = 30, rate = 24000;
+const ms = frame => Math.round(frame * 1000 / fps);
+
+function run(args) {
+  const r = spawnSync(ffmpeg, ["-hide_banner", "-loglevel", "error", ...args], {
+    windowsHide: true, stdio: ["ignore", "inherit", "inherit"]
+  });
+  if (r.error) throw r.error;
+  assert.equal(r.status, 0, "FFmpeg failed");
+}
+
+// Mirror the mono buffers actually started by the game, independent of system
+// audio and capture speed. No microphone, screen capture or existing save.
+function listenToGame() {
+  const start = AudioBufferSourceNode.prototype.start;
+  window.recorded = [];
+  AudioBufferSourceNode.prototype.start = function (...args) {
+    const time = performance.now();
+    const b = this.buffer;
+    const data = new Uint8Array(b.getChannelData(0).buffer);
+    let binary = "";
+    for (let i=0; i<data.length; i+=8192)
+      binary += String.fromCharCode(...data.subarray(i,i+8192));
+    window.recorded.push({time, rate:b.sampleRate, channels:b.numberOfChannels, pcm:btoa(binary)});
+    return start.apply(this, args);
+  };
+}
+
+// Screenshots omit the OS cursor. Draw its hotspot at real mouse coordinates.
+// Only the capture page gets this pointer and the animation sampling clock.
+function trackPointer() {
+  const cursor = document.createElement("div");
+  cursor.style.cssText = "position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-60px,-60px)";
+  cursor.innerHTML = '<svg width="28" height="36" viewBox="0 0 28 36"><path d="M2 2V28L9 21L15 34L21 31L15 19H26Z" fill="#fffbea" stroke="#121716" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+  document.body.append(cursor);
+  addEventListener("mousemove", e => {
+    cursor.style.transform = "translate("+(e.clientX-2)+"px,"+(e.clientY-2)+"px)";
+  });
+  const births = new WeakMap();
+  window.sampleMotion = () => {
+    for (const animation of document.getAnimations()) {
+      if (!births.has(animation)) {
+        births.set(animation, performance.now());
+        animation.pause();
+      }
+      animation.currentTime = performance.now() - births.get(animation);
+    }
+  };
+}
+
+async function capture(tmp, browser) {
+  const video = path.join(tmp, "video.mp4");
+  const pcm = path.join(tmp, "audio.f32");
+  const page = await browser.newPage({
+    viewport:{width:1920,height:1080}, deviceScaleFactor:1, offline:true, reducedMotion:"no-preference"
+  });
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  page.on("console",m=>{if (["error","warning"].includes(m.type())) errors.push(m.text());});
+  await page.clock.install({time:new Date("2048-12-17T00:00:00Z")});
+  await page.clock.pauseAt(new Date("2048-12-17T00:01:00Z"));
+  await page.addInitScript(listenToGame);
+  await page.goto(game);
+  await page.evaluate(trackPointer);
+  const read = id => page.locator("#"+id).textContent();
+  const tap = id => page.locator("#"+id).evaluate(el=>el.click());
+  if (await page.getAttribute("html","lang") !== "en") await tap("title-lang");
+  assert.equal(await page.getAttribute("html","lang"), "en");
+  assert.equal(await page.getAttribute("#title-sound","aria-pressed"),"true");
+  assert.equal(await page.evaluate(()=>Object.keys(window.SINIR_AUDIO).length),0,
+    "Use a clean release copy with the original empty manifest for this Web Audio trailer.");
+  await page.evaluate(()=>document.fonts.ready.then(()=>true));
+
+  const encoder = spawn(ffmpeg, ["-hide_banner","-loglevel","error","-y",
+    "-f","image2pipe","-framerate",String(fps),"-vcodec","mjpeg","-i","pipe:0","-an",
+    "-vf","scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
+    "-c:v","libx264","-preset","fast","-threads","4","-crf","12","-g","60",
+    "-maxrate","28M","-bufsize","56M","-colorspace","bt709","-color_primaries","bt709",
+    "-color_trc","bt709",video], {windowsHide:true,stdio:["pipe","ignore","inherit"]});
+  const closed = once(encoder,"close");
+  let failed;
+  encoder.stdin.on("error", e=>{ failed=e; });
+  let frame=0, elapsed=0, position=[810,765], cases=0;
+  const audio=new Float32Array(45*rate);
+  let clipCount=0;
+  const origin=await page.evaluate(()=>performance.now());
+  let cutTime=0;
+  const advance = async count => {
+    const delta=ms(elapsed+count)-ms(elapsed);
+    elapsed+=count;
+    await page.clock.runFor(delta);
+  };
+  const label = s=>console.log((frame/fps).toFixed(2)+" s  "+s);
+  async function collect() {
+    const clips=await page.evaluate(()=>window.recorded.splice(0));
+    for(const sound of clips){
+      assert.equal(sound.rate,rate);
+      assert.equal(sound.channels,1);
+      const buf=Buffer.from(sound.pcm,"base64");
+      const offset=Math.round((sound.time-origin-cutTime)*rate/1000);
+      assert(offset>=0 && offset+buf.length/4<=audio.length);
+      for(let i=0;i<buf.length;i+=4) audio[offset+i/4]+=buf.readFloatLE(i);
+      clipCount++;
+    }
+  }
+
+  async function snap(count=1) {
+    await collect();
+    await page.evaluate(()=>window.sampleMotion());
+    const image=await page.screenshot({type:"jpeg",quality:98,animations:"allow",timeout:20000});
+    for(let i=0;i<count;i++) {
+      if (failed) throw failed;
+      if (!encoder.stdin.write(image)) await once(encoder.stdin,"drain");
+    }
+    frame+=count;
+    await advance(count);
+  }
+  // The game has no ambient animation. Reuse frames only on still views.
+  async function hold(count,moving=0) {
+    assert(count>=moving && count>0);
+    for(let i=0;i<moving;i++) await snap();
+    if (count>moving) await snap(count-moving);
+  }
+
+  async function move(id,n,fx=.68,fy=.62) {
+    const box=await page.locator("#"+id).boundingBox();
+    assert(box,"Hidden control "+id);
+    const [x,y]=position;
+    const end=[box.x+box.width*fx,box.y+box.height*fy];
+    for(let i=1;i<=n;i++) {
+      const t=(1-Math.cos(Math.PI*i/n))/2;
+      await page.mouse.move(x+(end[0]-x)*t,y+(end[1]-y)*t-28*Math.sin(Math.PI*t));
+      await snap();
+    }
+    position=end;
+  }
+  async function click(id,n) {
+    await move(id,n);
+    await page.mouse.down();
+    await hold(3,3);
+    await page.mouse.up();
+  }
+  async function scan(dose,n=13) {
+    await click("scan",n);
+    await hold(36,23);
+    assert.equal(await read("dose"),dose);
+  }
+  async function stamp(id,n,wrong=false) {
+    await click(id,n);
+    assert.equal(await read("decision-stamp"),id==="approve"?"APPROVED":"REJECTED");
+    assert.equal(await page.locator("#console").evaluate(el=>el.classList.contains("fault")),wrong);
+    label((await read("applicant-name"))+" / "+id+" / "+await read("status-label"));
+    cases++;
+    await hold(48,wrong?17:10);
+  }
+
+  // Play omitted cases using normal game keys. Discard their footage and audio.
+  // The last transition starts the next shot, including its paper sound.
+  async function cut(keys) {
+    const start=elapsed;
+    for(const key of keys) {
+      await page.keyboard.press(key);
+      assert(await page.locator("#decision-stamp").isVisible());
+      await advance(48);
+      cases++;
+    }
+    cutTime+=ms(elapsed)-ms(start);
+    await page.evaluate(()=>{window.recorded=window.recorded.filter(e=>e.time>=performance.now());});
+  }
+
+  try {
+    label("English title");
+    await page.mouse.move(...position);
+    await hold(36);
+    await click("title-play",17);
+    assert.equal(await read("applicant-name"),"Mira Voss");
+    label("Day 1 / first permit");
+    await hold(26,10);
+    await move("doc-expiry",15,.3,1);
+    await hold(12);
+    await scan("0.4",18);
+    await stamp("approve",14);
+    await hold(16,10);
+    await move("doc-expiry",15,.45,1);
+    await hold(19);
+    await stamp("reject",15);
+    await cut("a");                          // Lena
+    assert.equal(await read("doc-region"),"D-04");
+    await hold(26,10);
+    await stamp("approve",14,true);          // Wrong region
+    await cut("da");                         // Nehir, Ozan
+    assert(await page.locator("#day-report").isVisible());
+    await hold(58);
+    await page.keyboard.press("Enter");
+
+    label("Day 2 / radiation limit");
+    await hold(22,10);
+    await scan("3.0",14);
+    await stamp("reject",17);
+    await hold(18,10);
+    await scan("2.9",17);
+    await stamp("approve",12);
+    await cut("aaad");                       // Miss Sema's missing clearance
+    assert.equal(await read("report-wrong"),"1");
+    label("Curfew notice");
+    await hold(45);
+    await click("restart",14);
+
+    label("Day 3 / conflicting zones");
+    assert.equal(await read("day"),"03");
+    await hold(21,10);
+    await move("origin",13,.85,1);
+    await hold(9);
+    await move("doc-region",15,.92,1);
+    await hold(13);
+    await stamp("reject",17);
+    await cut("dadd");                       // Cut to the last applicant
+    assert.equal(await read("applicant-name"),"Selma Acar");
+    await hold(20,10);
+    await stamp("approve",18);
+    assert.equal(cases,18);
+    assert.equal(await read("rank"),"Under Watch");
+    assert.equal(await read("total-correct"),"16");
+    assert.equal(await read("total-wrong"),"2");
+    label("Under Watch");
+    await hold(104,6);
+    encoder.stdin.end();
+    const [code] = await closed;
+    assert.equal(code,0);
+    assert.deepEqual(errors,[]);
+    assert.equal(frame,39*fps);
+    assert.equal(clipCount,17,"Expected seven papers, seven stamps and three scans");
+    const mix=audio.subarray(0,frame*rate/fps);
+    const peak=mix.reduce((p,s)=>Math.max(p,Math.abs(s)),0);
+    assert(peak>.05 && peak<1);
+    fs.writeFileSync(pcm,Buffer.from(mix.buffer,0,mix.byteLength));
+    console.log(frame+" frames, "+frame/fps+" seconds, "+clipCount+" Web Audio sources");
+    const movie=path.join(tmp,"gameplay.mp4");
+    run(["-y","-i",video,"-f","f32le","-ar",String(rate),"-ac","1","-i",pcm,
+      "-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-ar","48000",
+      "-af","volume="+(.76/peak)+",pan=stereo|c0=c0|c1=c0","-b:a","192k",
+      "-metadata","title=Border Control: 2048 - Gameplay","-movflags","+faststart",movie]);
+    run(["-xerror","-i",movie,"-map","0:v","-map","0:a","-f","null","-"]);
+    fs.mkdirSync(path.dirname(output),{recursive:true});
+    fs.copyFileSync(movie,output);
+    console.log("Verified",output,fs.statSync(output).size,"bytes");
+  } finally {
+    if (encoder.exitCode===null && !encoder.killed) {
+      encoder.kill();
+      await closed;
+    }
+  }
+}
+
+(async()=>{
+  run(["-v","error","-version"]);
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"border-trailer-"));
+  let browser;
+  try {
+    browser=await chromium.launch({channel:"chrome",headless:true});
+    await capture(tmp,browser);
+  } finally {
+    if(browser) await browser.close();
+    if(path.dirname(tmp)===path.resolve(os.tmpdir()) && /^border-trailer-\w{6}$/.test(path.basename(tmp)))
+      fs.rmSync(tmp,{recursive:true,force:true,maxRetries:5});
+  }
+})().catch(error=>{console.error(error);process.exitCode=1});

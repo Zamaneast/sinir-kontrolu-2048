@@ -2,7 +2,7 @@
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v0.5.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+**v0.6.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
 
 ## English quick start
 
@@ -73,7 +73,7 @@ v0.3 kaydı aynı adreste doğrudan okunur. Bu kayıt yoksa v0.2 kaydı ilk aç�
 ## Windows x64 sürümünü indirme
 
 1. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) sayfasını GitHub oturumun açıkken ziyaret et.
-2. Yeşil işaretli v0.5.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.5.0-Windows-x64** bağlantısına tıkla.
+2. Yeşil işaretli v0.6.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.6.0-Windows-x64** bağlantısına tıkla.
 3. İnen ZIP'i çıkarıp `Border Control 2048.exe` dosyasını çalıştır. Kurulum gerekmez. Uygulama kod imzası taşımadığı için Windows yayıncı uyarısı gösterebilir.
 
 Yeni derleme başlatmak için depoya yazma yetkisiyle aynı iş akışında **Run workflow → main → Run workflow** seç. `v` ile başlayan bir Git etiketi gönderildiğinde de derleme otomatik başlar. Süresi dolmuş bir indirme için yeni bir çalışma gerekir.
@@ -86,7 +86,20 @@ Electron paketi GitHub'ın Windows makinesinde oluşturulur. İş akışı önce
 
 [Ana kapsül](steam_store/capsules/main_capsule_1232x706.png) · [Başlık](steam_store/capsules/header_capsule_920x430.png) · [Küçük kapsül](steam_store/capsules/small_capsule_462x174.png) · [Kütüphane](steam_store/capsules/library_capsule_600x900.png) · [Yayın kontrol listesi](steam_store/LAUNCH_CHECKLIST.md)
 
-Görseller hazır olarak gelir. Yeniden üretmek istersen proje kökünde Node.js ve Chrome veya Edge ile `node steam_store/render.cjs` çalıştır. Tarayıcı farklı bir konumdaysa `CHROME_PATH` ortam değişkeniyle yolunu belirt. Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfleri `steam_store/desk.svg` çizimiyle birleştirir. Dört PNG dosyasını ve `desktop/icon.svg` kaynağından üretilen PNG ve ICO dosyalarını yeniler. Oyun bunları tarayıcıya yüklemez.
+[Dikey kapsül](steam_store/capsules/vertical_capsule_748x896.png) · [Kütüphane panoraması](steam_store/capsules/library_hero_3840x1240.png) · [Şeffaf logo](steam_store/capsules/library_logo_1280x720.png) · [Mağaza arka planı](steam_store/capsules/page_background_1438x810.png)
+
+Görseller hazır olarak gelir. Yeniden üretmek için proje kökünde Node.js ve Chrome veya Edge kullan. Tarayıcı farklı bir konumdaysa `CHROME_PATH` ortam değişkeniyle yolunu belirt.
+
+- `node steam_store/render.cjs` ilk dört PNG'yi ve Windows simgelerini yeniler.
+- `node steam_store/render.cjs --extra` dikey kapsülü, panoramayı, şeffaf logoyu ve mağaza arka planını yeniler.
+
+Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfleri `steam_store/desk.svg` ile birleştirir. Oyun çalışırken mağaza görselleri yüklenmez.
+
+## Fragman ve SteamPipe
+
+[Record gameplay trailer](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml) bölümünde v0.6.0 kaydını aç. **Artifacts** altındaki **Border-Control-2048-Trailer-1080p** arşivinde İngilizce oynanışın 39 saniyelik, sesli MP4 kaydı bulunur. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
+
+[SteamPipe kılavuzunda](steam_store/steampipe/README.md) Windows paketini hazırlama, dosya listesini önizleme ve SteamCMD ile yükleme adımları yer alır. VDF dosyalarında uygulama ve depo kimlikleri yer tutucudur. GitHub Actions, Steam'e yükleme veya dal değişikliği yapmaz.
 
 ## Dosyalar ve GitHub Pages
 
@@ -102,7 +115,9 @@ Görseller hazır olarak gelir. Yeniden üretmek istersen proje kökünde Node.j
 | `audio/prepare.cjs` ve `audio/README.md` | İsteğe bağlı sesleri hazırlama aracı ve rehberi |
 | [steam_store/STEAM_LISTING.md](steam_store/STEAM_LISTING.md) | Türkçe ve İngilizce mağaza taslağı, etiket, sistem ve görsel planı |
 | [steam_store/LAUNCH_CHECKLIST.md](steam_store/LAUNCH_CHECKLIST.md) | Donanım ve ses testleri, Steamworks başvurusu, mağaza ve SteamPipe adımları |
-| `steam_store/capsules/` · `steam_store/render.cjs` · `steam_store/desk.svg` | Dört mağaza ve kütüphane görseli, üretim aracı ve masa çizimi |
+| `steam_store/capsules/` · `steam_store/render.cjs` · `steam_store/desk.svg` | Sekiz mağaza ve kütüphane görseli, üretim aracı ve masa çizimi |
+| `steam_store/record_trailer.cjs` · `.github/workflows/record-trailer.yml` | Oyun içi seslerle çevrimdışı kayıt, kodlama ve bulut çıktısı |
+| `steam_store/steampipe/` | Uygulama ve Windows deposu için VDF şablonları, SteamCMD kılavuzu |
 | `desktop/icon.svg` · `desktop/icon.png` · `desktop/icon.ico` | Sığınak amblemi, 256 piksel önizleme ve yedi boyutlu Windows simgesi |
 
 İlk beş dosyayı deponun kökünde tut. Alt klasörleri koru. Tarayıcıda oyunu açarken `audio/manifest.js` dosyası da bulunmalı. GitHub'da **Settings → Pages → Build and deployment** bölümünden **Deploy from a branch**, **main** ve **/(root)** seçimlerini kaydet. Mevcut depoda yayın bu konumdan yapılır. Değişiklikler `main` dalına gönderildiğinde Pages dağıtımı otomatik çalışır.

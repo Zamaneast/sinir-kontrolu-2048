@@ -1,5 +1,7 @@
 // Offline art export. Only the authoring tool needs Node and a Chromium browser.
 // Nothing in this file is loaded by the game.
+// node steam_store/render.cjs          — original four capsules and application icons
+// node steam_store/render.cjs --extra  — library hero, logo, vertical capsule and page background
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
@@ -46,6 +48,12 @@ function logo([x,y,w,h], compact) {
   </g>`;
 }
 
+const worn = `<filter id="worn" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".29" numOctaves="4" seed="71" result="fleck"/>
+        <feColorMatrix type="matrix" in="fleck" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 0 0 0 -1.17" result="opacity"/>
+        <feComposite in="SourceGraphic" in2="opacity" operator="in"/>
+      </filter>`;
+
 function compose({type, w, h, shot, frame, table}) {
   const portrait = type==="library", compact = type==="small";
   const fade = portrait ? `<linearGradient id="shade" x2="0" y2="1">
@@ -64,11 +72,7 @@ function compose({type, w, h, shot, frame, table}) {
       <radialGradient id="falloff" cx=".56" cy=".44" r=".73">
         <stop offset=".45" stop-color="#060d11" stop-opacity="0"/><stop offset="1" stop-color="#02080c" stop-opacity=".87"/>
       </radialGradient>
-      <filter id="worn" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".29" numOctaves="4" seed="71" result="fleck"/>
-        <feColorMatrix type="matrix" in="fleck" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 0 0 0 -1.17" result="opacity"/>
-        <feComposite in="SourceGraphic" in2="opacity" operator="in"/>
-      </filter>
+      ${worn}
     </defs>
     <rect width="100%" height="100%" fill="#132428"/>
     ${place(shot,scene)}
@@ -77,6 +81,131 @@ function compose({type, w, h, shot, frame, table}) {
     ${table?place(table,desk):""}
     ${logo(frame,compact)}
   </svg>`;
+}
+
+
+// Continue the wall to the east, in the title artwork's coordinate system.
+// The observation gallery and its apron meet the original retaining wall at x=1280.
+const gallery = `
+<defs>
+  <linearGradient id="flank" x1="0" y1=".55" x2=".94" y2=".19">
+    <stop stop-color="#253737"/><stop offset=".47" stop-color="#3a4540"/><stop offset="1" stop-color="#172527"/>
+  </linearGradient>
+  <linearGradient id="shutter" x1=".02" y1="1" x2=".94" y2="0">
+    <stop stop-color="#ffad55"/><stop offset=".39" stop-color="#8c5735"/><stop offset="1" stop-color="#382f22"/>
+  </linearGradient>
+  <pattern id="slats" width="11" height="7" patternUnits="userSpaceOnUse">
+    <path fill="#172528" d="M0 0H11V2H0Z"/><path fill="#6a6350" d="M0 3H11V4H0Z"/>
+  </pattern>
+</defs>
+<path fill="#283537" d="M1279 0H2164V720H1279Z"/>
+<path fill="url(#flank)" d="M1272 53L1449 0H2164V675L1275 538Z"/>
+<path fill="url(#t3-stain)" opacity=".68" transform="translate(1278 88) skewY(-14) scale(1.5)" d="M0 0H600V452H0Z"/>
+<path fill="#142325" d="M1279 26L1364 0H1596L1279 93Z M1264 288L2162 176V417L1274 373Z"/>
+<path fill="#293736" d="M1278 47L1423 0H1550L1279 78Z"/>
+<path fill="#877858" d="M1278 40L1398 0H1420L1279 48Z"/>
+<path fill="#17272a" d="M1440 40L1532 0H1590L1665 575 1526 560Z M1946 0H2060L2145 614 2017 616Z"/>
+<path fill="#4f5449" d="M1440 40L1454 35 1563 557 1537 551Z M1946 0H1960L2020 432Z"/>
+<path fill="#142326" d="M1266 166L1277 94 1318 80 1370 348 1444 525 1285 569Z"/>
+<path fill="#404943" d="M1269 102L1296 94 1326 257 1312 263Z M1279 265L1335 245 1398 511 1325 541Z"/>
+<path fill="#1d2b2d" d="M1292 261L1333 249 1412 506 1380 517Z"/>
+<path fill="#162427" d="M1259 256L1289 248 1325 463 1255 484 1276 317Z"/>
+<path fill="#4a5048" d="M1261 258L1278 254 1291 314 1270 474 1256 479 1276 315Z"/>
+<path stroke="#0b1a1e" stroke-width="7" fill="none" d="M1357 56L1395 302 1477 510M1373 51L1412 305 1492 506"/>
+<path stroke="#786345" stroke-width="2" fill="none" d="M1353 57L1391 303 1473 510M1369 51L1408 305 1488 506"/>
+<path fill="#0e1a1b" d="M1358 141L1396 135 1400 143 1359 150ZM1385 277L1414 270 1416 282 1387 286Z"/>
+
+<!-- Amber observation gallery, windows recessed under a steel awning. -->
+<path fill="#101e21" d="M1469 146L2072 41 2126 71 2156 315 1510 332Z"/>
+<path fill="#64614e" d="M1469 146L2072 41 2087 52 1472 159Z"/>
+<path fill="#29393a" d="M1486 161L2077 61 2123 277 1519 294Z"/>
+<path fill="url(#shutter)" d="M1499 173L1951 102 1966 243 1515 269Z"/>
+<path fill="url(#slats)" d="M1754 130L1951 102 1961 200 1764 223Z M1984 92L2069 78 2106 243 2003 249Z"/>
+<path fill="#f4b162" d="M1521 246L1685 229 1677 234 1596 244 1541 252Z M1782 224L1958 206 1960 210 1783 228Z"/>
+<path fill="#142529" d="M1488 164L1977 88 1978 106 1511 199 1525 262 1989 233 1991 253 1510 279Z
+ M1565 156L1578 155 1594 265 1581 267Z M1651 142L1666 137 1681 264 1666 263Z M1733 132L1758 129 1775 257 1747 257Z M1842 112L1855 112 1870 249 1854 250Z
+ M1500 212L1968 149 1969 154 1500 218Z"/>
+<path fill="#2a2a24" d="M1610 267L1613 247 1628 234 1626 223 1621 222 1622 210 1627 205 1641 204 1646 214 1642 216 1644 222 1641 226 1642 234 1655 242 1657 263Z M1687 263V225L1723 221 1730 260Z"/>
+<path fill="#f8ba68" opacity=".38" d="M1520 260L1546 192 1567 188 1531 259Z M1591 253L1617 181 1621 181 1596 253Z"/>
+<path fill="#101d20" d="M1438 123L2075 0H2164V25L1464 167Z M1486 298L2163 264V328L1500 331Z"/>
+<path fill="#665d47" d="M1438 123L2064 0H2091L1441 131Z M1486 298L2163 264V270L1487 303Z"/>
+<path fill="#233133" d="M1490 305L2163 272V298L1496 321Z"/>
+<path fill="#111f22" d="M1522 327L1639 321 1544 403Z M1837 324L2014 319 1852 437Z"/>
+<path fill="none" stroke="#0f1d20" stroke-width="6" d="M1484 301L1468 217 2130 132 2155 271M1474 250L2154 182M1541 208L1555 301M1685 189L1702 293M1826 171L1844 284M1991 150L2014 276"/>
+<path stroke="#b48750" stroke-width="1.4" d="M1470 214L1699 185M1706 184L2042 141"/>
+<path fill="none" stroke="#0e1c20" stroke-width="4" d="M1265 -20Q1421 282 1609 -15M1324 -20Q1495 239 1676 -17M1529 1Q1904 289 2166 73"/>
+<path fill="none" stroke="#0a171a" stroke-width="9" d="M1349 -21Q1714 254 1831 -24M1688 15Q1921 208 2170 22"/>
+<ellipse cx="1491" cy="289" rx="32" ry="17" fill="url(#t3-glow)" opacity=".66"/>
+<path fill="#ff6634" d="M1482 289L1499 287 1501 291 1484 293Z"/>
+<path fill="#1b292b" d="M1279 473L1665 349 2159 339V720H1279Z"/>
+<path fill="#42463f" d="M1279 487L1666 363 1675 381 1279 509Z"/>
+<path fill="#0f1b1e" d="M1313 473L1684 350 1743 386 1648 719H1315Z"/>
+<path fill="#111f20" d="M1218 497L1478 410 1661 367 1622 720H1218Z"/>
+<path fill="#474b40" d="M1194 514L1666 363 1675 381 1194 538Z"/>
+<path fill="#343b35" d="M1202 617L1617 497 1612 527 1202 639Z"/>
+<path fill="url(#t3-stripes)" opacity=".78" transform="translate(1041 595) skewY(-18) skewX(-14)" d="M184 0H620V44H184Z"/>
+<path fill="#0d1a1d" d="M1189 649L1540 568 1512 720H1189Z"/>
+`;
+
+// The two printed paths are the paint and the chips in the "07" stencil.
+function panorama() {
+  const gate = /<path [^>]*transform="matrix\(1 -\.09 -\.04 1 969 337\)"[^>]*\/>/g;
+  assert.equal(scene.match(gate)?.length, 2, "Check the source gate stencil.");
+  return scene.replace(gate, "") + gallery;
+}
+
+function extraLayouts() {
+  const wide = panorama();
+  const exportArt = (name, w, h, body, transparent=false) => ({
+    file: `${name}_${w}x${h}.png`, w, h, art:!transparent,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}">
+      <defs>
+        ${glyphs}${worn}
+        <g id="mark">${emblem}</g>
+        <radialGradient id="shadow" cx=".48" cy=".45" r=".69">
+          <stop offset=".25" stop-color="#041315" stop-opacity="0"/>
+          <stop offset="1" stop-color="#02090c" stop-opacity=".76"/>
+        </radialGradient>
+      </defs>
+      ${body}
+    </svg>`
+  });
+  const shade = '<rect width="100%" height="100%" fill="url(#shadow)"/>';
+  // The lighted seam on the door lands at (1965,660), inside Steam's center crop.
+  // A separate, movable library logo can occupy the dark lower-left corner.
+  const hero = `
+    ${place([0,-20,3840/2160],wide)}
+    <linearGradient id="corner" x1="0" y1="1" x2=".5" y2=".46">
+      <stop stop-color="#021014" stop-opacity=".93"/><stop offset="1" stop-color="#0d1819" stop-opacity="0"/>
+    </linearGradient>
+    <rect width="100%" height="100%" fill="url(#corner)"/>
+    <g transform="translate(3885 700) scale(-1.97 1.97)">${desk}</g>
+    ${shade}`;
+  const vertical = `
+    <linearGradient id="clouds" x2="0" y2="1">
+      <stop stop-color="#162729"/><stop offset=".32" stop-color="#0a171b"/>
+      <stop offset=".46" stop-color="#0f1c20" stop-opacity="0"/>
+    </linearGradient>
+    <rect width="100%" height="100%" fill="#0b181b"/>
+    ${place([-456,224,.938],scene)}
+    <rect width="100%" height="100%" fill="url(#clouds)"/>
+    ${shade}
+    ${place([-29,646,.95],desk)}
+    ${logo([114,42,520,290],false)}`;
+  const backdrop = `
+    ${place([-519,0,1.125],wide)}
+    <linearGradient id="quiet">
+      <stop stop-color="#112224" stop-opacity=".57"/><stop offset=".28" stop-color="#0e191e" stop-opacity=".9"/>
+      <stop offset=".72" stop-color="#0e191e" stop-opacity=".9"/><stop offset="1" stop-color="#152327" stop-opacity=".42"/>
+    </linearGradient>
+    <rect width="100%" height="100%" fill="url(#quiet)"/>
+    ${shade}`;
+  return [
+    exportArt("library_hero",3840,1240,hero),
+    exportArt("library_logo",1280,720,logo([26,22,1228,667],false),true),
+    exportArt("vertical_capsule",748,896,vertical),
+    exportArt("page_background",1438,810,backdrop)
+  ];
 }
 
 // One private headless render pass for all sizes. Downsample the artwork,
@@ -127,7 +256,7 @@ function render(images) {
     fs.writeFileSync(page,`<!doctype html><html><head><meta charset="utf-8"><script>window.onload=${rasterize.toString()}</script></head><body>${markup}</body></html>`);
     const result=spawnSync(browser,["--headless","--disable-gpu","--disable-background-networking","--no-first-run",
       "--no-default-browser-check","--user-data-dir="+path.join(dir,"profile"),"--dump-dom",pathToFileURL(page).href],
-      {encoding:"utf8",maxBuffer:32*1024*1024,timeout:60000,windowsHide:true});
+      {encoding:"utf8",maxBuffer:128*1024*1024,timeout:120000,windowsHide:true});
     if(result.error) throw result.error;
     const matches=result.stdout.match(/<body>(\[.*?\])<\/body>/);
     assert(matches,"Cannot render artwork. " + result.status + " " + result.stdout.slice(-180) + result.stderr.slice(-500));
@@ -163,14 +292,24 @@ function ico(pngs) {
   return Buffer.concat([directory,...pngs]);
 }
 
-const art=layouts.map(l=>({svg:compose(l),w:l.w,h:l.h,art:true}));
-const buffers=render(art.concat(sizes.map(n=>({svg:icon,w:n,h:n}))));
-fs.mkdirSync(path.join(__dirname,"capsules"),{recursive:true});
-for (const {type,w,h} of layouts) {
-  const file=`${type}_capsule_${w}x${h}.png`;
-  fs.writeFileSync(path.join(__dirname,"capsules",file),buffers.shift());
-  console.log(file);
+if (process.argv.includes("--extra")) {
+  const art=extraLayouts();
+  const buffers=render(art);
+  fs.mkdirSync(path.join(__dirname,"capsules"),{recursive:true});
+  for(const [i, {file}] of art.entries()) {
+    fs.writeFileSync(path.join(__dirname,"capsules",file),buffers[i]);
+    console.log(file);
+  }
+} else {
+  const art=layouts.map(l=>({svg:compose(l),w:l.w,h:l.h,art:true}));
+  const buffers=render(art.concat(sizes.map(n=>({svg:icon,w:n,h:n}))));
+  fs.mkdirSync(path.join(__dirname,"capsules"),{recursive:true});
+  for (const {type,w,h} of layouts) {
+    const file=`${type}_capsule_${w}x${h}.png`;
+    fs.writeFileSync(path.join(__dirname,"capsules",file),buffers.shift());
+    console.log(file);
+  }
+  fs.writeFileSync(path.join(root,"desktop/icon.png"),buffers.at(-1));
+  fs.writeFileSync(path.join(root,"desktop/icon.ico"),ico(buffers));
+  console.log("icon.ico",sizes);
 }
-fs.writeFileSync(path.join(root,"desktop/icon.png"),buffers.at(-1));
-fs.writeFileSync(path.join(root,"desktop/icon.ico"),ico(buffers));
-console.log("icon.ico",sizes);

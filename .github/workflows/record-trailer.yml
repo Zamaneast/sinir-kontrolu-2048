@@ -1,0 +1,47 @@
+name: Record gameplay trailer
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  trailer:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Prepare isolated video tools
+        shell: pwsh
+        run: |
+          node --check steam_store/record_trailer.cjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $tools = Join-Path $env:RUNNER_TEMP 'trailer-tools'
+          npm install --prefix "$tools" --no-audit --no-fund --ignore-scripts --no-save playwright-core@1.58.2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "NODE_PATH=$tools\node_modules" >> $env:GITHUB_ENV
+          python -m pip install --only-binary=:all: --no-deps imageio-ffmpeg==0.6.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $ffmpegPath = python -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (-not (Test-Path -LiteralPath $ffmpegPath -PathType Leaf)) { throw 'FFmpeg unavailable' }
+          "FFMPEG_PATH=$ffmpegPath" >> $env:GITHUB_ENV
+      - name: Play three shifts, check the ending and decode the movie
+        run: node steam_store/record_trailer.cjs
+      - name: Upload gameplay preview
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Border-Control-2048-Trailer-1080p
+          path: steam_store/trailer/gameplay_trailer_1080p.mp4
+          if-no-files-found: error
+          compression-level: 0

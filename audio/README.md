@@ -4,22 +4,29 @@ Oyunda hazır bir MP3 kaydı yok. Kâğıt, damga, Geiger sayacı ve sonuç tonl
 
 ## Kayıt seçimi
 
-Kayıtta konuşma, müzik veya belirgin arka plan gürültüsü olmamasına dikkat et. Özellikle damga ve Geiger seslerinde vuruş başa yakın olsun. Aşağıdaki arama ifadeleri bir efekt arşivinde uygun kayıt bulmaya yardımcı olur.
+Konuşma, müzik ve arka plan gürültüsü içermeyen kayıtlar seç. Tablodaki ideal süre, baştaki sessizliği çıkardıktan sonra duyulan bölümü gösterir. Dosya tepe seviyeleri, oyunun her efekt için kullandığı seviyeye en yakın tam dBFS değerleridir. Bunları dışa aktarırken hedef olarak kullan. Oyun kayıtları çalarken tepe seviyesini ayrıca ayarlar.
 
-| Dosya | Olay | Arama ifadesi | Kullanılan en uzun bölüm |
-| --- | --- | --- | --- |
-| `paper.mp3` | Belge masaya gelir | paper slide on wooden desk | 800 ms |
-| `stamp_approve.mp3` | Onay damgası vurulur | heavy rubber stamp on desk | 240 ms |
-| `stamp_reject.mp3` | Ret damgası vurulur | dry metal stamp impact | 240 ms |
-| `geiger_tick.mp3` | Sayaç tıklar | single Geiger counter click | 18 ms |
-| `alarm_soft.mp3` | Hatalı karardan sonra kısa uyarı duyulur | soft warning buzzer short | 500 ms |
+| Dosya | İdeal süre (sn) | Oynatma sınırı (sn) | Dosya tepe seviyesi (dBFS) | Envato araması | Freesound araması |
+| --- | ---: | ---: | ---: | --- | --- |
+| `paper.mp3` | 0,35 | 0,80 | −20 | paper slide on wooden desk | single paper sheet slide |
+| `stamp_approve.mp3` | 0,18 | 0,24 | −10 | heavy rubber stamp on desk | office stamp thud |
+| `stamp_reject.mp3` | 0,15 | 0,24 | −10 | dry metal stamp impact | mechanical stamp clack |
+| `geiger_tick.mp3` | 0,012 | 0,018 | −18 | single Geiger counter click | geiger single tick |
+| `alarm_soft.mp3` | 0,25 | 0,50 | −23 | soft warning buzzer short | low error beep |
 
-Geiger için tek bir tık seç. Oyun bu tıkı 680 ms içinde normal ölçümde 6 kez, yüksek dozda 22 kez çalar. Doğru kararın kısa sonuç tonu her zaman üretilir.
+Belge masaya gelirken kısa bir kâğıt sürtünmesi duyulur. Onay için tok, ret için metalik bir damga seç. Geiger kaydı tek tık içersin. Oyun bu tıkı 0,68 saniyede normal ölçümde 6 kez, yüksek dozda 22 kez çalar. Alarm yalnızca hatalı karardan sonra duyulur. Doğru kararın kısa sonuç tonu her zaman Web Audio ile üretilir.
+
+## Lisans ve paylaşım
+
+Bu depo herkese açık. MP3 dosyaları `manifest.js` içinden de çıkarılabilir. Kaynak dosyasının açıkça paylaşılmasına ve ticari kullanıma izin veren kayıtlar seç. Her kayıt için kaynak bağlantısını, eser sahibini, lisansını ve yaptığın değişiklikleri sakla.
+
+- [Freesound lisans açıklamalarına](https://freesound.org/help/faq/) göre her sesin lisansını ayrı kontrol et. Öncelikle CC0 kayıtları ara. CC BY için gerekli atfı oyunun künyesine ve dağıtıma ekle. Ticari sürümde CC BY-NC kayıtlarını kullanma.
+- [Envato Elements lisansı](https://help.elements.envato.com/hc/en-us/articles/360000628966-Envato-Elements-License) kaynak dosyalarıyla birlikte yeniden dağıtımı kısıtlar. Tablodaki aramaları ses örneği bulmak için kullan. Açık dağıtım için ayrıca izin almadıkça bu kayıtları veya onları içeren manifesti depoya yükleme.
 
 ## Kaydı oyuna ekleme
 
-1. Ticari kullanım ve dağıtım hakkı bulunan kayıtları seç. Kaynağı, lisansı ve gerekiyorsa eser sahibinin adını kaydet. Bu depoya yüklenen sesler ve üretilen `manifest.js` herkese açık olacağından lisansın kaydın bu şekilde paylaşımına izin verdiğini doğrula.
-2. Her kaydı tercihen mono, 44,1 veya 48 kHz ve 128 kbit/sn MP3 olarak dışa aktar. Başındaki boşluğu kırp. Dosya başına sınır **256 KiB (262.144 bayt)** ve **4 saniye**. Oyun baştaki sessizliği ayıklar, sesi tek kanala indirir, tepe seviyesini ayarlar ve tabloda gösterilen süreyi aşan kuyruğu keser.
+1. Başlangıçtaki boşluğu kırp. Özellikle damga ve Geiger seslerinde vuruş başa yakın olsun. Efektin doğal sönümünün tablodaki oynatma sınırına sığdığını kontrol et.
+2. Her kaydı tercihen mono, 44,1 veya 48 kHz ve 128 kbit/sn MP3 olarak dışa aktar. Dosya başına sınır **256 KiB (262.144 bayt)** ve **4 saniye**. Oyun baştaki sessizliği ayıklar, sesi tek kanala indirir ve oynatma sınırını aşan bölümü keser.
 3. İstediğin dosyaları bu klasöre tam olarak tablodaki adlarla koy. Bir tanesi bile yeterlidir. Bilgisayarında Node.js varsa proje kökünde şu komutu çalıştır.
 
    ```sh

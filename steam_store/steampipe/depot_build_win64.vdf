@@ -1,0 +1,10 @@
+"DepotBuild"
+{
+    "DepotID" "DEPOT_ID"
+    "FileMapping"
+    {
+        "LocalPath" "Border Control 2048.exe"
+        "DepotPath" "."
+        "Recursive" "0"
+    }
+}
