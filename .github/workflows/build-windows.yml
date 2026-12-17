@@ -1,0 +1,140 @@
+name: Build Windows portable
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Prepare the isolated desktop project
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path desktop
+          Copy-Item -LiteralPath index.html, game.js, style.css -Destination desktop
+          @'
+          {
+            "name": "sinir-kontrolu-2048",
+            "version": "0.3.0",
+            "description": "Sınır Kontrolü: 2048",
+            "author": "Zamaneast",
+            "private": true,
+            "main": "main.cjs",
+            "devDependencies": {
+              "electron": "44.13.2",
+              "electron-builder": "26.18.1"
+            },
+            "scripts": {
+              "package": "electron-builder --win portable --x64 --publish never"
+            },
+            "build": {
+              "appId": "io.github.zamaneast.sinirkontrolu2048",
+              "productName": "Sinir-Kontrolu-2048",
+              "artifactName": "Sinir-Kontrolu-2048-${version}-win-x64.${ext}",
+              "files": ["main.cjs", "index.html", "game.js", "style.css"],
+              "npmRebuild": false,
+              "asar": true
+            }
+          }
+          '@ | Set-Content -LiteralPath desktop/package.json -Encoding utf8NoBOM
+
+          @'
+          "use strict";
+          const { app, BrowserWindow, Menu, net, protocol } = require("electron");
+          const path = require("node:path");
+          const { pathToFileURL } = require("node:url");
+          const check = process.argv.includes("--check-game");
+          const files = new Set(["/index.html", "/game.js", "/style.css"]);
+
+          // A stable origin keeps saves valid when the portable EXE extracts to a new directory.
+          protocol.registerSchemesAsPrivileged([
+            { scheme: "siginak", privileges: { standard: true, secure: true } }
+          ]);
+
+          let game;
+          app.whenReady().then(async () => {
+            protocol.handle("siginak", request => {
+              const url = new URL(request.url);
+              if (url.host !== "game" || !files.has(url.pathname)) {
+                return new Response(null, { status: 404 });
+              }
+              return net.fetch(pathToFileURL(path.join(__dirname, url.pathname.slice(1))).href);
+            });
+            Menu.setApplicationMenu(null);
+            game = new BrowserWindow({
+              width: 1280, height: 720, useContentSize: true,
+              minWidth: 960, minHeight: 540, center: true, resizable: true,
+              show: false, backgroundColor: "#101513", title: "Sınır Kontrolü: 2048",
+              webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false }
+            });
+            game.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+            game.webContents.on("will-navigate", event => event.preventDefault());
+            game.webContents.session.setPermissionRequestHandler((_wc, _perm, respond) => respond(false));
+            await game.loadURL("siginak://game/index.html");
+            if (!check) return game.show();
+
+            // Exercise the packaged renderer on the Windows runner before uploading.
+            const ok = await game.webContents.executeJavaScript(`(() => {
+              localStorage.setItem("sk2048-check", "ok");
+              const saved = localStorage.getItem("sk2048-check") === "ok";
+              localStorage.removeItem("sk2048-check");
+              const start = document.getElementById("title-play");
+              if (!start || start.getBoundingClientRect().width < 1) return false;
+              start.click();
+              return saved && document.styleSheets.length > 0 &&
+                document.getElementById("applicant-name")?.textContent.trim() === "Mira Voss";
+            })()`);
+            app.exit(ok ? 0 : 1);
+          }).catch(error => {
+            console.error(error);
+            app.exit(1);
+          });
+          app.on("window-all-closed", () => app.quit());
+          '@ | Set-Content -LiteralPath desktop/main.cjs -Encoding utf8NoBOM
+
+      - name: Check syntax
+        working-directory: desktop
+        run: |
+          node --check game.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check main.cjs
+      - name: Install build tools
+        working-directory: desktop
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: npm install --no-audit --no-fund
+      - name: Build the unsigned portable executable
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run package
+      - name: Smoke test the packaged Windows app
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path -LiteralPath 'dist/win-unpacked/Sinir-Kontrolu-2048.exe'
+          $test = Start-Process -FilePath $exe.Path -ArgumentList '--check-game' -WindowStyle Hidden -PassThru
+          if (-not $test.WaitForExit(45000)) { throw 'The game did not start within 45 seconds.' }
+          if ($test.ExitCode -ne 0) { throw "Renderer smoke test failed ($($test.ExitCode))." }
+          Get-FileHash -Path 'dist/Sinir-Kontrolu-2048-*-win-x64.exe' -Algorithm SHA256 | Format-List
+      - name: Upload the portable game
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Sinir-Kontrolu-2048-Windows-x64
+          path: desktop/dist/Sinir-Kontrolu-2048-*-win-x64.exe
+          if-no-files-found: error
+          compression-level: 0

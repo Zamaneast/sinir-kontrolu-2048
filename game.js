@@ -81,30 +81,82 @@ function inspect(day, person) {
 }
 
 // Storing the settled counts makes both charging and restoring a report idempotent.
-function newShift(day = 1, carry = 0, sound = true) {
-  return { day, carry, sound, correct: 0, wrong: 0, scanned: false, credits: carry };
+function newShift(day = 1, carry = 0, sound = true, previous = null) {
+  return { day, carry, sound, correct: 0, wrong: 0, scanned: false, credits: carry,
+    active: true, streak: previous?.streak ?? 0, longest: previous?.longest ?? 0,
+    partial: previous?.partial ?? false };
 }
 const processed = record => record.correct + record.wrong;
 const settled = record => processed(record) === PER_DAY;
 const netChange = record => record.correct * AWARD - record.wrong * PENALTY - (settled(record) ? COST : 0);
-const SAVE = "sinir-kontrolu-2048:shift-v2";
+const SAVE = "sinir-kontrolu-2048:shift-v3";
+const PREVIOUS_SAVE = "sinir-kontrolu-2048:shift-v2";
+
+// A wrong decision costs 15 instead of earning 10. That 25-credit gap also
+// recovers the exact prior totals of v0.2 saves, which stored only the carry.
+function totals(s) {
+  const prior = s.day - 1;
+  const missed = (prior * (PER_DAY * AWARD - COST) - s.carry) / (AWARD + PENALTY);
+  const wrong = missed + s.wrong;
+  const count = prior * PER_DAY + processed(s);
+  return { count, wrong, correct: count - wrong };
+}
+const HIGH_PENALTY = 60;
+const VERDICTS = {
+  exemplary: { rank: "Örnek Memur", note: "Son otobüs de içeri girdi. Amir, yarınki nöbet çizelgesini sana bıraktı." },
+  watch: { rank: "Şüpheli Nöbetçi", note: "Sabah sayımında iki dosya daha istediler. Artık her damganı bir nöbetçi izleyecek." },
+  breach: { rank: "Sınır İhlali", note: "Kapı mühürlendi. Damganı masada bırak. İç denetim seni alt katta bekliyor." }
+};
+function assessment(s) {
+  const { correct, wrong, count } = totals(s);
+  const accuracy = count ? correct / count : 0;
+  const severe = wrong * PENALTY >= HIGH_PENALTY;
+  const id = severe || accuracy < .65 ? "breach" : accuracy >= .9 ? "exemplary" : "watch";
+  return { ...VERDICTS[id], id, correct, wrong, severe, percent: Math.round(accuracy * 100) };
+}
+function score(s, correct) {
+  s[correct ? "correct" : "wrong"]++;
+  s.streak = correct ? s.streak + 1 : 0;
+  s.longest = Math.max(s.longest, s.streak);
+  s.scanned = false;
+  s.credits = s.carry + netChange(s);
+}
+function emptySlot(sound = true) {
+  return { ...newShift(1, 0, sound), active: false };
+}
 function loadShift() {
   try {
-    const s = JSON.parse(localStorage.getItem(SAVE));
+    const raw = localStorage.getItem(SAVE);
+    const legacy = raw === null;
+    const s = JSON.parse(legacy ? localStorage.getItem(PREVIOUS_SAVE) : raw);
     if (s && DAYS[s.day - 1] && [s.day, s.correct, s.wrong, s.carry, s.credits].every(Number.isSafeInteger)
         && s.correct >= 0 && s.wrong >= 0 && processed(s) <= PER_DAY
         && s.carry >= 0 && s.carry <= (s.day - 1) * (PER_DAY * AWARD - COST)
         && s.credits === s.carry + netChange(s)
-        && typeof s.sound === "boolean" && typeof s.scanned === "boolean") return s;
+        && typeof s.sound === "boolean" && typeof s.scanned === "boolean") {
+      const { count, wrong, correct } = totals(s);
+      if (!Number.isInteger(wrong) || (s.scanned && settled(s))) return emptySlot(s.sound);
+      if (legacy) {
+        if (!count && !s.scanned) return emptySlot(s.sound);
+        // The old record lacks decision order. Never guess a streak after a mistake.
+        const known = wrong === 0 ? correct : s.wrong === 0 ? s.correct : 0;
+        return { ...s, active: true, streak: known, longest: known, partial: wrong > 0 };
+      }
+      if (typeof s.active === "boolean" && typeof s.partial === "boolean"
+          && (s.active || (!count && !s.scanned)) && [s.streak,s.longest].every(Number.isSafeInteger)
+          && s.streak >= 0 && s.streak <= s.longest && s.longest <= correct) return s;
+    }
   } catch { /* Unsupported storage or an interrupted write. */ }
-  return newShift();
+  return emptySlot();
 }
 function save() {
   try {
     localStorage.setItem(SAVE, JSON.stringify(state));
     $("storage-warning").hidden = true;
+    $("menu-warning").hidden = true;
   } catch {
     $("storage-warning").hidden = false;
+    $("menu-warning").hidden = false;
   }
 }
 
@@ -386,6 +438,8 @@ let state = loadShift();
 let phase;
 let scanTimer;
 let advanceTimer;
+let resetFromTitle = false;
+const focusOn = id => $(id).focus({ preventScroll: true });
 const current = () => CASES[state.day - 1][Math.min(processed(state), PER_DAY - 1)];
 const text = (id, value) => { $(id).textContent = value; };
 
@@ -414,8 +468,24 @@ function drawCounters() {
 }
 function soundSetting() {
   audio.enable(state.sound);
-  $("sound").setAttribute("aria-pressed", String(state.sound));
-  text("sound-label", state.sound ? "SES: AÇIK" : "SES: KAPALI");
+  for (const id of ["sound", "title-sound"]) $(id).setAttribute("aria-pressed", String(state.sound));
+  for (const id of ["sound-label", "menu-sound-label"]) text(id, state.sound ? "SES: AÇIK" : "SES: KAPALI");
+}
+
+function showTitle() {
+  phase = "title";
+  $("title-screen").hidden = false;
+  $("title-screen").inert = false;
+  $("console").hidden = true;
+  $("reset-dialog").hidden = true;
+  $("title-reset").disabled = !state.active;
+  text("play-label", state.active ? "DEVAM ET" : "BAŞLA");
+  const destination = !settled(state) ? "BAŞVURU " + pad(processed(state)+1) + " / 06"
+    : state.credits < 0 ? "İFLAS" : state.day === DAYS.length ? "DEĞERLENDİRME" : "GÜN SONU";
+  text("checkpoint", state.active ? "GÜN " + pad(state.day) + "  /  " + destination + "  /  " + money(state.credits) : "");
+  soundSetting();
+  save();
+  focusOn("title-play");
 }
 
 function meter(person) {
@@ -448,6 +518,7 @@ function scan() {
 
 function showApplicant() {
   phase = "review";
+  $("console").classList.remove("fault");
   const p = current();
   const id = (state.day - 1) * PER_DAY + Math.min(processed(state), PER_DAY - 1);
   text("applicant-name", p.name);
@@ -463,7 +534,7 @@ function showApplicant() {
   text("medical", p.medical ? "VAR" : "YOK");
   text("doc-number", "K07 • 48 / " + (30471 + id * 137));
   $("decision-stamp").hidden = true;
-  $("document").style.setProperty("--angle", [-1.8, 1.1, -.7, -2.2, 1.5, -1.2][id % 6] + "deg");
+  $("document").style.setProperty("--angle", (Math.random() * 3 - 1.5).toFixed(2) + "deg");
   $("document").className = "document paper slide-" + id % 2;
   $("approve").disabled = $("reject").disabled = $("reset").disabled = false;
   $("status-label").parentElement.dataset.result = "waiting";
@@ -473,7 +544,10 @@ function showApplicant() {
     "Beyan edilen çıkış noktasını bölge koduyla karşılaştır."][state.day - 1]);
   meter(p);
   drawCounters();
-  if (!settled(state)) audio.paper();
+  if (!settled(state)) {
+    audio.paper();
+    if (document.activeElement === document.body) focusOn("console");
+  }
 }
 
 function decide(approved) {
@@ -487,9 +561,8 @@ function decide(approved) {
   meter(p);
   audio.unlock();
   audio.stamp(approved, correct);
-  state[correct ? "correct" : "wrong"]++;
-  state.scanned = false;
-  state.credits = state.carry + netChange(state);
+  score(state, correct);
+  if (!correct) $("console").classList.add("fault");
   // Persist the next file before animating. Reloading during the stamp cannot replay it.
   save();
   drawCounters();
@@ -503,13 +576,34 @@ function decide(approved) {
   advanceTimer = setTimeout(() => settled(state) ? showReport() : showApplicant(), 1600);
 }
 
+function showFinal() {
+  phase = "final";
+  const result = assessment(state);
+  $("final-screen").dataset.rank = result.id;
+  $("final-screen").hidden = false;
+  text("rank", result.rank);
+  text("rank-note", result.note);
+  text("total-correct", result.correct);
+  text("total-wrong", result.wrong);
+  text("total-credits", money(state.credits));
+  text("best-streak", String(state.longest) + (state.partial ? "*" : ""));
+  $("partial-note").hidden = !state.partial;
+  text("accuracy", "%" + result.percent);
+  text("penalties", money(-result.wrong * PENALTY));
+  text("penalty-limit", money(HIGH_PENALTY));
+  text("final-ledger", "3. gün   /   Devir " + money(state.carry) + "   /   Kararlar " +
+    money(state.correct * AWARD - state.wrong * PENALTY, true) + "   /   Gider " + money(-COST));
+  focusOn("new-shift");
+}
+
 function showReport() {
   phase = "report";
   drawCounters();
+  $("console").classList.remove("fault");
   $("console").inert = true;
-  $("day-report").hidden = false;
   const failed = state.credits < 0;
-  const finished = state.day === DAYS.length;
+  if (!failed && state.day === DAYS.length) return showFinal();
+  $("day-report").hidden = false;
   $("day-report").classList.toggle("failed", failed);
   text("report-title", failed ? "Vardiya Sonlandırıldı (İflas)" : "Gün Sonu Raporu");
   text("report-subtitle", state.day + ". GÜN   /   " + dateLabel(state.day));
@@ -521,12 +615,11 @@ function showReport() {
   text("report-cost", money(-COST));
   text("report-change", money(netChange(state), true));
   text("report-net", money(state.credits));
-  text("report-note", failed ? "Kasa açık verdi. Nöbeti devret." : finished
-    ? "Üç günlük nöbet bitti. 18 başvurunun tamamını inceledin."
+  text("report-note", failed ? "Kasa açık verdi. Nöbeti devret."
     : state.day === 1 ? "Sabah radyasyon kontrolü başlıyor. Yeni genelgeyi oku."
     : "Sıkıyönetim ilan edildi. Yarın çıkış beyanlarını da denetle.");
-  text("restart-label", failed || finished ? "YENİDEN BAŞLA" : "YENİ GÜNE BAŞLA");
-  $("restart").focus({ preventScroll: true });
+  text("restart-label", failed ? "YENİ VARDİYA BAŞLAT" : "YENİ GÜNE BAŞLA");
+  focusOn("restart");
 }
 
 function startShift(next) {
@@ -534,40 +627,56 @@ function startShift(next) {
   clearTimeout(advanceTimer);
   audio.stop();
   state = next;
+  $("title-screen").hidden = $("final-screen").hidden = true;
   $("day-report").hidden = $("reset-dialog").hidden = true;
+  $("console").hidden = false;
   $("console").inert = false;
   soundSetting();
   save();
   drawBook();
   showApplicant();
   if (settled(state)) showReport();
+  else focusOn("console");
 }
 function nextDay() {
-  if (phase !== "report") return;
+  if (phase !== "report" && phase !== "final") return;
   audio.unlock();
   startShift(state.credits < 0 || state.day === DAYS.length
-    ? newShift(1, 0, state.sound) : newShift(state.day + 1, state.credits, state.sound));
+    ? newShift(1, 0, state.sound) : newShift(state.day + 1, state.credits, state.sound, state));
 }
 
 function askReset() {
-  if (phase !== "review" && phase !== "scanning") return;
+  if (!state.active || !["review", "scanning", "title"].includes(phase)) return;
+  resetFromTitle = phase === "title";
   clearTimeout(scanTimer);
   audio.stop();
   phase = "reset";
-  meter(current());
+  if (!resetFromTitle) meter(current());
+  $("title-screen").inert = true;
   $("console").inert = true;
   $("reset-dialog").hidden = false;
   $("cancel-reset").focus({ preventScroll: true });
 }
 function cancelReset() {
   $("reset-dialog").hidden = true;
+  if (resetFromTitle) {
+    phase = "title";
+    $("title-screen").inert = false;
+    focusOn("title-reset");
+    return;
+  }
   $("console").inert = false;
   phase = "review";
   meter(current());
   $("reset").focus({ preventScroll: true });
 }
 
-$("sound").onclick = () => {
+$("title-play").onclick = () => {
+  if (phase !== "title") return;
+  audio.unlock();
+  startShift(state.active ? state : newShift(1, 0, state.sound));
+};
+$("sound").onclick = $("title-sound").onclick = () => {
   state.sound = !state.sound;
   soundSetting();
   save();
@@ -579,10 +688,15 @@ $("sound").onclick = () => {
 $("scan").onclick = scan;
 $("approve").onclick = () => decide(true);
 $("reject").onclick = () => decide(false);
-$("reset").onclick = askReset;
-$("restart").onclick = nextDay;
+$("reset").onclick = $("title-reset").onclick = askReset;
+$("restart").onclick = $("new-shift").onclick = nextDay;
 $("cancel-reset").onclick = cancelReset;
 $("confirm-reset").onclick = () => {
+  if (resetFromTitle) {
+    state = emptySlot(state.sound);
+    showTitle();
+    return;
+  }
   audio.unlock();
   startShift(newShift(1, 0, state.sound));
 };
@@ -594,11 +708,22 @@ document.addEventListener("keydown", event => {
     event.preventDefault();
     return;
   }
+  if (key === "tab" && phase !== "stamping") {
+    const panel = {title: "title-screen", report: "day-report", reset: "reset-dialog", final: "final-screen"}[phase] || "console";
+    const controls = [...$(panel).querySelectorAll("button:enabled")];
+    const edge = event.shiftKey ? 0 : controls.length - 1;
+    if (controls.length && (document.activeElement === controls[edge] || !controls.includes(document.activeElement))) {
+      event.preventDefault();
+      controls[event.shiftKey ? controls.length - 1 : 0].focus({preventScroll:true});
+    }
+    return;
+  }
+  if (phase === "title") return;
   if (phase === "reset") {
     if (key === "escape") cancelReset();
     return;
   }
-  if (phase === "report") {
+  if (phase === "report" || phase === "final") {
     if (key === "enter") {
       event.preventDefault();
       nextDay();
@@ -618,4 +743,4 @@ function fitGame() {
 }
 window.addEventListener("resize", fitGame);
 fitGame();
-startShift(state);
+showTitle();

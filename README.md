@@ -2,7 +2,7 @@
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**Sürüm 0.2.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+**v0.3.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
 
 ## Kurulum ve çalıştırma
 
@@ -10,7 +10,9 @@ ZIP paketini bir klasöre çıkar ve `index.html` dosyasını güncel bir masaü
 
 İstersen Python yüklü bir bilgisayarda proje klasöründen `python -m http.server 8080 --bind 127.0.0.1` komutuyla yerel sunucu başlatıp [yerel oyunu açabilirsin](http://127.0.0.1:8080/).
 
-Masa 1280×720 boyutunda tasarlandı. Ekran oranı değiştiğinde arayüz ortalanır ve bütünüyle pencereye sığar. Küçük ekranlarda yazılar da küçülür. Hareketi azaltma tercihi desteklenir.
+Masa 1280×720 boyutunda tasarlandı. Ekran oranı değiştiğinde arayüz ortalanır ve bütünüyle pencereye sığar. Küçük ekranlarda yazılar da küçülür. Sisteminde hareketi azaltmayı seçersen kâğıt, damga ve sarsıntı animasyonları kapanır.
+
+Açılışta **Başla** ile nöbete gir. Kayıt varsa **Devam Et** seni sıradaki başvuruya veya rapora götürür. **Sıfırla** onay ister ve ses tercihini korur. Tab ve Shift+Tab ile düğmeler arasında dolaşabilirsin.
 
 ## Masadaki kontroller
 
@@ -40,25 +42,50 @@ Her başvuruda ölçüm gizlidir. **Radyasyon Tara** ile yaklaşık 0,68 saniyed
 
 - İlk gün kasa 0 krediyle açılır. Doğru kararda 10 kredi kazanır, yanlış kararda 15 kredi kaybedersin. Damga kararını, alt satır kararın gerekçesini gösterir. Sonraki başvuru 1,6 saniye sonra gelir.
 - Altıncı kararın ardından elektrik ve su için 20 kredi kesilir. Gün sonu raporu devri, kazancı, kaybı, gideri, günlük değişimi ve kalan bakiyeyi ayrı gösterir.
-- Gider sonrası kasa 0 veya üstündeyse bakiye ertesi güne devreder. Negatifse vardiya iflasla biter. İflas veya üçüncü günün ardından **Yeniden Başla** ilk güne döndürür.
+- Gider sonrası kasa 0 veya üstündeyse bakiye ertesi güne devreder. Negatifse vardiya iflasla biter. İflas veya üçüncü günün ardından **Yeni Vardiya Başlat** ilk güne döndürür.
 - Gün, başvuru sırası, karar sayıları, kasa, tamamlanmış tarama ve ses tercihi tarayıcının `localStorage` alanına yazılır. Yenileme sırasında son kararı tekrar veremezsin. Rapora dönersen gider ikinci kez kesilmez.
 - Üst sağdaki dairesel ok ile ilerlemeyi sıfırlayabilirsin. Onay penceresinde **Sıfırla** ilk güne döner ve ses tercihini korur. **Vazgeç** oyuna geri döner.
 - Kayıt, kullanılan tarayıcı profiline ve adrese bağlıdır. Yerel dosya ve GitHub Pages kayıtları birbirinden ayrıdır. Depolama engellendiğinde oyun uyarı gösterir ve o oturumda çalışmaya devam eder. Sekmeyi yenilersen kayıt kaybolabilir.
+
+## Sığınak değerlendirmesi
+
+Üçüncü gün borçsuz biterse toplam doğru ve yanlış sayılarını, en uzun kesintisiz doğru serini, cezanı ve kalan kredini görürsün. Gece değişimi seriyi bozmaz.
+
+| Değerlendirme | Koşul |
+| --- | --- |
+| Örnek Memur | En az %90 isabet |
+| Şüpheli Nöbetçi | %65 ile %90 arası isabet, %90 hariç |
+| Sınır İhlali | %65 altı isabet veya 60 kredi ve üzeri toplam ceza |
+
+Ceza eşiği yüzdeye göre önceliklidir. Dört yanlış 60 kredi cezaya denk gelir. Beş yanlışta üç günlük net bakiye zaten negatif olur. İflas, rütbe değerlendirmesinden önce gelir.
+
+v0.2 kaydı ilk açılışta aynı tarayıcıda v0.3'e aktarılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
+
+## Windows x64 sürümünü indirme
+
+1. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) sayfasını GitHub oturumun açıkken ziyaret et.
+2. Yeşil işaretli son başarılı çalışmayı aç. **Artifacts** altında **Sinir-Kontrolu-2048-Windows-x64** bağlantısına tıkla.
+3. İnen ZIP'i çıkarıp `Sinir-Kontrolu-2048-0.3.0-win-x64.exe` dosyasını çalıştır. Kurulum gerekmez. Uygulama kod imzası taşımadığı için Windows yayıncı uyarısı gösterebilir.
+
+Yeni derleme başlatmak için depoya yazma yetkisiyle aynı iş akışında **Run workflow → main → Run workflow** seç. `v` ile başlayan bir Git etiketi gönderildiğinde de derleme otomatik başlar. Süresi dolmuş bir indirme için yeni bir çalışma gerekir.
+
+Electron paketi ve geçici `desktop/` projesi GitHub'ın Windows makinesinde oluşturulur. Çıktı, bir açılış ve kayıt denetiminden sonra yüklenir. Oyuncunun bilgisayarında yerel derleme araçlarına ihtiyaç yoktur. Çalıştırma sırasında taşınabilir uygulama geçici dizin kullanır. Kayıtlar Windows profilinde, tarayıcıdan ayrı tutulur.
 
 ## Dosyalar ve GitHub Pages
 
 | Dosya | İşlev |
 | --- | --- |
-| `index.html` | Kontrol masası, gözetleme penceresi, belge, kitapçık ve rapor |
+| `index.html` | Başlık çizimi, kontrol masası, belge, kitapçık, rapor ve final |
 | `style.css` | Metal ve kâğıt yüzeyler, ekran ölçeği, tarama ve damga animasyonları |
 | `game.js` | 18 başvuru ve portre, kurallar, puanlama, ses, kayıt ve kontroller |
 | `README.md` | Kullanım ve yayın rehberi |
 | `.nojekyll` | GitHub Pages için doğrudan statik yayın |
+| `.github/workflows/build-windows.yml` | Windows için taşınabilir uygulama derlemesi ve açılış testi |
 
-Bu beş dosyayı deponun kökünde tut. GitHub'da **Settings → Pages → Build and deployment** bölümünden **Deploy from a branch**, **main** ve **/(root)** seçimlerini kaydet. Mevcut depoda yayın bu konumdan yapılır. Değişiklikler `main` dalına gönderildiğinde Pages dağıtımı otomatik çalışır.
+İlk beş dosyayı deponun kökünde, iş akışını tabloda belirtilen alt klasörde tut. GitHub'da **Settings → Pages → Build and deployment** bölümünden **Deploy from a branch**, **main** ve **/(root)** seçimlerini kaydet. Mevcut depoda yayın bu konumdan yapılır. Değişiklikler `main` dalına gönderildiğinde Pages dağıtımı otomatik çalışır.
 
 ## Hızlı doğrulama
 
 İlk günün doğru karar sırası onay, ret, onay, ret, ret, onay şeklindedir. Kusursuz oyunda raporlar sırasıyla 40, 80 ve 120 kredi gösterir. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
 
-Bu sürüm üç günlük tarayıcı prototipidir. Steam paketi ve cihazlar arasında kayıt eşitleme içermez.
+Bu sürüm üç günlük tarayıcı ve Windows prototipidir. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.

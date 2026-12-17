@@ -189,3 +189,88 @@ button:disabled{filter:saturate(.46) brightness(.75)}
 #restart,.choices button{width:100%;height:50px;font:bold 17px var(--bold);letter-spacing:1px}
 .choices{display:flex;gap:18px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* The painted gate, title lettering and light all live inside the 16:9 viewport. */
+#title-screen{height:100%;position:relative;isolation:isolate;overflow:hidden;background:#172322}
+.title-art{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+#title-screen::before,#title-screen::after{content:"";position:absolute;inset:0;pointer-events:none}
+#title-screen::before{background:
+  radial-gradient(ellipse 355px 234px at 36% 35%,#0b1212a6,transparent 88%),
+  linear-gradient(90deg,#0b1414f2,#0b1212d6 23%,#0c1515a6 36%,#101a1a00 60%),
+  radial-gradient(ellipse at 62% 46%,transparent 36%,#040b0a55 81%,#050907b3);
+  z-index:-2}
+#title-screen::after{background:var(--grain);opacity:.48;mix-blend-mode:overlay}
+.terminal{position:absolute;top:57px;bottom:50px;left:80px;width:530px}
+.station{display:flex;align-items:center;gap:15px;font:700 15px var(--type);letter-spacing:2.45px;color:#e7d8bc}
+.station svg{width:41px;height:43px;color:#e3ac61}
+.station b{width:21px;height:1px;background:#cda769}
+#masthead{width:520px;margin:57px 0 19px;position:relative;isolation:isolate;
+  filter:drop-shadow(0 4px 0 #070f1099)}
+.caption{font:17px/1.4 var(--type);letter-spacing:.7px;color:#e7dfca;text-shadow:0 2px 2px #101413}
+.caption span{margin-inline:4px;color:#cd8e48}
+.terminal nav{margin-top:45px;width:337px;display:grid;gap:14px}
+.terminal button,#new-shift{display:flex;align-items:center;gap:17px;font:900 20px var(--bold);height:54px;letter-spacing:1.4px;border-radius:2px;padding:0 19px;position:relative}
+.terminal nav button::before,#new-shift::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);opacity:.42;mix-blend-mode:multiply}
+.terminal button svg{width:23px;height:23px}
+#title-play{height:60px;color:#251f17;background:linear-gradient(110deg,#f4c278,#d89950);border:1px solid #f9cb86;
+  box-shadow:inset 0 -3px #9a5e2d,0 4px 0 #0c1110}
+#title-play kbd{margin-left:auto;font-size:13px}
+#title-play:focus-visible{outline:1.5px solid #f6d095;outline-offset:3px}
+#title-reset{background:#202724dd;border:1px solid #9a9983;color:#ebe1cc;font-size:17px}
+#title-reset:disabled{color:#c4c5b8;border-color:#7a8074;filter:none;background:#182221aa}
+#title-reset svg,#title-sound svg{stroke:currentColor;fill:none;stroke-width:1.9}
+#title-sound{position:absolute;bottom:0;left:0;padding:0 7px 0 1px;gap:10px;height:36px;font:700 15px var(--type);background:none;color:#e1dccd;letter-spacing:.9px}
+#title-sound:hover{color:#efb56e}
+#title-sound[aria-pressed=true] svg{color:#edb670}
+#title-sound[aria-pressed=true] .mute,#title-sound[aria-pressed=false] .waves{display:none}
+#checkpoint,#menu-warning{margin:19px 0 0;font:700 14px var(--type);letter-spacing:.75px;color:#d5c8ae}
+#menu-warning{color:#ffb191;margin-top:7px}
+.build{position:absolute;bottom:60px;right:64px;color:#e3d5b8;font-size:14px;text-shadow:0 2px #131919}
+#console{position:relative;outline:none}
+.workspace::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  radial-gradient(ellipse at 52% -10%,#ffe2a82d,transparent 56%),
+  radial-gradient(ellipse at 53% 40%,transparent 48%,#150f0c20 77%,#110e0d67 106%)}
+.paper::before{opacity:.42}
+.document{box-shadow:2px 4px 6px #28190690,4px 10px 15px #120d092d,0 0 0 1px #5d432b66,inset 0 0 34px #9162373b}
+#console::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 58px #100f0e38}
+#console.fault::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 4px #d04c35,inset 0 0 42px #d52e1d99}
+@media(prefers-reduced-motion:no-preference){
+  #console.fault{animation:judder .21s ease-out}
+  #console.fault::before{animation:blush .50s ease-out}
+}
+@keyframes judder{18%{translate:-3px 1px}38%{translate:2px -1px}61%{translate:-1px 0}80%{translate:1px 0}}
+@keyframes blush{0%,100%{opacity:0}22%{opacity:.9}}
+@media(prefers-reduced-motion:reduce){
+  button:enabled:active{transform:none}
+  #console.fault::before{opacity:.32;box-shadow:inset 0 0 0 3px #d04c35}
+}
+
+/* End-of-tour personnel record. */
+#final-screen{--seal:#395f47;background:radial-gradient(ellipse at 51% 40%,#21190e83,#080e0ff2)}
+#final-screen[data-rank=watch]{--seal:#7c4b1c}
+#final-screen[data-rank=breach]{--seal:#8c3224}
+.evaluation{width:636px;padding:31px 44px 36px;box-shadow:2px 3px #806d48,6px 9px #b7a37a,9px 12px #51442d,18px 22px 40px #070806be}
+.evaluation .sheet-top>span{margin-left:auto;border-left:1px solid #958366;text-align:right;font-size:14px;padding-left:19px;color:#61513b}
+.final-heading{font:700 14px var(--type);letter-spacing:2.4px;color:#685437;margin-top:24px}
+.rank-block{display:flex;align-items:center;gap:25px;padding:4px 0 22px}
+.rank-block h2{margin:3px 0 8px;color:var(--seal);font-size:36px;line-height:1.15}
+.rank-block p{margin:0;font:italic 18px/1.42 Georgia,serif}
+.grade{transform:rotate(-10deg);position:relative;flex:none;display:grid;place-content:center;text-align:center;
+  width:111px;height:111px;border:5px double currentColor;outline:2px dotted;outline-offset:-10px;border-radius:50%;
+  color:var(--seal);mix-blend-mode:multiply;opacity:.87}
+.grade strong{font:700 30px/1.2 var(--type)}
+.grade small{letter-spacing:2px}
+.record{display:grid;grid-template-columns:1fr 1fr 1.87fr;border-block:2px solid #8d7855;padding-block:14px}
+.record div+div{border-left:1px solid #857254;padding-left:22px}
+.record dt,.record-notes{font:700 15px var(--type)}
+.record dd{font:700 26px var(--type);margin-top:3px}
+.record-notes,.settlement{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.record-notes{font-weight:400}
+.record-notes span+span{font-size:14px;color:#6a452e}
+.settlement{border-top:1px dashed #776649;font:700 22px var(--type);padding-bottom:6px}
+.closing,#partial-note{display:block;font:14px/1.5 var(--type);letter-spacing:0}
+#partial-note{color:#833b27;font-size:13px}
+#new-shift{width:100%;margin-top:23px;justify-content:center;background:linear-gradient(#527960,#305542);
+  color:#fff2d9;font-size:17px;box-shadow:0 0 0 2px #2a352b,0 4px #192923,inset 0 1px #fff4}
+.sheet button:focus-visible{outline:3px solid #694421;outline-offset:5px}
+.failed h2{font-size:25px}
