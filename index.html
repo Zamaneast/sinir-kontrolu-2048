@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202321">
+  <meta name="description" content="Sınır Kontrolü: 2048 — kıyamet sonrası belge kontrol oyunu.">
+  <title>Sınır Kontrolü: 2048</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23202321'/%3E%3Cpath d='M14 48V18h36v30M24 48V30h16v18' fill='none' stroke='%23c79464' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="bunker" aria-label="Sınır kontrol masası">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">▥</span><div><h1>SINIR KONTROLÜ <span>2048</span></h1><p>KUZEY SIĞINAĞI / KONTROL NOKTASI 07</p></div></div>
+      <div class="metrics">
+        <div class="metric"><span>VARDİYA</span><strong>GÜN <b id="day">01</b></strong></div>
+        <div class="metric"><span>KASA / KREDİ</span><strong id="credits">0</strong></div>
+        <div class="metric"><span>DOĞRU / YANLIŞ</span><strong><b id="correct" class="green">0</b><i> / </i><b id="wrong" class="red">0</b></strong></div>
+        <div class="metric"><span>KALAN BAŞVURU</span><strong id="remaining">6</strong></div>
+      </div>
+    </header>
+
+    <div class="station-strip"><span><i class="signal"></i> İÇ HAT AKTİF</span><span id="station-date">17 ARALIK 2048</span><span>DIŞ ORTAM: −18°C <b> / </b> KAPI: KİLİTLİ</span></div>
+
+    <section class="workspace">
+      <section class="applicant-panel" aria-labelledby="applicant-title">
+        <div class="panel-label"><h2 id="applicant-title">01 / BAŞVURU SAHİBİ</h2><span id="queue-number">01—06</span></div>
+        <div class="window">
+          <div class="outside" aria-hidden="true"><span class="tower"></span><span class="fence"></span><span class="light-beam"></span></div>
+          <div id="portrait" class="portrait" aria-hidden="true"></div>
+          <span class="window-tag">KAMERA 07 <i>●</i></span>
+          <div class="window-sill" aria-hidden="true"></div>
+        </div>
+        <div class="applicant-info"><span class="eyebrow">KİMLİK BEYANI</span><h3 id="applicant-name"></h3><p id="applicant-role"></p></div>
+        <blockquote id="dialogue"></blockquote>
+        <div class="intercom"><span aria-hidden="true">▤</span><span>İNTERKOM BAĞLANTISI</span><i aria-hidden="true">▂ ▄ ▆ ▃ ▅ ▂</i></div>
+      </section>
+
+      <section class="desk-panel" aria-labelledby="document-title">
+        <div class="panel-label"><h2 id="document-title">02 / BELGE İNCELEME</h2><span>ASLI GİBİDİR?</span></div>
+        <div class="desk-surface">
+          <span class="desk-note">HER BELGE BİR HAYAT.<br>HER KARAR BİR SORUMLULUK.</span>
+          <article class="document" id="document" aria-label="Geçiş belgesi">
+            <div class="document-header"><span class="seal-icon" aria-hidden="true">✣</span><div><span>SIĞINAKLAR BİRLİĞİ</span><h3>GEÇİŞ BELGESİ</h3></div><span class="doc-series">K–07<br>2048</span></div>
+            <div class="doc-subtitle">SİVİL KABUL VE YERLEŞİM DAİRESİ</div>
+            <dl>
+              <div><dt>01 / İSİM SOYİSİM</dt><dd id="doc-name"></dd></div>
+              <div class="doc-row"><div><dt>02 / BÖLGE KODU</dt><dd id="doc-region"></dd></div><div><dt>03 / SON GEÇERLİLİK</dt><dd id="doc-expiry"></dd></div></div>
+              <div><dt>04 / MÜHÜR DURUMU</dt><dd id="doc-seal" class="official-seal"></dd></div>
+            </dl>
+            <div class="document-footer"><div class="barcode" aria-hidden="true"></div><span id="doc-number"></span></div>
+            <div id="decision-stamp" class="decision-stamp" hidden></div>
+          </article>
+          <div class="paperclip" aria-hidden="true"></div>
+          <span class="desk-index">KABUL MASASI / 07</span>
+        </div>
+      </section>
+
+      <aside class="rules-panel" aria-labelledby="rules-title">
+        <div class="panel-label"><h2 id="rules-title">03 / KURAL KİTAPÇIĞI</h2><span>REV. 01</span></div>
+        <div class="rulebook">
+          <div class="book-heading"><span>İÇ İŞLERİ MÜDÜRLÜĞÜ</span><h3>KABUL<br>PROTOKOLÜ</h3><p>1. GÜN KURALLARI</p></div>
+          <ol class="rules">
+            <li><span class="rule-number">01</span><div><h4>Geçerlilik tarihi</h4><p>Belge <strong>2048-12-17</strong> veya<br>sonrasına ait olmalıdır.</p></div></li>
+            <li><span class="rule-number">02</span><div><h4>Yetkili bölgeler</h4><p>Yalnızca aşağıdaki kodlar:</p><div class="region-tags"><b>A-01</b><b>B-02</b><b>C-03</b></div></div></li>
+            <li><span class="rule-number">03</span><div><h4>Resmî mühür</h4><p>Mühür durumu<br><strong>“GEÇERLİ”</strong> olmalıdır.</p></div></li>
+          </ol>
+          <div class="rule-warning"><span aria-hidden="true">△</span><p>Tek bir ihlal bile<br><strong>ret gerekçesidir.</strong></p></div>
+          <div class="book-footer">BİRLİĞİN DEVAMLILIĞI İÇİN <span>01</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="decision-panel">
+      <div class="decision-status"><span class="eyebrow" id="status-label">KARAR BEKLENİYOR</span><p id="feedback" role="status" aria-live="polite">Belgeyi inceleyin. Kurallara göre karar verin.</p><span class="reward-note">DOĞRU KARAR +10 KR <b> / </b> HATALI KARAR −15 KR</span></div>
+      <div class="decision-actions"><button id="reject" class="stamp-button reject" type="button"><span aria-hidden="true">✕</span> REDDET <kbd>R</kbd></button><button id="approve" class="stamp-button approve" type="button"><span aria-hidden="true">✓</span> ONAYLA <kbd>A</kbd></button></div>
+    </footer>
+    <div class="bottom-edge"><span>GÖREVLİ NO. 048 / DENEME VARDİYASI</span><span>DIŞARIDA KIŞ. İÇERİDE KURAL.</span><span>MVP 0.1</span></div>
+
+    <section id="day-report" class="report-overlay" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
+      <div class="report-sheet"><span class="eyebrow">KUZEY SIĞINAĞI / VARDİYA KAYDI</span><h2 id="report-title">GÜN SONU RAPORU</h2><p id="report-subtitle"></p><div class="report-stats"><div><span>DOĞRU</span><strong id="report-correct"></strong></div><div><span>YANLIŞ</span><strong id="report-wrong"></strong></div></div><dl class="report-ledger"><div><dt>Kazanılan kredi</dt><dd id="report-earned"></dd></div><div><dt>Kaybedilen kredi</dt><dd id="report-lost"></dd></div><div class="report-total"><dt>NET KASA</dt><dd id="report-net"></dd></div></dl><p class="report-note">Yeni vardiyada sayaçlar sıfırlanır.<br>Aynı 6 başvuru ve 1. gün kuralları yeniden oynanır.</p><button id="restart" type="button">YENİ GÜNE BAŞLA <span aria-hidden="true">→</span></button></div>
+    </section>
+  </main>
+</body>
+</html>
