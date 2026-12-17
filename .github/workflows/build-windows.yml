@@ -24,12 +24,15 @@ jobs:
       - name: Prepare the isolated desktop project
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Path desktop
+          node audio/prepare.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Path desktop/audio -Force
+          Copy-Item -LiteralPath audio/manifest.js -Destination desktop/audio
           Copy-Item -LiteralPath index.html, game.js, style.css -Destination desktop
           @'
           {
             "name": "sinir-kontrolu-2048",
-            "version": "0.3.0",
+            "version": "0.4.0",
             "description": "Sınır Kontrolü: 2048",
             "author": "Zamaneast",
             "private": true,
@@ -45,7 +48,7 @@ jobs:
               "appId": "io.github.zamaneast.sinirkontrolu2048",
               "productName": "Sinir-Kontrolu-2048",
               "artifactName": "Sinir-Kontrolu-2048-${version}-win-x64.${ext}",
-              "files": ["main.cjs", "index.html", "game.js", "style.css"],
+              "files": ["main.cjs", "index.html", "game.js", "style.css", "audio/manifest.js"],
               "npmRebuild": false,
               "asar": true
             }
@@ -58,7 +61,7 @@ jobs:
           const path = require("node:path");
           const { pathToFileURL } = require("node:url");
           const check = process.argv.includes("--check-game");
-          const files = new Set(["/index.html", "/game.js", "/style.css"]);
+          const files = new Set(["/index.html", "/game.js", "/style.css", "/audio/manifest.js"]);
 
           // A stable origin keeps saves valid when the portable EXE extracts to a new directory.
           protocol.registerSchemesAsPrivileged([
@@ -83,21 +86,34 @@ jobs:
             });
             game.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
             game.webContents.on("will-navigate", event => event.preventDefault());
-            game.webContents.session.setPermissionRequestHandler((_wc, _perm, respond) => respond(false));
+            const allow = (wc, perm) => wc === game.webContents && perm === "fullscreen" &&
+              wc.getURL() === "siginak://game/index.html";
+            game.webContents.session.setPermissionRequestHandler((wc, perm, respond) => respond(allow(wc, perm)));
+            game.webContents.session.setPermissionCheckHandler(allow);
             await game.loadURL("siginak://game/index.html");
             if (!check) return game.show();
 
             // Exercise the packaged renderer on the Windows runner before uploading.
-            const ok = await game.webContents.executeJavaScript(`(() => {
+            const ok = await game.webContents.executeJavaScript(`(async () => {
               localStorage.setItem("sk2048-check", "ok");
               const saved = localStorage.getItem("sk2048-check") === "ok";
               localStorage.removeItem("sk2048-check");
               const start = document.getElementById("title-play");
-              if (!start || start.getBoundingClientRect().width < 1) return false;
+              if (!start || start.getBoundingClientRect().width < 1 || !window.SINIR_AUDIO) return false;
+              document.getElementById("title-lang").click();
+              if (document.documentElement.lang !== "en") return false;
               start.click();
+              const esc = () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+              esc();
+              if (document.getElementById("pause-dialog").hidden) return false;
+              await document.documentElement.requestFullscreen();
+              if (!document.fullscreenElement) return false;
+              await document.exitFullscreen();
+              esc();
               return saved && document.styleSheets.length > 0 &&
+                document.getElementById("pause-dialog").hidden &&
                 document.getElementById("applicant-name")?.textContent.trim() === "Mira Voss";
-            })()`);
+            })()`, true);
             app.exit(ok ? 0 : 1);
           }).catch(error => {
             console.error(error);

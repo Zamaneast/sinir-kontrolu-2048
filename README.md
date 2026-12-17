@@ -1,8 +1,12 @@
-# Sınır Kontrolü: 2048
+# Sınır Kontrolü: 2048 / Border Control: 2048
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v0.3.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+**v0.4.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+
+## English quick start
+
+[Play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/) or extract the source ZIP and open `index.html`. Press **TR / EN** on the title screen to switch to English. Select **Start** to begin a three-day shift. Check every permit against the day's rules. Press **T** to scan, **A** or **←** to approve, **D** or **→** to reject. Press **Esc** to pause, change language or sound, toggle full screen or start over. Your language and progress are stored locally. A negative balance after the 20-credit daily expense ends the run.
 
 ## Kurulum ve çalıştırma
 
@@ -22,9 +26,14 @@ Açılışta **Başla** ile nöbete gir. Kayıt varsa **Devam Et** seni sıradak
 | Onayla | A veya sol ok |
 | Reddet | D, sağ ok veya R |
 | Rapordan ilerle veya yeniden başla | Enter |
+| Duraklat veya oyuna dön | Esc |
 | Sıfırlamaktan vazgeç | Esc |
 
-Tüm işlemleri fareyle de yapabilirsin. Üst bardaki ses düğmesi kâğıt hışırtısını, Geiger tıkırtısını, damgayı ve sonuç tonunu açar veya kapatır. Sesler Web Audio API ile üretilir. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
+Tüm işlemleri fareyle de yapabilirsin. **TR / EN** düğmesi başlık ekranında, üst çubukta ve duraklatma menüsünde bulunur. Dil tercihi oyun kaydından ayrı tutulur. Yeni vardiya başlattığında da seçtiğin dil korunur.
+
+**Esc** veya üst çubuktaki duraklatma düğmesi taramayı ve damga sonrası beklemeyi durdurur. Bu menüden **Tam ekran** ile görünümü değiştirebilirsin. Bazı tarayıcılarda Esc önce tam ekrandan çıkar. Bu durumda menü için tekrar Esc kullan.
+
+Ses düğmesi kâğıt hışırtısını, Geiger tıkırtısını, damgayı ve sonuç tonunu açar veya kapatır. Harici kayıt bulunmadığında sesler Web Audio ile üretilir. Dağıtımına izin verilen MP3 dosyalarını eklemek için [ses kılavuzuna](audio/README.md) bak. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
 
 ## Üç nöbet
 
@@ -44,7 +53,7 @@ Her başvuruda ölçüm gizlidir. **Radyasyon Tara** ile yaklaşık 0,68 saniyed
 - Altıncı kararın ardından elektrik ve su için 20 kredi kesilir. Gün sonu raporu devri, kazancı, kaybı, gideri, günlük değişimi ve kalan bakiyeyi ayrı gösterir.
 - Gider sonrası kasa 0 veya üstündeyse bakiye ertesi güne devreder. Negatifse vardiya iflasla biter. İflas veya üçüncü günün ardından **Yeni Vardiya Başlat** ilk güne döndürür.
 - Gün, başvuru sırası, karar sayıları, kasa, tamamlanmış tarama ve ses tercihi tarayıcının `localStorage` alanına yazılır. Yenileme sırasında son kararı tekrar veremezsin. Rapora dönersen gider ikinci kez kesilmez.
-- Üst sağdaki dairesel ok ile ilerlemeyi sıfırlayabilirsin. Onay penceresinde **Sıfırla** ilk güne döner ve ses tercihini korur. **Vazgeç** oyuna geri döner.
+- Duraklatma menüsünde **Yeni vardiya** seçeneğiyle ilerlemeyi sıfırlayabilirsin. Onay penceresinde **Sıfırla** ilk güne döner ve ses tercihini korur. **Vazgeç** önceki menüye döner.
 - Kayıt, kullanılan tarayıcı profiline ve adrese bağlıdır. Yerel dosya ve GitHub Pages kayıtları birbirinden ayrıdır. Depolama engellendiğinde oyun uyarı gösterir ve o oturumda çalışmaya devam eder. Sekmeyi yenilersen kayıt kaybolabilir.
 
 ## Sığınak değerlendirmesi
@@ -59,13 +68,13 @@ Her başvuruda ölçüm gizlidir. **Radyasyon Tara** ile yaklaşık 0,68 saniyed
 
 Ceza eşiği yüzdeye göre önceliklidir. Dört yanlış 60 kredi cezaya denk gelir. Beş yanlışta üç günlük net bakiye zaten negatif olur. İflas, rütbe değerlendirmesinden önce gelir.
 
-v0.2 kaydı ilk açılışta aynı tarayıcıda v0.3'e aktarılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
+v0.3 kaydı aynı adreste doğrudan okunur. Bu kayıt yoksa v0.2 kaydı ilk açılışta aktarılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
 
 ## Windows x64 sürümünü indirme
 
 1. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) sayfasını GitHub oturumun açıkken ziyaret et.
 2. Yeşil işaretli son başarılı çalışmayı aç. **Artifacts** altında **Sinir-Kontrolu-2048-Windows-x64** bağlantısına tıkla.
-3. İnen ZIP'i çıkarıp `Sinir-Kontrolu-2048-0.3.0-win-x64.exe` dosyasını çalıştır. Kurulum gerekmez. Uygulama kod imzası taşımadığı için Windows yayıncı uyarısı gösterebilir.
+3. İnen ZIP'i çıkarıp `Sinir-Kontrolu-2048-0.4.0-win-x64.exe` dosyasını çalıştır. Kurulum gerekmez. Uygulama kod imzası taşımadığı için Windows yayıncı uyarısı gösterebilir.
 
 Yeni derleme başlatmak için depoya yazma yetkisiyle aynı iş akışında **Run workflow → main → Run workflow** seç. `v` ile başlayan bir Git etiketi gönderildiğinde de derleme otomatik başlar. Süresi dolmuş bir indirme için yeni bir çalışma gerekir.
 
@@ -81,8 +90,11 @@ Electron paketi ve geçici `desktop/` projesi GitHub'ın Windows makinesinde olu
 | `README.md` | Kullanım ve yayın rehberi |
 | `.nojekyll` | GitHub Pages için doğrudan statik yayın |
 | `.github/workflows/build-windows.yml` | Windows için taşınabilir uygulama derlemesi ve açılış testi |
+| `audio/manifest.js` | Harici ses listesi. Kayıt yoksa boş listeyle gelir. |
+| `audio/prepare.cjs` ve `audio/README.md` | İsteğe bağlı sesleri hazırlama aracı ve rehberi |
+| [steam_store/STEAM_LISTING.md](steam_store/STEAM_LISTING.md) | Türkçe ve İngilizce mağaza taslağı, etiket, sistem ve görsel planı |
 
-İlk beş dosyayı deponun kökünde, iş akışını tabloda belirtilen alt klasörde tut. GitHub'da **Settings → Pages → Build and deployment** bölümünden **Deploy from a branch**, **main** ve **/(root)** seçimlerini kaydet. Mevcut depoda yayın bu konumdan yapılır. Değişiklikler `main` dalına gönderildiğinde Pages dağıtımı otomatik çalışır.
+İlk beş dosyayı deponun kökünde tut. Alt klasörleri koru. Tarayıcıda oyunu açarken `audio/manifest.js` dosyası da bulunmalı. GitHub'da **Settings → Pages → Build and deployment** bölümünden **Deploy from a branch**, **main** ve **/(root)** seçimlerini kaydet. Mevcut depoda yayın bu konumdan yapılır. Değişiklikler `main` dalına gönderildiğinde Pages dağıtımı otomatik çalışır.
 
 ## Hızlı doğrulama
 

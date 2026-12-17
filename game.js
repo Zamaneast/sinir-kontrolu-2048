@@ -1,10 +1,189 @@
 "use strict";
 
+// All displayed copy is keyed independently of the decisions and the saved record.
+// In each pair, Turkish comes first. Numbered placeholders have language-specific order.
+const COPY = {
+  title: ["Sınır Kontrolü: 2048","Border Control: 2048"],
+  brand: ["SINIR KONTROLÜ","BORDER CONTROL"],
+  station: ["KUZEY SIĞINAĞI","NORTH SHELTER"],
+  gate: ["KAPI 07","GATE 07"],
+  desk: ["Sınır kontrol masası","Checkpoint desk"],
+  titleOptions: ["Vardiya seçenekleri","Shift options"],
+  tagline: ["Sığınak Kapısı","Shelter Gate"],
+  terminal: ["Vardiya Terminali","Shift Terminal"],
+  start: ["BAŞLA","START"],
+  resume: ["DEVAM ET","CONTINUE"],
+  reset: ["SIFIRLA","RESET"],
+  resetTitle: ["Oyunu sıfırla?","Reset progress?"],
+  resetMessage: ["Vardiya kaydın ve kredilerin silinecek. İlk güne döneceksin.","You'll lose your saved shift and credits and return to day one."],
+  confirm: ["Sıfırla","Reset"],
+  cancel: ["Vazgeç","Cancel"],
+  muted: ["SES: KAPALI","SOUND: OFF"],
+  unmuted: ["SES: AÇIK","SOUND: ON"],
+  locale: ["Dil","Language"],
+  switchLanguage: ["İngilizceye geç","Switch to Turkish"],
+  sound: ["Ses","Sound"],
+  on: ["Açık","On"],
+  off: ["Kapalı","Off"],
+  pause: ["Duraklat (Esc)","Pause (Esc)"],
+  paused: ["Vardiya Duraklatıldı","Shift Paused"],
+  back: ["OYUNA DÖN","RESUME"],
+  fullscreen: ["Tam ekran","Full screen"],
+  fsError: ["Tam ekrana geçilemedi.","Full screen is unavailable."],
+  unavailable: ["Desteklenmiyor","Unavailable"],
+  startOver: ["Yeni vardiya","New shift"],
+  storageShort: ["Kayıt kapalı","Saving disabled"],
+  storageLong: ["Kayıt kapalı. Bu oturum saklanmayacak.","Saving is disabled. Progress will be lost."],
+  day: ["GÜN","DAY"],
+  dayNumber: ["{0}. GÜN","DAY {0}"],
+  date: ["{0} ARALIK 2048","{0} DECEMBER 2048"],
+  days: ["17 – 19 ARALIK 2048","17 – 19 DECEMBER 2048"],
+  balance: ["KASA","BALANCE"],
+  unit: ["KR","CR"],
+  tally: ["DOĞRU / YANLIŞ","RIGHT / WRONG"],
+  remaining: ["KALAN BAŞVURU","CASES LEFT"],
+  camera: ["KAM 07","CAM 07"],
+  owner: ["Başvuru sahibi","Applicant"],
+  origin: ["ÇIKIŞ NOKTASI","DEPARTURE"],
+  papers: ["Belge inceleme","Document inspection"],
+  authority: ["SIĞINAKLAR BİRLİĞİ","SHELTER UNION"],
+  permit: ["GEÇİŞ BELGESİ","ENTRY PERMIT"],
+  name: ["AD SOYAD","FULL NAME"],
+  region: ["BÖLGE KODU","ZONE CODE"],
+  expiry: ["SON GEÇERLİLİK","EXPIRY DATE"],
+  seal: ["RESMÎ MÜHÜR","OFFICIAL SEAL"],
+  medical: ["TIBBİ ONAY","MEDICAL CLEARANCE"],
+  yes: ["VAR","YES"],
+  no: ["YOK","NO"],
+  GEÇERLİ: ["GEÇERLİ","VALID"],
+  GEÇERSİZ: ["GEÇERSİZ","INVALID"],
+  ŞÜPHELİ: ["ŞÜPHELİ","SUSPECT"],
+  SİLİNMİŞ: ["SİLİNMİŞ","SMUDGED"],
+  circular: ["İÇ İŞLERİ / GENELGE","INTERIOR / ORDER"],
+  rules: ["KURAL KİTAPÇIĞI","RULEBOOK"],
+  footer: ["Tek ihlal bile ret gerekçesidir.","One violation is enough to deny entry."],
+  chapter1: ["Temel kontrol","Basic checks"],
+  chapter2: ["Bölge ve radyasyon","Zones and radiation"],
+  chapter3: ["Sıkıyönetim","Martial law"],
+  new: ["YENİ","NEW"],
+  dateRule: ["Son geçerlilik","Expiry date"],
+  validFrom: ["{0} veya sonrası.","{0} or later."],
+  regionsRule: ["Kabul edilen bölgeler","Permitted zones"],
+  sealRule: ["Resmî mühür","Official seal"],
+  validSeal: ["Mühür GEÇERLİ olmalı.","The seal must read VALID."],
+  unclearSeal: ["ŞÜPHELİ veya SİLİNMİŞ ise reddet.","Reject SUSPECT or SMUDGED seals."],
+  radiation: ["Radyasyon","Radiation"],
+  doseRule: ["{0} mSv ve üzerini reddet.","Reject at {0} mSv or above."],
+  medRule: ["Tıbbi onay","Medical clearance"],
+  zoneC: ["C-03 için onay zorunlu.","Required for C-03."],
+  originRule: ["Çıkış noktası","Departure zone"],
+  match: ["Beyan ile bölge kodu eşleşmeli.","Must match the permit’s zone code."],
+  expired: ["Belgenin süresi dolmuş.","The permit has expired."],
+  banned: ["{0} bölgesinden giriş yasak.","Zone {0} is closed to arrivals."],
+  sealFailure: ["Mühür {0}.","The seal is {0}."],
+  unsafe: ["Radyasyon {0} mSv. Değer {1} mSv altında olmalı.","Dose of {0} mSv. It must be below {1} mSv."],
+  missing: ["C-03 için tıbbi onay eksik.","No medical clearance for C-03."],
+  mismatch: ["Çıkış {0}, belgede {1} yazıyor.","They said {0}. The permit says {1}."],
+  valid: ["Tüm giriş koşulları sağlanıyor.","All entry requirements are met."],
+  hint1: ["Belgeyi kontrol et. Tek ihlal varsa reddet.","Check the permit. Reject on any violation."],
+  hint2: ["Dozu kontrol et. C-03 için tıbbi onay ara.","Check the dose. Look for medical clearance on C-03 permits."],
+  hint3: ["Beyan edilen çıkış noktasını bölge koduyla karşılaştır.","Compare the stated departure zone with the code on the permit."],
+  file: ["BAŞVURU","CASE"],
+  right: ["Doğru","Correct"],
+  wrong: ["Yanlış","Wrong"],
+  ok: ["DOĞRU","CORRECT"],
+  error: ["HATALI","WRONG"],
+  geiger: ["Geiger sayacı","Geiger counter"],
+  standby: ["BEKLEMEDE","STANDBY"],
+  scanning: ["TARANIYOR","SCANNING"],
+  hot: ["YÜKSEK DOZ","HIGH DOSE"],
+  safe: ["GÜVENLİ","SAFE"],
+  scan: ["RADYASYON TARA","SCAN DOSE"],
+  approve: ["ONAYLA","APPROVE"],
+  reject: ["REDDET","REJECT"],
+  approved: ["ONAYLANDI","APPROVED"],
+  rejected: ["REDDEDİLDİ","REJECTED"],
+  report: ["Gün Sonu Raporu","End of Day Report"],
+  reportShort: ["GÜN SONU","DAY END"],
+  reportFail: ["Vardiya Sonlandırıldı (İflas)","Shift Ended (Bankrupt)"],
+  failed: ["İFLAS","BANKRUPT"],
+  carry: ["Devir","Opening balance"],
+  earned: ["Kazanılan kredi","Credits earned"],
+  lost: ["Kaybedilen kredi","Credits lost"],
+  expenses: ["Sığınak gideri · Elektrik ve su","Shelter costs · Power and water"],
+  change: ["Günlük değişim","Net change"],
+  net: ["KALAN BAKİYE","CLOSING BALANCE"],
+  overdrawn: ["Kasa açık verdi. Nöbeti devret.","The till is short. Hand over your post."],
+  tomorrow: ["Sabah radyasyon kontrolü başlıyor. Yeni genelgeyi oku.","Radiation checks start at dawn. Read the new order."],
+  curfew: ["Sıkıyönetim ilan edildi. Yarın çıkış beyanlarını da denetle.","Martial law. Check departure zones tomorrow."],
+  next: ["YENİ GÜNE BAŞLA","START NEXT DAY"],
+  restart: ["YENİ VARDİYA BAŞLAT","START NEW SHIFT"],
+  final: ["SIĞINAK DEĞERLENDİRMESİ","SHELTER ASSESSMENT"],
+  finalShort: ["DEĞERLENDİRME","ASSESSMENT"],
+  accuracy: ["İSABET","ACCURACY"],
+  percent: ["%{0}","{0}%"],
+  best: ["En uzun doğru serisi","Best streak"],
+  penalties: ["Toplam ceza","Total penalties"],
+  threshold: ["İhlal eşiği","Breach threshold"],
+  credits: ["KALAN KREDİ","CREDITS LEFT"],
+  ledger: ["3. gün / Devir {0} / Kararlar {1} / Gider {2}","Day 3 / Opening {0} / Decisions {1} / Costs {2}"],
+  partial: ["* Eski kayıtta karar sırası yok. Yalnızca bilinen seri gösterilir.","* Older save. Only the confirmed streak is shown."],
+  exemplary: ["Örnek Memur","Model Officer"],
+  exemplaryNote: ["Son otobüs de içeri girdi. Amir, yarınki nöbet çizelgesini sana bıraktı.","The last bus made it in. The chief left tomorrow’s duty roster on your desk."],
+  watch: ["Şüpheli Nöbetçi","Under Watch"],
+  watchNote: ["Sabah sayımında iki dosya daha istediler. Artık her damganı bir nöbetçi izleyecek.","They asked for two more files at roll call. A guard will watch every stamp from now on."],
+  breach: ["Sınır İhlali","Border Breach"],
+  breachNote: ["Kapı mühürlendi. Damganı masada bırak. İç denetim seni alt katta bekliyor.","The gate is sealed. Leave your stamp on the desk. Internal Affairs is waiting downstairs."],
+  job0: ["Arıtma teknisyeni", "Water technician"],
+  line0: ["Sabah altıdan beri sıradayım.", "Been in line since six."],
+  job1: ["Hurdacı", "Scrap dealer"],
+  line1: ["Dün de geldim. Kapı kapalıydı.", "Tried yesterday. Gate was shut."],
+  job2: ["Sağlık görevlisi", "Medic"],
+  line2: ["Nöbeti devralmam lazım.", "I’m due on the ward."],
+  job3: ["Kurye", "Courier"],
+  line3: ["Şu zarfı içeri verseniz yeter.", "Just get this envelope inside."],
+  job4: ["Tohum arşivcisi", "Seed archivist"],
+  line4: ["Bana böyle verdiler.", "It came like that."],
+  job5: ["Elektrikçi", "Electrician"],
+  line5: ["Sigortayı yine mi attırdılar?", "Blew the fuse again, did they?"],
+  job6: ["Terzi", "Tailor"],
+  line6: ["Tünel açıktı. Oradan kestim.", "The tunnel was open. I cut through."],
+  job7: ["Maden işçisi", "Miner"],
+  line7: ["Ceketi çıkarayım mı?", "Should I take my coat off?"],
+  job8: ["Telsizci", "Radio operator"],
+  line8: ["Revire gittim. Kimse yoktu.", "The infirmary was empty."],
+  job9: ["Kaynakçı", "Welder"],
+  line9: ["Gözlüğü çantaya koydum.", "My goggles are in the bag."],
+  job10: ["Hemşire", "Nurse"],
+  line10: ["Sedye nereden girecek?", "Which way for the stretcher?"],
+  job11: ["Gece bekçisi", "Night guard"],
+  line11: ["Bir de şu cebime tutun.", "Try this pocket, too."],
+  job12: ["Tamirci", "Mechanic"],
+  line12: ["İki aktarma yaptım. Ne oldu?", "I changed buses twice. Why?"],
+  job13: ["Eczacı", "Pharmacist"],
+  line13: ["Kaşeyi iki kere bastılar.", "They stamped it twice."],
+  job14: ["Şoför", "Driver"],
+  line14: ["Kamyonu rampada bıraktım.", "Left the truck on the ramp."],
+  job15: ["Aşçı", "Cook"],
+  line15: ["Önlükle yıkanmış. Okunuyor mu?", "Washed it with my apron. Legible?"],
+  job16: ["Tren görevlisi", "Train attendant"],
+  line16: ["Son vagonda tek ben vardım.", "Just me in the last car."],
+  job17: ["Doktor", "Doctor"],
+  line17: ["İçeride kaç yatak boş?", "How many beds are free?"]
+};
+let lang = "tr";
+const LANGUAGE_KEY = "sinir-kontrolu-2048:language";
+try { if (localStorage.getItem(LANGUAGE_KEY) === "en") lang = "en"; } catch {}
+function t(key, ...values) {
+  const value = COPY[key][lang === "en" ? 1 : 0];
+  return values.length ? value.replace(/\{(\d+)\}/g, (_, n) => values[n]) : value;
+}
+
 // Only the three completed shifts are playable. Dose values use tenths of mSv.
 const DAYS = [
-  { date: "2048-12-17", chapter: "Temel kontrol", temperature: "−18°C" },
-  { date: "2048-12-18", chapter: "Bölge ve radyasyon", temperature: "−21°C" },
-  { date: "2048-12-19", chapter: "Sıkıyönetim", temperature: "−24°C" }
+  { date: "2048-12-17", temperature: "−18°C" },
+  { date: "2048-12-18", temperature: "−21°C" },
+  { date: "2048-12-19", temperature: "−24°C" }
 ];
 const REGIONS = ["A-01", "B-02", "C-03"];
 const LIMIT = 30;
@@ -19,55 +198,55 @@ function file(name, job, line, region, expiry, dose, { seal = PASS, medical = fa
 }
 const CASES = [
   [
-    file("Mira Voss", "Arıtma teknisyeni", "Sabah altıdan beri sıradayım.", "A-01", "2049-03-12", 4),
-    file("Aras Demir", "Hurdacı", "Dün de geldim. Kapı kapalıydı.", "B-02", "2048-12-16", 17),
-    file("Lena Koral", "Sağlık görevlisi", "Nöbeti devralmam lazım.", "C-03", "2048-12-17", 9),
-    file("Bora Yalın", "Kurye", "Şu zarfı içeri verseniz yeter.", "D-04", "2049-06-01", 7),
-    file("Nehir Sarp", "Tohum arşivcisi", "Bana böyle verdiler.", "A-01", "2049-01-24", 16, { seal: "GEÇERSİZ" }),
-    file("Ozan Eren", "Elektrikçi", "Sigortayı yine mi attırdılar?", "B-02", "2050-02-08", 22)
+    file("Mira Voss", "job0", "line0", "A-01", "2049-03-12", 4),
+    file("Aras Demir", "job1", "line1", "B-02", "2048-12-16", 17),
+    file("Lena Koral", "job2", "line2", "C-03", "2048-12-17", 9),
+    file("Bora Yalın", "job3", "line3", "D-04", "2049-06-01", 7),
+    file("Nehir Sarp", "job4", "line4", "A-01", "2049-01-24", 16, { seal: "GEÇERSİZ" }),
+    file("Ozan Eren", "job5", "line5", "B-02", "2050-02-08", 22)
   ],
   [
-    file("Feride Er", "Terzi", "Tünel açıktı. Oradan kestim.", "B-02", "2049-02-02", 30),
-    file("Kerem Ak", "Maden işçisi", "Ceketi çıkarayım mı?", "C-03", "2048-12-18", 29, { medical: true }),
-    file("Sema Tan", "Telsizci", "Revire gittim. Kimse yoktu.", "C-03", "2049-04-14", 5),
-    file("Timur Arı", "Kaynakçı", "Gözlüğü çantaya koydum.", "A-01", "2049-03-21", 12),
-    file("Ada Kurt", "Hemşire", "Sedye nereden girecek?", "C-03", "2049-01-05", 4, { medical: true }),
-    file("Vedat Can", "Gece bekçisi", "Bir de şu cebime tutun.", "A-01", "2048-12-31", 42)
+    file("Feride Er", "job6", "line6", "B-02", "2049-02-02", 30),
+    file("Kerem Ak", "job7", "line7", "C-03", "2048-12-18", 29, { medical: true }),
+    file("Sema Tan", "job8", "line8", "C-03", "2049-04-14", 5),
+    file("Timur Arı", "job9", "line9", "A-01", "2049-03-21", 12),
+    file("Ada Kurt", "job10", "line10", "C-03", "2049-01-05", 4, { medical: true }),
+    file("Vedat Can", "job11", "line11", "A-01", "2048-12-31", 42)
   ],
   [
-    file("Yavuz Ergin", "Tamirci", "İki aktarma yaptım. Ne oldu?", "A-01", "2049-01-11", 13, { origin: "B-02" }),
-    file("İnci Soy", "Eczacı", "Kaşeyi iki kere bastılar.", "C-03", "2049-09-30", 20, { seal: "ŞÜPHELİ", medical: true }),
-    file("Rıza Tunç", "Şoför", "Kamyonu rampada bıraktım.", "B-02", "2048-12-19", 28),
-    file("Leyla Şen", "Aşçı", "Önlükle yıkanmış. Okunuyor mu?", "B-02", "2049-02-15", 2, { seal: "SİLİNMİŞ" }),
-    file("Baran Koç", "Tren görevlisi", "Son vagonda tek ben vardım.", "A-01", "2049-05-12", 37),
-    file("Selma Acar", "Doktor", "İçeride kaç yatak boş?", "C-03", "2050-04-01", 11, { medical: true })
+    file("Yavuz Ergin", "job12", "line12", "A-01", "2049-01-11", 13, { origin: "B-02" }),
+    file("İnci Soy", "job13", "line13", "C-03", "2049-09-30", 20, { seal: "ŞÜPHELİ", medical: true }),
+    file("Rıza Tunç", "job14", "line14", "B-02", "2048-12-19", 28),
+    file("Leyla Şen", "job15", "line15", "B-02", "2049-02-15", 2, { seal: "SİLİNMİŞ" }),
+    file("Baran Koç", "job16", "line16", "A-01", "2049-05-12", 37),
+    file("Selma Acar", "job17", "line17", "C-03", "2050-04-01", 11, { medical: true })
   ]
 ];
 
 const pad = value => String(value).padStart(2, "0");
 const doseLabel = value => (value / 10).toFixed(1);
-const dateLabel = day => DAYS[day - 1].date.slice(-2) + " ARALIK 2048";
-const money = (n, plus = false) => (n < 0 ? "−" : n > 0 && plus ? "+" : "") + Math.abs(n) + " KR";
+const dateLabel = day => t("date", DAYS[day - 1].date.slice(-2));
+const money = (n, plus = false) => (n < 0 ? "−" : n > 0 && plus ? "+" : "") + Math.abs(n) + " " + t("unit");
 
 // Book text and verification use the same cutoffs. Optional scans never alter the result.
 function rulesFor(day) {
   const date = DAYS[day - 1].date;
   return [
-    { title: "Son geçerlilik", text: date + " veya sonrası.",
-      failure: p => p.expiry < date && "Belgenin süresi dolmuş." },
-    { title: "Kabul edilen bölgeler", text: REGIONS.join("  /  "),
-      failure: p => !REGIONS.includes(p.region) && p.region + " bölgesinden giriş yasak." },
-    { title: "Resmî mühür", text: day < 3 ? "Mühür GEÇERLİ olmalı." : "ŞÜPHELİ veya SİLİNMİŞ ise reddet.",
-      fresh: day === 3, failure: p => p.seal !== PASS && "Mühür " + p.seal.toLocaleLowerCase("tr") + "." },
+    { title: t("dateRule"), text: t("validFrom", date),
+      failure: p => p.expiry < date && t("expired") },
+    { title: t("regionsRule"), text: REGIONS.join("  /  "),
+      failure: p => !REGIONS.includes(p.region) && t("banned", p.region) },
+    { title: t("sealRule"), text: t(day < 3 ? "validSeal" : "unclearSeal"),
+      fresh: day === 3, failure: p => p.seal !== PASS && t("sealFailure", t(p.seal).toLocaleLowerCase(lang)) },
     ...(day > 1 ? [
-      { title: "Radyasyon", text: doseLabel(LIMIT) + " mSv ve üzerini reddet.", fresh: day === 2,
-        failure: p => p.dose >= LIMIT && "Radyasyon " + doseLabel(p.dose) + " mSv. Sınırın altında olmalı." },
-      { title: "Tıbbi onay", text: "C-03 için onay zorunlu.", fresh: day === 2,
-        failure: p => p.region === "C-03" && !p.medical && "C-03 için tıbbi onay eksik." }
+      { title: t("radiation"), text: t("doseRule", doseLabel(LIMIT)), fresh: day === 2,
+        failure: p => p.dose >= LIMIT && t("unsafe", doseLabel(p.dose), doseLabel(LIMIT)) },
+      { title: t("medRule"), text: t("zoneC"), fresh: day === 2,
+        failure: p => p.region === "C-03" && !p.medical && t("missing") }
     ] : []),
     ...(day === 3 ? [
-      { title: "Çıkış noktası", text: "Beyan ile bölge kodu eşleşmeli.", fresh: true,
-        failure: p => p.region !== p.origin && "Çıkış " + p.origin + ", belgede " + p.region + " yazıyor." }
+      { title: t("originRule"), text: t("match"), fresh: true,
+        failure: p => p.region !== p.origin && t("mismatch", p.origin, p.region) }
     ] : [])
   ];
 }
@@ -77,7 +256,7 @@ function inspect(day, person) {
     const reason = rule.failure(person);
     if (reason) return { valid: false, reason };
   }
-  return { valid: true, reason: "Tüm giriş koşulları sağlanıyor." };
+  return { valid: true, reason: t("valid") };
 }
 
 // Storing the settled counts makes both charging and restoring a report idempotent.
@@ -102,17 +281,12 @@ function totals(s) {
   return { count, wrong, correct: count - wrong };
 }
 const HIGH_PENALTY = 60;
-const VERDICTS = {
-  exemplary: { rank: "Örnek Memur", note: "Son otobüs de içeri girdi. Amir, yarınki nöbet çizelgesini sana bıraktı." },
-  watch: { rank: "Şüpheli Nöbetçi", note: "Sabah sayımında iki dosya daha istediler. Artık her damganı bir nöbetçi izleyecek." },
-  breach: { rank: "Sınır İhlali", note: "Kapı mühürlendi. Damganı masada bırak. İç denetim seni alt katta bekliyor." }
-};
 function assessment(s) {
   const { correct, wrong, count } = totals(s);
   const accuracy = count ? correct / count : 0;
   const severe = wrong * PENALTY >= HIGH_PENALTY;
   const id = severe || accuracy < .65 ? "breach" : accuracy >= .9 ? "exemplary" : "watch";
-  return { ...VERDICTS[id], id, correct, wrong, severe, percent: Math.round(accuracy * 100) };
+  return { rank: t(id), note: t(id + "Note"), id, correct, wrong, severe, percent: Math.round(accuracy * 100) };
 }
 function score(s, correct) {
   s[correct ? "correct" : "wrong"]++;
@@ -160,18 +334,63 @@ function save() {
   }
 }
 
-// Short mono effects are synthesized once on demand. No files or timer callbacks.
+// The generated manifest embeds optional recordings, also usable over file://.
+const ENABLE_EXTERNAL_AUDIO = Object.keys(window.SINIR_AUDIO || {}).length > 0;
+
 function createFoley() {
   const rate = 24000;
   const tau = 2 * Math.PI;
   const noise = () => 2 * Math.random() - 1;
   const cache = new Map();
+  const clips = new Map();
   const playing = new Set();
   let enabled = false;
+  let paused = false;
   let context = null;
 
+  // Decode off the playback path. Until a sample is ready its own synth stays active.
+  async function loadClip(decoder, name, seconds, peak) {
+    try {
+      const uri = window.SINIR_AUDIO[name];
+      const prefix = "data:audio/mpeg;base64,";
+      if (typeof uri !== "string" || !uri.startsWith(prefix) || uri.length > 350000) return;
+      const bytes = Uint8Array.from(atob(uri.slice(prefix.length)), ch => ch.charCodeAt(0));
+      const decoded = await decoder.decodeAudioData(bytes.buffer);
+      if (decoded.sampleRate !== rate || decoded.duration > 4 || !decoded.length) return;
+      const left = decoded.getChannelData(0);
+      const right = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : left;
+      let start = 0;
+      while (start < left.length && Math.abs(left[start] + right[start]) < .002) start++;
+      const length = Math.min(left.length - start, Math.round(seconds * rate));
+      if (length < 48) return;
+      const pcm = new Float32Array(length);
+      let max = 0;
+      for (let i = 0; i < length; i++) {
+        pcm[i] = (left[start + i] + right[start + i]) * .5;
+        max = Math.max(max, Math.abs(pcm[i]));
+      }
+      if (!Number.isFinite(max) || max < .003) return;
+      for (let i = 0; i < length; i++) {
+        pcm[i] *= (peak / max) * Math.min(1, (length - 1 - i) / Math.min(240, length / 5));
+      }
+      clips.set(name, pcm);
+      cache.clear();
+    } catch { /* A broken or unsupported recording leaves its synth in place. */ }
+  }
+
+  if (ENABLE_EXTERNAL_AUDIO) {
+    try {
+      const decoder = new window.OfflineAudioContext(1, 1, rate);
+      loadClip(decoder, "paper", .8, .105);
+      loadClip(decoder, "stamp_approve", .24, .32);
+      loadClip(decoder, "stamp_reject", .24, .32);
+      loadClip(decoder, "geiger_tick", .018, .13);
+      loadClip(decoder, "alarm_soft", .5, .074);
+    } catch { /* Playback still works in browsers without offline decoding. */ }
+  }
+
   function unlock() {
-    if (!enabled) return;
+    if (!enabled || paused) return;
     try {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return;
@@ -194,8 +413,25 @@ function createFoley() {
     playing.clear();
   }
 
+  function pause() {
+    if (paused) return;
+    paused = true;
+    if (!context) return;
+    try { context.suspend().catch(() => { if (paused) stop(); }); }
+    catch { stop(); }
+  }
+
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    if (!enabled || !context) return;
+    // Queue a resume even if a previous suspend has not settled yet.
+    try { context.resume().catch(() => {}); }
+    catch { /* A later user gesture can unlock playback. */ }
+  }
+
   function play(key, duration, render) {
-    if (!enabled || !context || context.state === "closed") return;
+    if (!enabled || paused || !context || context.state === "closed") return;
     try {
       if (!cache.has(key)) {
         const buffer = context.createBuffer(1, Math.round(duration * rate), rate);
@@ -208,7 +444,10 @@ function createFoley() {
             samples[offset + i] += sample(i / rate, i / size) * Math.min(1, i / 8, (size - 1 - i) / 32);
           }
         }
-        render(layer);
+        function place(clip, at = 0) {
+          samples.set(clip, Math.round(at * rate));
+        }
+        render(layer, place);
         cache.set(key, buffer);
       }
       const source = context.createBufferSource();
@@ -221,7 +460,9 @@ function createFoley() {
   }
 
   function paper() {
-    play("paper", .34, layer => {
+    const paper = clips.get("paper");
+    play("paper", paper ? paper.length / rate : .34, (layer, place) => {
+      if (paper) return place(paper);
       // Staggered friction strokes, a curling corner, then contact with the desk.
       for (const [at, length, volume] of [[0, .19, .095], [.086, .18, .062], [.208, .095, .086]]) {
         let fast = 0, slow = 0;
@@ -238,13 +479,18 @@ function createFoley() {
 
   function scan(danger) {
     // Bake the entire pulse train into one buffer, including the gaps.
-    play(danger ? "hot" : "cold", .68, layer => {
+    play(danger ? "hot" : "cold", .68, (layer, place) => {
+      const tick = clips.get("geiger_tick");
       const pulses = danger ? 22 : 6;
       for (let i = 0; i < pulses; i++) {
-        const start = .007 + (i + .27 * noise()) * .65 / pulses;
+        const start = Math.max(0, .007 + (i + .17 * noise()) * .65 / pulses);
+        if (tick) {
+          place(tick, start);
+          continue;
+        }
         const pitch = 2160 + 420 * noise();
         const volume = .116 + .032 * noise();
-        layer(Math.max(0, start), .012, t => volume * Math.exp(-460 * t)
+        layer(start, .012, t => volume * Math.exp(-460 * t)
           * (.64 * Math.sin(tau * pitch * t) + .52 * noise()));
       }
     });
@@ -252,14 +498,22 @@ function createFoley() {
 
   function stamp(approved, correct) {
     stop();
-    play((approved ? "in" : "out") + (correct ? "+" : "-"), .395, layer => {
-      const base = approved ? 93 : 80;
-      // Rubber face, desk resonance, and the metal stop on the return stroke.
-      layer(0, .034, t => .155 * noise() * Math.exp(-125 * t));
-      layer(.003, .166, t => Math.exp(-31 * t) * (
-        .24 * Math.sin(tau * (base * t + .32 * (1 - Math.exp(-125 * t))))
-        + .081 * Math.sin(tau * 214 * t) + .044 * Math.sin(tau * 367 * t)));
-      layer(.086, .064, t => Math.exp(-90 * t) * (.064 * noise() + .058 * Math.sin(tau * 927 * t)));
+    const hit = clips.get(approved ? "stamp_approve" : "stamp_reject");
+    const alarm = !correct && clips.get("alarm_soft");
+    const duration = alarm ? .241 + alarm.length / rate : .395;
+    play((approved ? "in" : "out") + (correct ? "+" : "-"), duration, (layer, place) => {
+      if (hit) {
+        place(hit);
+      } else {
+        const base = approved ? 93 : 80;
+        // Rubber face, desk resonance, and the metal stop on the return stroke.
+        layer(0, .034, t => .155 * noise() * Math.exp(-125 * t));
+        layer(.003, .166, t => Math.exp(-31 * t) * (
+          .24 * Math.sin(tau * (base * t + .32 * (1 - Math.exp(-125 * t))))
+          + .081 * Math.sin(tau * 214 * t) + .044 * Math.sin(tau * 367 * t)));
+        layer(.086, .064, t => Math.exp(-90 * t) * (.064 * noise() + .058 * Math.sin(tau * 927 * t)));
+      }
+      if (alarm) return place(alarm, .241);
       const pitch = correct ? 493 : 252;
       layer(.241, .148, t => {
         const angle = tau * (pitch + (correct ? 180 : -300) * t) * t;
@@ -274,7 +528,7 @@ function createFoley() {
       enabled = Boolean(value);
       if (!enabled) stop();
     },
-    unlock, paper, scan, stamp, stop
+    unlock, paper, scan, stamp, stop, pause, resume
   };
 }
 
@@ -434,14 +688,41 @@ function portrait(id) {
 }
 
 const $ = id => document.getElementById(id);
-let state = loadShift();
-let phase;
-let scanTimer;
-let advanceTimer;
-let resetFromTitle = false;
 const focusOn = id => $(id).focus({ preventScroll: true });
-const current = () => CASES[state.day - 1][Math.min(processed(state), PER_DAY - 1)];
 const text = (id, value) => { $(id).textContent = value; };
+let state = loadShift();
+let phase = "title";
+let dialog = null;
+let displayed;
+let decision;
+let pausedFocus;
+
+// A single pending transition covers both scans and the delay after stamping.
+// Opening a dialog pauses the clock without repeating a decision or a sound.
+let pending;
+function cancelTimer() {
+  if (pending) clearTimeout(pending.handle);
+  pending = null;
+}
+function runTimer() {
+  if (!pending) return;
+  pending.started = performance.now();
+  pending.handle = setTimeout(() => {
+    const { finish } = pending;
+    pending = null;
+    finish();
+  }, pending.left);
+}
+function after(ms, finish) {
+  cancelTimer();
+  pending = { left: ms, finish };
+  runTimer();
+}
+function freezeTimer() {
+  if (!pending) return;
+  clearTimeout(pending.handle);
+  pending.left = Math.max(0, pending.left - (performance.now() - pending.started));
+}
 
 function drawBook() {
   const { day } = state;
@@ -450,17 +731,16 @@ function drawBook() {
   text("station-date", dateLabel(day));
   text("temp", DAYS[day - 1].temperature);
   text("revision", "07-" + label);
-  text("chapter-day", day + ". GÜN");
-  text("chapter-name", DAYS[day - 1].chapter);
+  text("chapter-day", t("dayNumber", day));
+  text("chapter-name", t("chapter" + day));
   $("rules").innerHTML = rulesFor(day).map((rule, i) =>
     '<li><span>' + pad(i + 1) + '</span><div><h3>' + rule.title +
-    (rule.fresh ? '<mark>YENİ</mark>' : '') + '</h3><p>' + rule.text + '</p></div></li>'
+    (rule.fresh ? '<mark>' + t("new") + '</mark>' : '') + '</h3><p>' + rule.text + '</p></div></li>'
   ).join("");
   $("rules").className = "day-" + day;
 }
 
 function drawCounters() {
-  // Show the final decision's reward first. Itemize the expense when the report opens.
   text("credits", state.credits + (phase === "stamping" && settled(state) ? COST : 0));
   text("correct", state.correct);
   text("wrong", state.wrong);
@@ -468,81 +748,90 @@ function drawCounters() {
 }
 function soundSetting() {
   audio.enable(state.sound);
-  for (const id of ["sound", "title-sound"]) $(id).setAttribute("aria-pressed", String(state.sound));
-  for (const id of ["sound-label", "menu-sound-label"]) text(id, state.sound ? "SES: AÇIK" : "SES: KAPALI");
+  for (const id of ["sound", "title-sound", "pause-sound"])
+    $(id).setAttribute("aria-pressed", String(state.sound));
+  for (const id of ["sound-label", "menu-sound-label"]) text(id, t(state.sound ? "unmuted" : "muted"));
+  text("pause-sound-state", t(state.sound ? "on" : "off"));
 }
-
+function drawTitle() {
+  $("title-reset").disabled = !state.active;
+  text("play-label", t(state.active ? "resume" : "start"));
+  const destination = !settled(state) ? t("file") + " " + pad(processed(state)+1) + " / 06"
+    : t(state.credits < 0 ? "failed" : state.day === DAYS.length ? "finalShort" : "reportShort");
+  text("checkpoint", state.active ? t("day") + " " + pad(state.day) + "  /  " + destination + "  /  " + money(state.credits) : "");
+}
 function showTitle() {
   phase = "title";
   $("title-screen").hidden = false;
   $("title-screen").inert = false;
   $("console").hidden = true;
-  $("reset-dialog").hidden = true;
-  $("title-reset").disabled = !state.active;
-  text("play-label", state.active ? "DEVAM ET" : "BAŞLA");
-  const destination = !settled(state) ? "BAŞVURU " + pad(processed(state)+1) + " / 06"
-    : state.credits < 0 ? "İFLAS" : state.day === DAYS.length ? "DEĞERLENDİRME" : "GÜN SONU";
-  text("checkpoint", state.active ? "GÜN " + pad(state.day) + "  /  " + destination + "  /  " + money(state.credits) : "");
-  soundSetting();
+  localize();
   save();
   focusOn("title-play");
 }
 
-function meter(person) {
-  const showing = state.scanned;
-  const hot = showing && person.dose >= LIMIT;
-  $("meter").className = "display" + (hot ? " danger" : "");
-  text("dose", showing ? doseLabel(person.dose) : "---");
-  text("warning", showing ? (hot ? "YÜKSEK DOZ" : "GÜVENLİ") : "BEKLEMEDE");
-  $("meter").style.setProperty("--reading", showing ? Math.min(100, person.dose * 2) + "%" : "0%");
+function meter() {
+  const showing = decision ? decision.scanned : state.scanned;
+  const hot = showing && displayed.dose >= LIMIT;
+  const scanning = phase === "scanning";
+  $("meter").className = "display" + (hot ? " danger" : scanning ? " scanning" : "");
+  text("dose", showing ? doseLabel(displayed.dose) : "---");
+  text("warning", t(scanning ? "scanning" : !showing ? "standby" : hot ? "hot" : "safe"));
+  $("meter").style.setProperty("--reading", showing ? Math.min(100, displayed.dose * 2) + "%" : "0%");
   $("scan").disabled = showing || phase !== "review";
 }
-
 function scan() {
-  if (phase !== "review" || state.scanned) return;
-  const person = current();
+  if (dialog || phase !== "review" || state.scanned) return;
   phase = "scanning";
-  $("scan").disabled = true;
-  $("meter").classList.add("scanning");
-  text("warning", "TARANIYOR");
-  scanTimer = setTimeout(() => {
+  meter();
+  after(680, () => {
     state.scanned = true;
     phase = "review";
-    meter(person);
+    meter();
     save();
-  }, 680);
-  // Start the clock before audio initialization on devices with a slow first unlock.
+  });
   audio.unlock();
-  audio.scan(person.dose >= LIMIT);
+  audio.scan(displayed.dose >= LIMIT);
 }
 
+function drawApplicantText() {
+  const p = displayed;
+  text("applicant-role", t(p.job));
+  text("dialogue", "“" + t(p.line) + "”");
+  text("doc-seal", t(p.seal));
+  text("medical", t(p.medical ? "yes" : "no"));
+  if (decision) {
+    const { approved, correct } = decision;
+    text("decision-stamp", t(approved ? "approved" : "rejected"));
+    text("status-label", t(correct ? "ok" : "error") + "  " + money(correct ? AWARD : -PENALTY, true));
+    text("feedback", inspect(state.day, p).reason);
+  } else {
+    text("status-label", t("file") + " " + pad(Math.min(processed(state)+1, PER_DAY)) + " / 06");
+    text("feedback", t("hint" + state.day));
+  }
+  meter();
+}
 function showApplicant() {
   phase = "review";
+  decision = null;
   $("console").classList.remove("fault");
-  const p = current();
-  const id = (state.day - 1) * PER_DAY + Math.min(processed(state), PER_DAY - 1);
+  const index = Math.min(processed(state), PER_DAY - 1);
+  const id = (state.day - 1) * PER_DAY + index;
+  const p = displayed = CASES[state.day - 1][index];
   text("applicant-name", p.name);
-  text("applicant-role", p.job);
   text("origin", p.origin);
-  text("dialogue", "“" + p.line + "”");
   $("portrait").innerHTML = portrait(id);
   text("doc-name", p.name);
   text("doc-expiry", p.expiry);
   text("doc-region", p.region);
-  text("doc-seal", p.seal);
   $("med-row").hidden = state.day === 1;
-  text("medical", p.medical ? "VAR" : "YOK");
   text("doc-number", "K07 • 48 / " + (30471 + id * 137));
   $("decision-stamp").hidden = true;
   $("document").style.setProperty("--angle", (Math.random() * 3 - 1.5).toFixed(2) + "deg");
   $("document").className = "document paper slide-" + id % 2;
-  $("approve").disabled = $("reject").disabled = $("reset").disabled = false;
+  $("approve").disabled = $("reject").disabled = false;
   $("status-label").parentElement.dataset.result = "waiting";
-  text("status-label", "BAŞVURU " + pad(id % PER_DAY + 1) + " / 06");
-  text("feedback", ["Belgeyi kontrol et. Tek ihlal varsa reddet.",
-    "Dozu kontrol et. C-03 için tıbbi onay ara.",
-    "Beyan edilen çıkış noktasını bölge koduyla karşılaştır."][state.day - 1]);
-  meter(p);
+  drawApplicantText();
   drawCounters();
   if (!settled(state)) {
     audio.paper();
@@ -551,29 +840,25 @@ function showApplicant() {
 }
 
 function decide(approved) {
-  if (phase !== "review" && phase !== "scanning") return;
-  const p = current();
-  clearTimeout(scanTimer);
+  if (dialog || !["review", "scanning"].includes(phase)) return;
+  cancelTimer();
   phase = "stamping";
-  const result = inspect(state.day, p);
-  const correct = result.valid === approved;
-  $("approve").disabled = $("reject").disabled = $("reset").disabled = true;
-  meter(p);
+  const correct = inspect(state.day, displayed).valid === approved;
+  decision = { approved, correct, scanned: state.scanned };
+  $("approve").disabled = $("reject").disabled = true;
   audio.unlock();
   audio.stamp(approved, correct);
   score(state, correct);
   if (!correct) $("console").classList.add("fault");
-  // Persist the next file before animating. Reloading during the stamp cannot replay it.
+  // Persist the next file before animating. Reloading cannot replay a decision.
   save();
   drawCounters();
+  drawApplicantText();
   const stamp = $("decision-stamp");
-  stamp.textContent = approved ? "ONAYLANDI" : "REDDEDİLDİ";
   stamp.className = approved ? "approved" : "rejected";
   stamp.hidden = false;
   $("status-label").parentElement.dataset.result = correct ? "good" : "bad";
-  text("status-label", correct ? "DOĞRU   +10 KR" : "HATALI   −15 KR");
-  text("feedback", result.reason);
-  advanceTimer = setTimeout(() => settled(state) ? showReport() : showApplicant(), 1600);
+  after(1600, () => settled(state) ? showReport() : showApplicant());
 }
 
 function showFinal() {
@@ -588,11 +873,10 @@ function showFinal() {
   text("total-credits", money(state.credits));
   text("best-streak", String(state.longest) + (state.partial ? "*" : ""));
   $("partial-note").hidden = !state.partial;
-  text("accuracy", "%" + result.percent);
+  text("accuracy", t("percent", result.percent));
   text("penalties", money(-result.wrong * PENALTY));
   text("penalty-limit", money(HIGH_PENALTY));
-  text("final-ledger", "3. gün   /   Devir " + money(state.carry) + "   /   Kararlar " +
-    money(state.correct * AWARD - state.wrong * PENALTY, true) + "   /   Gider " + money(-COST));
+  text("final-ledger", t("ledger", money(state.carry), money(state.correct * AWARD - state.wrong * PENALTY, true), money(-COST)));
   focusOn("new-shift");
 }
 
@@ -605,8 +889,8 @@ function showReport() {
   if (!failed && state.day === DAYS.length) return showFinal();
   $("day-report").hidden = false;
   $("day-report").classList.toggle("failed", failed);
-  text("report-title", failed ? "Vardiya Sonlandırıldı (İflas)" : "Gün Sonu Raporu");
-  text("report-subtitle", state.day + ". GÜN   /   " + dateLabel(state.day));
+  text("report-title", t(failed ? "reportFail" : "report"));
+  text("report-subtitle", t("dayNumber", state.day) + "   /   " + dateLabel(state.day));
   text("report-correct", state.correct);
   text("report-wrong", state.wrong);
   text("report-start", money(state.carry));
@@ -615,20 +899,21 @@ function showReport() {
   text("report-cost", money(-COST));
   text("report-change", money(netChange(state), true));
   text("report-net", money(state.credits));
-  text("report-note", failed ? "Kasa açık verdi. Nöbeti devret."
-    : state.day === 1 ? "Sabah radyasyon kontrolü başlıyor. Yeni genelgeyi oku."
-    : "Sıkıyönetim ilan edildi. Yarın çıkış beyanlarını da denetle.");
-  text("restart-label", failed ? "YENİ VARDİYA BAŞLAT" : "YENİ GÜNE BAŞLA");
+  text("report-note", t(failed ? "overdrawn" : state.day === 1 ? "tomorrow" : "curfew"));
+  text("restart-label", t(failed ? "restart" : "next"));
   focusOn("restart");
 }
 
 function startShift(next) {
-  clearTimeout(scanTimer);
-  clearTimeout(advanceTimer);
+  cancelTimer();
   audio.stop();
+  audio.resume();
+  audio.unlock();
   state = next;
+  dialog = null;
   $("title-screen").hidden = $("final-screen").hidden = true;
-  $("day-report").hidden = $("reset-dialog").hidden = true;
+  $("day-report").hidden = $("pause-dialog").hidden = $("reset-dialog").hidden = true;
+  $("console").classList.remove("frozen");
   $("console").hidden = false;
   $("console").inert = false;
   soundSetting();
@@ -640,76 +925,136 @@ function startShift(next) {
 }
 function nextDay() {
   if (phase !== "report" && phase !== "final") return;
-  audio.unlock();
   startShift(state.credits < 0 || state.day === DAYS.length
     ? newShift(1, 0, state.sound) : newShift(state.day + 1, state.credits, state.sound, state));
 }
 
-function askReset() {
-  if (!state.active || !["review", "scanning", "title"].includes(phase)) return;
-  resetFromTitle = phase === "title";
-  clearTimeout(scanTimer);
-  audio.stop();
-  phase = "reset";
-  if (!resetFromTitle) meter(current());
-  $("title-screen").inert = true;
+function fullscreenLabel() {
+  const available = Boolean(document.fullscreenEnabled && document.documentElement.requestFullscreen && document.exitFullscreen);
+  const active = Boolean(document.fullscreenElement);
+  $("fullscreen").disabled = !available;
+  $("fullscreen").setAttribute("aria-pressed", String(active));
+  text("fs-state", t(!available ? "unavailable" : active ? "on" : "off"));
+}
+async function toggleFullscreen() {
+  $("fs-error").hidden = true;
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    $("fs-error").hidden = false;
+  }
+  fullscreenLabel();
+}
+function localize() {
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-label]").forEach(el => el.setAttribute("aria-label", t(el.dataset.label)));
+  $("pause").title = t("pause");
+  $("pause-lang").setAttribute("aria-label", t("switchLanguage"));
+  soundSetting();
+  fullscreenLabel();
+  if (phase === "title") drawTitle();
+  else {
+    drawBook();
+    drawApplicantText();
+    text("pause-date", t("dayNumber", state.day) + "   /   " + dateLabel(state.day));
+  }
+}
+function toggleLanguage() {
+  lang = lang === "tr" ? "en" : "tr";
+  try { localStorage.setItem(LANGUAGE_KEY, lang); } catch { /* Session only. */ }
+  localize();
+}
+
+function pause() {
+  if (dialog || !["review", "scanning", "stamping"].includes(phase)) return;
+  pausedFocus = document.activeElement;
+  dialog = "pause";
+  freezeTimer();
+  audio.pause();
   $("console").inert = true;
+  $("console").classList.add("frozen");
+  $("pause-dialog").hidden = false;
+  $("fs-error").hidden = true;
+  fullscreenLabel();
+  text("pause-date", t("dayNumber", state.day) + "   /   " + dateLabel(state.day));
+  focusOn("resume");
+}
+function resume() {
+  if (dialog !== "pause") return;
+  dialog = null;
+  $("pause-dialog").hidden = true;
+  $("console").inert = false;
+  $("console").classList.remove("frozen");
+  runTimer();
+  audio.resume();
+  if (pausedFocus && $("console").contains(pausedFocus) && !pausedFocus.disabled)
+    pausedFocus.focus({ preventScroll: true });
+  else focusOn("console");
+}
+function askReset() {
+  if (!state.active || (phase !== "title" && dialog !== "pause")) return;
+  dialog = "reset";
+  $("title-screen").inert = true;
+  $("pause-dialog").hidden = true;
   $("reset-dialog").hidden = false;
-  $("cancel-reset").focus({ preventScroll: true });
+  focusOn("cancel-reset");
 }
 function cancelReset() {
   $("reset-dialog").hidden = true;
-  if (resetFromTitle) {
-    phase = "title";
+  if (phase === "title") {
+    dialog = null;
     $("title-screen").inert = false;
     focusOn("title-reset");
-    return;
+  } else {
+    dialog = "pause";
+    $("pause-dialog").hidden = false;
+    focusOn("pause-reset");
   }
-  $("console").inert = false;
-  phase = "review";
-  meter(current());
-  $("reset").focus({ preventScroll: true });
 }
 
 $("title-play").onclick = () => {
-  if (phase !== "title") return;
-  audio.unlock();
-  startShift(state.active ? state : newShift(1, 0, state.sound));
+  if (phase === "title" && !dialog) startShift(state.active ? state : newShift(1, 0, state.sound));
 };
-$("sound").onclick = $("title-sound").onclick = () => {
+$("sound").onclick = $("title-sound").onclick = $("pause-sound").onclick = () => {
   state.sound = !state.sound;
   soundSetting();
   save();
-  if (state.sound) {
+  if (state.sound && !dialog) {
     audio.unlock();
     audio.paper();
   }
 };
+$("lang").onclick = $("title-lang").onclick = $("pause-lang").onclick = toggleLanguage;
+$("pause").onclick = pause;
+$("resume").onclick = resume;
+$("fullscreen").onclick = toggleFullscreen;
 $("scan").onclick = scan;
 $("approve").onclick = () => decide(true);
 $("reject").onclick = () => decide(false);
-$("reset").onclick = $("title-reset").onclick = askReset;
+$("pause-reset").onclick = $("title-reset").onclick = askReset;
 $("restart").onclick = $("new-shift").onclick = nextDay;
 $("cancel-reset").onclick = cancelReset;
 $("confirm-reset").onclick = () => {
-  if (resetFromTitle) {
+  if (phase === "title") {
+    dialog = null;
+    $("reset-dialog").hidden = true;
     state = emptySlot(state.sound);
     showTitle();
-    return;
-  }
-  audio.unlock();
-  startShift(newShift(1, 0, state.sound));
+  } else startShift(newShift(1, 0, state.sound));
 };
 
 document.addEventListener("keydown", event => {
   if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
   const key = event.key.toLowerCase();
-  if (event.repeat && ["enter", " ", "a", "r", "d", "t", "arrowleft", "arrowright"].includes(key)) {
+  if (event.repeat && ["escape", "enter", " ", "a", "r", "d", "t", "arrowleft", "arrowright"].includes(key)) {
     event.preventDefault();
     return;
   }
-  if (key === "tab" && phase !== "stamping") {
-    const panel = {title: "title-screen", report: "day-report", reset: "reset-dialog", final: "final-screen"}[phase] || "console";
+  if (key === "tab") {
+    const panel = {title: "title-screen", report: "day-report", reset: "reset-dialog", final: "final-screen", pause: "pause-dialog"}[dialog || phase] || "console";
     const controls = [...$(panel).querySelectorAll("button:enabled")];
     const edge = event.shiftKey ? 0 : controls.length - 1;
     if (controls.length && (document.activeElement === controls[edge] || !controls.includes(document.activeElement))) {
@@ -718,11 +1063,14 @@ document.addEventListener("keydown", event => {
     }
     return;
   }
-  if (phase === "title") return;
-  if (phase === "reset") {
-    if (key === "escape") cancelReset();
+  if (key === "escape") {
+    event.preventDefault();
+    if (dialog === "reset") cancelReset();
+    else if (dialog === "pause") resume();
+    else pause();
     return;
   }
+  if (dialog || phase === "title") return;
   if (phase === "report" || phase === "final") {
     if (key === "enter") {
       event.preventDefault();
@@ -741,6 +1089,7 @@ function fitGame() {
   const scale = Math.min(innerWidth / 1280, innerHeight / 720);
   document.documentElement.style.setProperty("--scale", scale);
 }
+document.addEventListener("fullscreenchange", () => { fullscreenLabel(); fitGame(); });
 window.addEventListener("resize", fitGame);
 fitGame();
 showTitle();

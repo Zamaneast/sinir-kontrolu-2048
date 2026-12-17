@@ -1,0 +1,117 @@
+# Sınır Kontrolü: 2048 / Border Control: 2048
+
+## Türkçe
+
+### Oyun adı
+
+Sınır Kontrolü: 2048
+
+### Kısa açıklama
+
+Kuzey Sığınağı’nda ilk nöbetin. Dışarısı −18 °C. Bu kısa belge kontrol simülasyonunda üç günde 18 kişi kapına gelecek. Evrakları incele, Geiger sayacıyla radyasyonu ölç ve kimin içeri gireceğine karar ver. Her akşam elektrik ve su parasını da sen ödeyeceksin.
+
+### Bu oyun hakkında
+
+**“Dün de geldim. Kapı kapalıydı.”**
+
+Aras Demir belgesini masaya bırakıyor. Mühür geçerli. Bölge kodu kitapçıkta var. Son geçerlilik tarihi 16 Aralık. Bugün 17 Aralık 2048.
+
+Kuzey Sığınağı’nın 07 numaralı kapısında nöbettesin. Her gün altı kişiyle yüz yüze geleceksin. Bir sağlık görevlisi nöbetine yetişmeye çalışıyor. Bir kurye, elindeki zarfı içeri ulaştırmanın peşinde. Senin önünde iki damga var. Hangisini basacaksın?
+
+- **Her sabah kitapçığı aç.** İlk gün tarih, bölge kodu ve resmî mührü kontrol et. Ertesi sabah C-03’ten gelenlerin belgelerinde tıbbi onay da ara.
+- **Geiger sayacına kulak ver.** Tıkırtılar sıklaştıkça göstergeyi izle. İkinci günden itibaren 3,0 mSv ve üzeri ölçüm ret sebebi. Taramayı atlasan da sınır geçerli.
+- **Sıkıyönetimde ayrıntıları yakala.** Üçüncü gün başvuranın söylediği çıkış noktasıyla belgedeki bölge kodunu karşılaştır. Silinmiş ve şüpheli mühürlere dikkat et.
+- **Akşama 20 kredi ayır.** Her doğru kararla 10 kredi kazanır, her hatada 15 kredi kaybedersin. Elektrik ve su giderleri düşüldükten sonra kasa eksiye inerse nöbetin iflasla biter.
+
+Üç günü de tamamlarsan en uzun doğru karar serini, toplam cezanı ve kalan kredini görürsün. İsabet oranın ve cezaların üç rütbeden hangisini alacağını belirler.
+
+Tek oyunculu bu 2D simülasyonda bütün kontroller aynı masada. Fareyle veya klavyeyle oyna, tam ekrana geç, Esc ile duraklat ve oyun sırasında Türkçe ile İngilizce arasında geçiş yap. İlerlemen otomatik olarak cihazına kaydedilir.
+
+## English
+
+### Game title
+
+Border Control: 2048
+
+### Short description
+
+It’s −18°C outside. You have three days and 18 people to screen. In this short checkpoint sim, inspect permits, take Geiger readings and decide who gets through Gate 07. The rules change each morning. Every night, the power and water bills come due.
+
+### About This Game
+
+**Aras Demir came by yesterday. The gate was closed.**
+
+Now he’s back at your desk. His seal is valid. His region is on the list. The permit expires on December 16. Today is December 17, 2048.
+
+You’re on duty at Gate 07, the entrance to the northern shelter. Six people step up to your window each day. A medic is due on shift. A courier just wants to get an envelope through the gate. You have two stamps. Which one do you reach for?
+
+- **Check the rulebook every morning.** Start with expiry dates, region codes and official seals. By the second morning, anyone arriving from C-03 also needs medical clearance.
+- **Listen to the Geiger counter.** Watch the display as the clicks pick up. From day two, a reading of 3.0 mSv or higher means you must turn the applicant away. You can stamp a permit without scanning, but the limit still applies.
+- **Spot conflicting accounts.** Martial law takes effect on day three. Compare each person’s stated point of departure with the region on their permit. Look out for suspicious or smudged seals.
+- **Set aside 20 credits for tonight.** A correct call earns 10 credits. A mistake costs 15. If the power and water bills leave you in the red, your run ends in bankruptcy.
+
+Make it through all three days to see your longest streak of correct calls, total penalties and remaining credits. Your accuracy and penalties determine which of three ranks you earn.
+
+In this 2D single-player sim, everything you need fits on one screen. Play with a mouse or keyboard. Go fullscreen, pause with Esc or switch between English and Turkish mid-shift. Your progress saves automatically on your device.
+
+---
+
+## Ekip içi hazırlık notları · v0.4.0
+
+Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir.
+
+### Önerilen Steam etiketleri
+
+Öncelik sırasıyla **Simulation**, **Logic**, **Puzzle**, **Post-apocalyptic**, **Dystopian**, **Point & Click**, **Atmospheric**, **2D**, **Singleplayer**, **Short**, **Resource Management**, **Indie**. Son sıralamayı [Steam etiket sihirbazında](https://partner.steamgames.com/doc/store/tags) benzer oyunları kontrol ederek belirleyin.
+
+### Windows x64 sistem gereksinimleri
+
+**Test edilmemiş tahminler.** Bu değerler Windows masaüstü sürümünde denenecek yapılandırmalardır. Doğrulanmış alt sınır veya performans garantisi olarak yayımlamayın.
+
+| Bileşen / Component | Minimum | Önerilen / Recommended |
+| --- | --- | --- |
+| İşletim sistemi / OS | Windows 10 x64 | Windows 11 x64 |
+| İşlemci / CPU | Intel Core i3-6006U veya eşdeğeri | Intel Core i5-8250U veya eşdeğeri |
+| Bellek / Memory | 4 GB RAM | 8 GB RAM |
+| Grafik / Graphics | Intel HD Graphics 520 veya eşdeğeri | Intel UHD Graphics 620 veya eşdeğeri |
+| Boş alan / Available space | 1 GB | 2 GB |
+| Ekran / Display | 1280 × 720 | 1920 × 1080 |
+
+Dağıtılacak Windows paketinde soğuk açılışı, geçici dosyalar dahil en yüksek disk kullanımını ve üç günlük oynanış boyunca bellek kullanımını ölçün. İki çözünürlükte metinleri, taramayı, damga animasyonunu, tam ekranı, dil geçişini ve kayıttan devamı kontrol edin.
+
+### Görsel üretim planı
+
+Ölçüler piksel cinsindendir. Kapsüllerde ana menüdeki sığınak çizimini ve dile uygun oyun logosunu kullanın. Menü düğmelerini kaldırın. Slogan, fiyat, ödül, inceleme puanı, sürüm etiketi veya çağrı metni eklemeyin. Oran değişince çizimin katmanlarını yeniden yerleştirin. [Steamworks görsel listesi](https://partner.steamgames.com/doc/store/assets) ve [görsel kuralları](https://partner.steamgames.com/doc/store/assets/rules) esas alınmıştır.
+
+| Zorunlu görsel | Boyut ve biçim | Kadraj ve üretim notu |
+| --- | --- | --- |
+| Header Capsule | 920 × 430 | Sol gölgede iki satırlık logo, sağda ışığı yanan sığınak girişi. |
+| Small Capsule | 462 × 174 | Logoyu kadrajın büyük bölümüne yay. Geriye yalnızca kapının ışığını ve paslı çizgileri al. 120 × 45 önizlemede okunurluğu kontrol et. |
+| Main Capsule | 1232 × 706 | Geniş sahnede kuleyi, kapıyı ve yol bariyerini koru. Logoyu güneşin önünü kapatmadan sola yerleştir. |
+| Vertical Capsule | 748 × 896 | Kule ve kapıyı aynı düşey eksene yaklaştır. Logoya üst üçte birlik alanda yer aç. |
+| Screenshots | En az 5 adet, 16∶9, en az 1920 × 1080 | Aşağıdaki sahneleri doğrudan çalışan oyundan al. |
+| Library Capsule | 600 × 900 | Kapı ışığını merkeze, insan siluetini alt kenara yakın yerleştir. Üstteki logoyu 300 × 450 boyutta da kontrol et. |
+| Library Header Capsule | 920 × 430 | Mağaza başlığındaki düzeni koru. Son oynananlar görünümünde koyu zeminde logo kontrastını denetle. |
+| Library Hero | 3840 × 1240 PNG | Kesintisiz, yazısız panorama oluştur. Logo ve kapı numarasını kaldır. Işıklı girişi merkezdeki 860 × 380 güvenli alanda tut. |
+| Library Logo | 1280 piksel genişlik veya 720 piksel yükseklik, şeffaf PNG | Yalnızca oyun logosunu oranını koruyarak çıkar. Hero üzerinde sol alt ve orta yerleşimleri dene. |
+| Shortcut Icon | 256 × 256 ICO veya PNG | Sığınak kapısı ile sarı ışığını tek, sade bir simgeye dönüştür. |
+| App Icon | 184 × 184 JPG | Aynı simgeyi koyu, opak zemine al. Küçük önizlemede ince çizgileri sadeleştir. |
+
+İsteğe bağlı mağaza arka planında (1438 × 810) kenarlara sisli şehir silueti yerleştirin. Etkinlik veya duyuru yayımlanırsa ayrıca gereken Event Cover (800 × 450) için o duyuruyla ilgili oyun sahnesini seçin.
+
+### Oynanış çekim listesi
+
+Her sahneyi **1920 × 1080** çözünürlükte, tam ekran ve imleç önemli bilgileri örtmeyecek şekilde çekin. Aynı kareleri Türkçe ve İngilizce arayüzle ayrı ayrı kaydedin. İlk beş kare doğrudan masada oynanışı gösterir. Altıncı kare ek bir seçenek sunar. Çekimlere sonradan yazı veya çerçeve eklemeyin.
+
+| Sıra | Oynanış anı | Çekim işareti |
+| --- | --- | --- |
+| 01 | 1. gün · Mira Voss | Belge masaya oturduğunda portre, replik, üç kural ve iki damga aynı anda görünsün. |
+| 02 | 1. gün · Aras Demir | Süresi dolmuş belgeyi reddet. Sonraki başvuru gelmeden kırmızı damga ve karar gerekçesini yakala. |
+| 03 | 2. gün · Feride Er | Geiger taramasını bitir. Kırmızı 3.0 mSv göstergesi ve yeni radyasyon kuralı açıkken bekle. |
+| 04 | 2. gün · Kerem Ak | 2.9 mSv ölçümünden sonra C-03 tıbbi onayıyla yeşil onay damgasının birlikte göründüğü anı yakala. |
+| 05 | 3. gün · Yavuz Ergin | Karardan önce B-02 beyanı, A-01 bölge kodu ve sıkıyönetim kuralı aynı karede okunsun. |
+| 06 | 1. gün · Gün sonu raporu | Altıncı karardan sonra elektrik ve su gideriyle ertesi güne devreden bakiyeyi göster. Final rütbesini sakla. |
+
+### Steamworks başvuru belgeleri
+
+[Mağaza metinleri](https://partner.steamgames.com/doc/store/page/description) kısa ve uzun açıklama alanlarını açıklar. [Mağaza görselleri ve ekran görüntüleri](https://partner.steamgames.com/doc/store/assets/standard) kapsül ölçülerini ve çekim koşullarını, [kütüphane görselleri](https://partner.steamgames.com/doc/store/assets/libraryassets) ise panoramadaki güvenli alanı ve ayrı logo katmanını tanımlar.
