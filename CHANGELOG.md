@@ -1,5 +1,10 @@
 # Sınır Kontrolü: 2048 · Border Control: 2048
 
+## v1.0.1 · İlk bakım yaması / First maintenance patch
+
+- **TR** Başarım bildirimleri alt durum şeridine taşındı. Kural Kitapçığı her karar sırasında okunabilir. **EN** Achievement notifications now sit in the lower status strip, keeping the rulebook in view.
+- **TR** [Basın kitine](steam_store/PRESS_KIT.md) iki dilde tanıtım metinleri ve on Full HD ekran görüntüsü eklendi. **EN** The [press kit](steam_store/PRESS_KIT.md) includes Turkish and English copy and ten Full HD screenshots.
+
 ## v1.0.0 · İlk kararlı sürüm / Gold Master
 
 - **TR** Windows paketi ve fragman artık aynı GitHub sürümünde. Paket içeriğini, sürümü ve dosya bütünlüğünü kontrol etmek için manifest ve SHA-256 özetleri eklendi. Oynanış ve kayıt biçimi korundu.

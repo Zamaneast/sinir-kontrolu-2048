@@ -1,14 +1,14 @@
 # Sınır Kontrolü: 2048 · Yayın kontrol listesi
 
-**v1.0.0 Gold Master · Windows x64**
+**v1.0.1 · Windows x64**
 
-Bu, oyunun ilk kararlı sürümüdür. Steam mağaza yayını henüz yapılmadı. Her kutuyu ilgili testi veya işlemi tamamladığında işaretle.
+Bu bakım sürümünde başarım şeridi ve basın kiti yenilendi. Steam mağaza yayını henüz yapılmadı. Her kutuyu ilgili testi veya işlemi tamamladığında işaretle.
 
 Kaynak klasöründe Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Denetimin çıkış kodu 0 olmalı. Windows iş akışı da bu kontrolü paketlemeden önce yapar.
 
 ## 1. Düşük donanımlı Windows 10 ve 11 x64 cihazlarında beş kontrol
 
-- [ ] **Dosyayı doğrula.** [GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.0) `Border-Control-2048-1.0.0-Windows-x64.zip` ve `SHA256SUMS.txt` dosyalarını indir. PowerShell’de `Get-FileHash` ile önce arşivi, sonra çıkarılan EXE’yi ve manifesti listedeki SHA-256 değerleriyle karşılaştır. Eşleşmezse dur.
+- [ ] **Dosyayı doğrula.** [GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.1) `Border-Control-2048-1.0.1-Windows-x64.zip` ve `SHA256SUMS.txt` dosyalarını indir. PowerShell’de `Get-FileHash` ile önce arşivi, sonra çıkarılan EXE’yi ve manifesti listedeki SHA-256 değerleriyle karşılaştır. Eşleşmezse dur.
 - [ ] **İlk açılışı dene.** Paket imzasız. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) uyarısı çıkarsa metni ve sürümü kaydet. Uyarıyı atlama veya korumayı kapatma. Engellenen cihazda testi durdur ve imzalı paketle yeniden dene.
 - [ ] **Performansı ölç.** İşletim sistemi, işlemci, grafik birimi ve RAM'i kaydet. 1280 × 720 ve 1920 × 1080'de soğuk açılış süresini, en yüksek bellek ve disk kullanımını ölç. [Gereksinim tahminlerini](STEAM_LISTING.md) gerçek sonuçlarla güncelle.
 - [ ] **Bir vardiyayı tamamla.** Beş günde 30 başvuruyu incele. Her sabah telsiz bültenini Enter ile veya tek tıkla geç. Kısa paraziti, taramayı, iki damgayı ve günlük 20 kredi giderini doğrula. [Hatasız karar dizileriyle](../README.md#hızlı-doğrulama) 40, 80, 120, 160 ve 200 kredi ile Örnek Memur rütbesini bekle. Türkçe ve İngilizce ipuçlarını, sesi, Esc ve tam ekranı dene. Dördüncü gün ışık 1,3 saniye hafifçe dalgalanmalı. Azaltılmış harekette yalnız sabit ton değişimini görmelisin.
@@ -16,7 +16,7 @@ Kaynak klasöründe Node.js 24 ile `node scripts/release-check.cjs` çalıştır
 
 ### Yerel başarımlar ve geçmiş
 
-- [ ] **Paneli dene.** Başlık ve Esc menülerinden **Başarımlar (X/8)** panelini aç. [Sekiz tanımı](ACHIEVEMENTS.json) iki dilde karşılaştır. Enter ve Boşluk ile düğmeleri etkinleştir. Bildirimler sağ üstte sırayla üçer saniye görünmeli. Hareketi azaltma ayarını da dene.
+- [ ] **Paneli dene.** Başlık ve Esc menülerinden **Başarımlar (X/8)** panelini aç. [Sekiz tanımı](ACHIEVEMENTS.json) iki dilde karşılaştır. Enter ve Boşluk ile düğmeleri etkinleştir. Bildirimler alt durum şeridinde sırayla üçer saniye görünmeli. Kitapçık, karar gerekçesi ve düğmeler okunur kalmalı. Hareketi azaltma ayarını da dene.
 - [ ] **Arşivi doğrula.** Altı vardiya bitir. **Son 5 Vardiya** sekmesinde yalnızca son beş kaydın tarih, gün, kasa, doğru ve yanlış sayıları, rüşvet durumu ve rütbesini kontrol et. Normal sıfırlama ve uygulamayı yeniden açma arşivi korumalı.
 - [ ] **Kayıt aktarımını ve silmeyi sına.** Ayrı bir test profilinde v0.2–v0.9 kayıtlarının `shift-v5` biçimine aktarımını dene. Eski kayıtta tarama kanıtı yoksa **Geiger Gözcüsü** açılmamalı. Yeni oyunda yüksek dozu ölçüp reddederek başarımı doğrula. Panelde **Tüm Verileri ve Başarımları Sil** seçeneğinden önce vazgeç, ardından yeniden açıp onayla. Yalnız dil ve ses tercihleri kalmalı.
 

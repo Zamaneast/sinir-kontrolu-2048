@@ -1,8 +1,8 @@
-# Border Control 2048 · v1.0.0 · Steam yayın adımları
+# Border Control 2048 · v1.0.1 · Steam yayın adımları
 
 ## 1. Windows paketini beş dakikada dene
 
-[GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.0) Windows x64 ZIP’ini ve `SHA256SUMS.txt` dosyasını indir. PowerShell’de `Get-FileHash .\Border-Control-2048-1.0.0-Windows-x64.zip` sonucunu listedeki ZIP özetiyle karşılaştır. Eşleşirse arşivi çıkar ve EXE’yi de aynı şekilde doğrula.
+[GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.1) Windows x64 ZIP’ini ve `SHA256SUMS.txt` dosyasını indir. PowerShell’de `Get-FileHash .\Border-Control-2048-1.0.1-Windows-x64.zip` sonucunu listedeki ZIP özetiyle karşılaştır. Eşleşirse arşivi çıkar ve EXE’yi de aynı şekilde doğrula.
 
 - **0–1 dk** · Windows 10/11’de imzasız `Border Control 2048.exe` dosyasını aç. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) engellerse uyarıyı kaydet ve testi durdur. Korumayı kapatma.
 - **1–3 dk** · Ayrı test profilinde dili değiştir, telsizi Enter ile geç. Geiger’i, sesi ve iki damgayı dene. İlk günü `A D A D D A` ile bitirince 40 kredi kalmalı.

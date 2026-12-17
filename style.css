@@ -22,7 +22,8 @@ kbd{display:inline-flex;justify-content:center;align-items:center;font-size:13px
 svg{display:block}
 .symbols{position:absolute;width:0;height:0}
 .bunker{width:1280px;height:720px;flex:none;transform:scale(var(--scale,1));overflow:hidden;position:relative;background:#272924;isolation:isolate}
-#console{height:100%;display:grid;grid-template-rows:82px 490px 42px 106px}
+.bunker{--bar-h:82px;--desk-h:490px;--status-h:42px}
+#console{height:100%;display:grid;grid-template-rows:var(--bar-h) var(--desk-h) var(--status-h) 106px}
 .steel{background:linear-gradient(105deg,#343b38,#262b29 35%,#2b2f2c 71%,#1c211f);position:relative}
 .steel::before,.paper::before,.workspace::before,.stamp-button::before,#scan::before{
   content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);opacity:.35;mix-blend-mode:overlay;border-radius:inherit
@@ -420,14 +421,22 @@ html:lang(tr) .language span:first-child,html:lang(en) .language span:last-child
   color:#fff4dd;font:700 16px var(--bold);text-transform:uppercase;letter-spacing:1.1px;padding:10px 17px;box-shadow:0 3px #1c261d}
 #erase-title{color:var(--rust);font-size:26px}
 
-/* During play the strip occupies the book's decorative heading only. */
-#award-toast{position:absolute;top:15px;right:17px;width:296px;height:62px;z-index:8;display:flex;gap:12px;align-items:center;
-  border:1px solid #ba9453;border-left:5px solid #ffca74;border-radius:3px;padding:6px 12px;
-  box-shadow:0 4px 11px #0c0b0882,inset 0 1px #fff2;pointer-events:none;color:#fff0ca;animation:award-in .21s ease-out}
-.bunker:has(#console:not([hidden]):not([inert])) #award-toast{top:116px;right:45px;width:302px}
-.bunker:has(#award-toast:not([hidden])) #console:not([inert]) .rulebook header{opacity:0}
-#award-toast .medal{width:35px;height:39px;color:#ffd077;flex:none}
-#award-toast small{display:block;color:#efbd70;font-size:13px;letter-spacing:1.2px;text-transform:uppercase}
-#award-toast strong{display:block;font:700 18px var(--bold);margin-top:2px}
+/* Keep the medal on the status rail, between decision feedback and the score key. */
+#award-toast{position:absolute;top:calc(var(--bar-h) + var(--desk-h) + 4px);right:274px;
+  height:calc(var(--status-h) - 8px);z-index:8;display:flex;align-items:center;gap:9px;
+  padding:0 14px 0 10px;white-space:nowrap;border:1px solid #967746;border-left:4px solid #f0b85e;
+  border-radius:2px;background:linear-gradient(100deg,#493c24,#28291f);box-shadow:inset 0 1px #fff1;
+  pointer-events:none;color:#fff1d3;animation:award-in .21s ease-out}
+#award-toast .medal{width:22px;height:24px;color:#ffd077;flex:none}
+#award-toast div{display:flex;align-items:center;gap:11px}
+#award-toast small{color:#f1c680;font:700 13px var(--type);letter-spacing:.45px;text-transform:uppercase;
+  border-right:1px solid #937442;padding-right:11px}
+#award-toast strong{font:700 17px var(--bold)}
+.bunker:has(#award-toast:not([hidden])) #feedback{max-width:466px;line-height:18px}
+.decision-status:has(#storage-warning:not([hidden])) .reward-note{display:none}
+#storage-warning{margin-left:auto}
+/* A report may occupy the middle of the rail. Keep the name in its free margin. */
+.bunker:has(#console[inert]) #award-toast{right:27px}
+.bunker:has(#console[inert]) #award-toast small{display:none}
 .bunker:has(#archive-dialog:not([hidden])) #award-toast{visibility:hidden}
-@keyframes award-in{from{opacity:0;translate:10px 0}to{opacity:1;translate:0 0}}
+@keyframes award-in{from{opacity:0;translate:5px 0}to{opacity:1;translate:0 0}}

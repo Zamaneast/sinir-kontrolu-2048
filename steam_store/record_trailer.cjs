@@ -80,7 +80,7 @@ async function capture(tmp, browser) {
   if (await page.getAttribute("html","lang") !== "en") await tap("title-lang");
   assert.equal(await page.getAttribute("html","lang"), "en");
   const release=(await page.locator("small.build").textContent()).trim();
-  assert.equal(release,process.env.TRAILER_VERSION || "v1.0.0","Wrong game version for this trailer");
+  assert.equal(release,process.env.TRAILER_VERSION || "v1.0.1","Wrong game version for this trailer");
   const award=page.locator("#award-toast");
   assert.equal(await award.count(),1);
   let sawAward=false;

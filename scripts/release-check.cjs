@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { checkPng } = require("./check-image.cjs");
+const { checkPng, checkJpeg } = require("./check-image.cjs");
 const { version: releaseVersion, manifestFile, awardIds, buildManifest } = require("./build-release-bundle.cjs");
 
 const root = path.resolve(__dirname, "..");
@@ -16,8 +16,9 @@ const changelog = "CHANGELOG.md";
 const publishSteps = "steam_store/PUBLISH_STEPS.md";
 const publisher = ".github/workflows/publish-release.yml";
 const releaseNotes = ".github/release-notes.md";
+const pressKit = "steam_store/PRESS_KIT.md";
 const versionedDocs = [
-  "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md",
+  pressKit, "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md",
   "steam_store/steampipe/README.md", "steam_store/steampipe/app_build.vdf", releaseNotes
 ];
 const required = [
@@ -54,6 +55,8 @@ function checkVersion() {
     assert.equal(firstVersion, version, file + " içinde ilk sürüm " + tag + " olmalı");
   }
   const history = text(changelog);
+  assert(history.includes("## " + tag + " ") && history.includes("## v1.0.0 ") &&
+    history.includes(pressKit), "CHANGELOG.md bakım sürümünü, basın kitini ve ilk kararlı sürümü içermeli");
   for (let minor = 1; minor <= 9; minor++) {
     assert(history.includes("| v0." + minor + ".0 |"), "CHANGELOG.md eski sürüm özeti eksik");
   }
@@ -87,6 +90,33 @@ function checkVersion() {
   assert(text(trailerWorkflow).includes("TRAILER_VERSION: '" + tag + "'"),
     trailerWorkflow + " içindeki fragman sürümü " + tag + " olmalı");
   return tag;
+}
+
+function checkPressKit(tag) {
+  const doc = text(pressKit);
+  const repo = "https://github.com/Zamaneast/sinir-kontrolu-2048";
+  const raw = "https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/" + tag + "/";
+  const links = new Set(Array.from(doc.matchAll(/\]\((https:\/\/[^)]+)\)/g), match => match[1]));
+  for (const url of [
+    "https://zamaneast.github.io/sinir-kontrolu-2048/",
+    repo + "/releases/tag/" + tag,
+    repo + "/releases/download/" + tag + "/Border-Control-2048-" + tag.slice(1) + "-1080p.mp4",
+    repo + "/tree/" + tag + "/steam_store/capsules"
+  ]) assert(links.has(url), pressKit + " içinde bağlantı eksik — " + url);
+  for (const lang of ["Türkçe", "English"]) {
+    assert(doc.includes("## " + lang + "\n"), pressKit + " içinde tanıtım eksik — " + lang);
+  }
+  for (const lang of ["TR", "EN"]) {
+    for (const shot of ["01-mira", "02-reject", "03-high", "06-offer", "09-awards"]) {
+      const file = "steam_store/screenshots/" + lang + "/" + shot + ".jpg";
+      assert(links.has(raw + file), pressKit + " içinde görsel bağlantısı eksik — " + file);
+      try {
+        checkJpeg(read(file), 1920, 1080);
+      } catch (error) {
+        throw Error(file + " — " + error.message);
+      }
+    }
+  }
 }
 
 // Stable UI hooks used by the packaged smoke test and the five-shift recording.
@@ -172,6 +202,8 @@ function main() {
   for (const file of required) read(file);
   const tag = checkVersion();
   console.log("OK", tag, "·", required.length, "dosya · web, belgeler ve Windows sürümü");
+  checkPressKit(tag);
+  console.log("OK", pressKit, "· TR/EN · 10 ekran görüntüsü · 1920×1080");
   checkCampaignUI();
   console.log("OK kampanya · telsiz bülteni, vardiya, disiplin ve final alanları");
   checkAchievements();
