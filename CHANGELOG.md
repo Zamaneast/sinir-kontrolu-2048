@@ -1,5 +1,11 @@
 # Sınır Kontrolü: 2048 · Border Control: 2048
 
+## v1.0.2 · Ses ve destek / Sound and support
+
+- **TR** Sesi açtığında kısa bir tık duyarsın. Üç ses düğmesi de durumunu ekran okuyucuya bildirir. **EN** A short click plays when you enable sound. All three sound buttons announce their state to screen readers.
+- **TR** [Destek sayfasına](steam_store/SUPPORT_FAQ.md) kayıtlar, Windows uyarıları ve erişilebilirlikle ilgili yanıtlar eklendi. **EN** The [support FAQ](steam_store/SUPPORT_FAQ.md) covers saves, Windows warnings and accessibility.
+- **TR** Yayın öncesinde yerel belge bağlantıları ve SteamPipe şablonları denetleniyor. **EN** Release checks now cover local links in the guides and both SteamPipe templates.
+
 ## v1.0.1 · İlk bakım yaması / First maintenance patch
 
 - **TR** Başarım bildirimleri alt durum şeridine taşındı. Kural Kitapçığı her karar sırasında okunabilir. **EN** Achievement notifications now sit in the lower status strip, keeping the rulebook in view.

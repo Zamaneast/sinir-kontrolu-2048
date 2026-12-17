@@ -613,8 +613,8 @@ function createFoley() {
     } catch { /* Playback still works in browsers without offline decoding. */ }
   }
 
-  function unlock() {
-    if (!enabled || paused) return;
+  function unlock(forPreview = false) {
+    if (!enabled || (paused && !forPreview)) return;
     try {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return;
@@ -622,7 +622,8 @@ function createFoley() {
         context = new Audio();
         cache.clear();
       }
-      if (context.state !== "running") context.resume().catch(() => {});
+      // A preview may immediately follow an ESC suspend that is still pending.
+      if (forPreview || context.state !== "running") context.resume().catch(() => {});
     } catch { /* The desk also works without audio hardware. */ }
   }
 
@@ -637,12 +638,16 @@ function createFoley() {
     playing.clear();
   }
 
-  function pause() {
-    if (paused) return;
-    paused = true;
+  function suspendOutput() {
     if (!context) return;
     try { context.suspend().catch(() => { if (paused) stop(); }); }
     catch { stop(); }
+  }
+
+  function pause() {
+    if (paused) return;
+    paused = true;
+    suspendOutput();
   }
 
   function resume() {
@@ -655,7 +660,7 @@ function createFoley() {
   }
 
   function play(key, duration, render) {
-    if (!enabled || paused || !context || context.state === "closed") return;
+    if (!enabled || (paused && key !== "preview") || !context || context.state === "closed") return;
     try {
       if (!cache.has(key)) {
         const buffer = context.createBuffer(1, Math.round(duration * rate), rate);
@@ -676,7 +681,10 @@ function createFoley() {
       }
       const source = context.createBufferSource();
       source.buffer = cache.get(key);
-      source.onended = () => playing.delete(source);
+      source.onended = () => {
+        playing.delete(source);
+        if (key === "preview" && paused) suspendOutput();
+      };
       source.connect(context.destination);
       source.start();
       playing.add(source);
@@ -701,21 +709,30 @@ function createFoley() {
     });
   }
 
+  function tick(layer, start, pitch, volume) {
+    layer(start, .012, t => volume * Math.exp(-460 * t)
+      * (.64 * Math.sin(tau * pitch * t) + .52 * noise()));
+  }
+
+  function preview() {
+    // Muting already cleared every queued sound. Only this one quiet Geiger
+    // click can play in the pause menu, without resuming the shift.
+    unlock(true);
+    play("preview", .012, layer => tick(layer, 0, 1840, .09));
+  }
+
   function scan(danger) {
     // Bake the entire pulse train into one buffer, including the gaps.
     play(danger ? "hot" : "cold", .68, (layer, place) => {
-      const tick = clips.get("geiger_tick");
+      const tickClip = clips.get("geiger_tick");
       const pulses = danger ? 22 : 6;
       for (let i = 0; i < pulses; i++) {
         const start = Math.max(0, .007 + (i + .17 * noise()) * .65 / pulses);
-        if (tick) {
-          place(tick, start);
+        if (tickClip) {
+          place(tickClip, start);
           continue;
         }
-        const pitch = 2160 + 420 * noise();
-        const volume = .116 + .032 * noise();
-        layer(start, .012, t => volume * Math.exp(-460 * t)
-          * (.64 * Math.sin(tau * pitch * t) + .52 * noise()));
+        tick(layer, start, 2160 + 420 * noise(), .116 + .032 * noise());
       }
     });
   }
@@ -760,9 +777,12 @@ function createFoley() {
   return {
     enable(value) {
       enabled = Boolean(value);
-      if (!enabled) stop();
+      if (!enabled) {
+        stop();
+        if (paused) suspendOutput();
+      }
     },
-    unlock, paper, scan, stamp, radio, stop, pause, resume
+    unlock, preview, paper, scan, stamp, radio, stop, pause, resume
   };
 }
 
@@ -1206,9 +1226,12 @@ function drawCounters() {
 }
 function soundSetting() {
   audio.enable(state.sound);
-  for (const id of ["sound", "title-sound", "pause-sound"])
+  const label = t(state.sound ? "unmuted" : "muted");
+  for (const id of ["sound", "title-sound", "pause-sound"]) {
+    $(id).setAttribute("aria-label", label);
     $(id).setAttribute("aria-pressed", String(state.sound));
-  for (const id of ["sound-label", "menu-sound-label"]) text(id, t(state.sound ? "unmuted" : "muted"));
+  }
+  for (const id of ["sound-label", "menu-sound-label"]) text(id, label);
   text("pause-sound-state", t(state.sound ? "on" : "off"));
 }
 function drawTitle() {
@@ -1546,10 +1569,7 @@ $("sound").onclick = $("title-sound").onclick = $("pause-sound").onclick = () =>
   state.sound = !state.sound;
   soundSetting();
   save();
-  if (state.sound && !dialog) {
-    audio.unlock();
-    audio.paper();
-  }
+  if (state.sound) audio.preview();
 };
 $("lang").onclick = $("title-lang").onclick = $("pause-lang").onclick = toggleLanguage;
 $("pause").onclick = pause;

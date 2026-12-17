@@ -62,13 +62,15 @@ In this 2D single-player sim, everything you need fits on one screen. Play with 
 
 ---
 
-## Ekip içi hazırlık notları · v1.0.1
+## Ekip içi hazırlık notları · v1.0.2
 
 Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir. Yüklemeleri ve Windows testlerini [yayın kontrol listesinden](LAUNCH_CHECKLIST.md) takip edin.
 
 [Sekiz başarım](ACHIEVEMENTS.json) ve vardiya geçmişi yerel olarak saklanır. Steamworks bağlantısı bulunmadığı için mağazada Steam Başarımları veya Steam Cloud desteğini işaretlemeyin.
 
 [Basın kiti](PRESS_KIT.md) iki dilde kısa tanıtımları ve on Full HD ekran görüntüsünü içerir.
+
+[Oyuncu desteği / Player support](SUPPORT_FAQ.md) · Sık sorulan sorular ve hata bildirimi / FAQ and bug reports
 
 ### Önerilen Steam etiketleri
 

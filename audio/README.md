@@ -1,6 +1,13 @@
 # Sınır Kontrolü: 2048 — Ses kılavuzu
 
-Oyunda hazır bir MP3 kaydı yok. Kâğıt, damga, Geiger sayacı ve sonuç tonları Web Audio ile üretilir. Oynamak için Node.js veya internet gerekmez. Ses düğmesi bütün efektleri birlikte açar ve kapatır. Duraklatınca ses de durur.
+Oyunda hazır bir MP3 kaydı yok. Kâğıt, damga, Geiger sayacı ve sonuç tonları Web Audio ile üretilir. Oynamak için Node.js veya internet gerekmez. Ana menüde, masada ve Esc menüsünde ses düğmesine tıkla veya düğme odaktayken Enter ya da Boşluk tuşuna bas. Sesi açınca hafif bir tık duyarsın. Kapatınca çalan efektler hemen kesilir. Esc menüsündeki tık vardiyayı devam ettirmez.
+
+## Hızlı Kurulum
+
+1. Ticari kullanıma ve açık dağıtıma izin veren kayıtları seç. Aşağıdaki lisans notlarını kontrol et.
+2. İstediğin kayıtları `audio/` klasörüne `paper.mp3`, `stamp_approve.mp3`, `stamp_reject.mp3`, `geiger_tick.mp3` veya `alarm_soft.mp3` adıyla koy.
+3. Proje kökünde `node audio/prepare.cjs` çalıştır ve `index.html` dosyasını yeniden aç.
+4. Eksik efektleri oyun kendisi üretir. Bir kayıt eklediğinde, değiştirdiğinde veya kaldırdığında aynı komutu tekrarla.
 
 ## Kayıt seçimi
 

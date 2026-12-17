@@ -23,6 +23,8 @@ jobs:
       - name: Run mandatory release checks
         shell: pwsh
         run: node scripts/release-check.cjs
+      - name: Reject broken local links and invalid SteamPipe templates
+        run: node scripts/distribution-check.test.cjs
 
       - name: Prepare the isolated desktop project
         shell: pwsh
@@ -37,7 +39,7 @@ jobs:
           {
             "name": "sinir-kontrolu-2048",
             "productName": "Border Control 2048",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "description": "Border Control 2048",
             "author": "Zamaneast",
             "private": true,
@@ -107,7 +109,7 @@ jobs:
             if (!check) return game.show();
 
             // Exercise the packaged renderer on the Windows runner before uploading.
-            if (app.getName() !== "Border Control 2048" || app.getVersion() !== "1.0.1" ||
+            if (app.getName() !== "Border Control 2048" || app.getVersion() !== "1.0.2" ||
                 app.getPath("sessionData") !== profile) throw new Error("Unexpected packaged app identity or save path.");
             const ok = await game.webContents.executeJavaScript(`(async () => {
               localStorage.setItem("sk2048-check", "ok");
@@ -117,6 +119,17 @@ jobs:
               if (!start || start.getBoundingClientRect().width < 1 || !window.SINIR_AUDIO) return false;
               document.getElementById("title-lang").click();
               if (document.documentElement.lang !== "en") return false;
+              const sound = document.getElementById("title-sound");
+              const initial = sound.getAttribute("aria-pressed");
+              if (!["true", "false"].includes(initial)) return false;
+              for (const enabled of [initial === "false", initial === "true"]) {
+                sound.click();
+                for (const id of ["title-sound", "sound", "pause-sound"]) {
+                  const button = document.getElementById(id);
+                  if (button.getAttribute("aria-pressed") !== String(enabled) ||
+                      button.getAttribute("aria-label") !== (enabled ? "SOUND: ON" : "SOUND: OFF")) return false;
+                }
+              }
               const checkArchive = trigger => {
                 const open = document.getElementById(trigger);
                 const panel = document.getElementById("archive-dialog");
@@ -195,8 +208,8 @@ jobs:
             $info = (Get-Item -LiteralPath $file).VersionInfo
             $info | Format-List FileName, ProductName, ProductVersion, FileVersion
             if ($info.ProductName -cne 'Border Control 2048' -or
-                $info.ProductVersion -notmatch '^1\.0\.1(?:\.\d+)?$' -or
-                $info.FileVersion -notmatch '^1\.0\.1(?:\.\d+)?$') {
+                $info.ProductVersion -notmatch '^1\.0\.2(?:\.\d+)?$' -or
+                $info.FileVersion -notmatch '^1\.0\.2(?:\.\d+)?$') {
               throw "Unexpected product or version in $file"
             }
             if ((Get-IconFingerprint $file) -ne $expectedIcon) { throw "Wrong icon in $file" }
@@ -213,7 +226,7 @@ jobs:
       - name: Upload the portable game
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Border-Control-2048-1.0.1-Windows-x64
+          name: Border-Control-2048-1.0.2-Windows-x64
           path: desktop/dist/Border Control 2048.exe
           if-no-files-found: error
           compression-level: 0

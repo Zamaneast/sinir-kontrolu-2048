@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { checkPng, checkJpeg } = require("./check-image.cjs");
+const { checkDistribution } = require("./distribution-check.cjs");
 const { version: releaseVersion, manifestFile, awardIds, buildManifest } = require("./build-release-bundle.cjs");
 
 const root = path.resolve(__dirname, "..");
@@ -17,12 +18,15 @@ const publishSteps = "steam_store/PUBLISH_STEPS.md";
 const publisher = ".github/workflows/publish-release.yml";
 const releaseNotes = ".github/release-notes.md";
 const pressKit = "steam_store/PRESS_KIT.md";
+const support = "steam_store/SUPPORT_FAQ.md";
+const distributionTests = "node scripts/distribution-check.test.cjs";
 const versionedDocs = [
   pressKit, "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md",
   "steam_store/steampipe/README.md", "steam_store/steampipe/app_build.vdf", releaseNotes
 ];
 const required = [
   "index.html", "style.css", "game.js", "README.md", workflow, checklist,
+  support, "audio/README.md", "scripts/distribution-check.cjs", "scripts/distribution-check.test.cjs",
   changelog, publishSteps, manifestFile, "scripts/build-release-bundle.cjs",
   trailerWorkflow, trailerGuide, "steam_store/record_trailer.cjs",
   "audio/manifest.js", "audio/prepare.cjs", "desktop/icon.ico", "desktop/icon.svg",
@@ -50,12 +54,13 @@ function checkVersion() {
     assert(html.includes('"' + url + '?v=' + version + '"'), "index.html içinde " + url + " sürümü " + version + " olmalı");
   }
   // CHANGELOG can include previous releases below the current entry.
-  for (const file of [changelog, publishSteps]) {
+  for (const file of [changelog, publishSteps, support]) {
     const firstVersion = text(file).match(/\bv?(\d+\.\d+\.\d+)\b/)?.[1];
     assert.equal(firstVersion, version, file + " içinde ilk sürüm " + tag + " olmalı");
   }
   const history = text(changelog);
   assert(history.includes("## " + tag + " ") && history.includes("## v1.0.0 ") &&
+    history.includes("## v1.0.1 ") && history.includes(support) &&
     history.includes(pressKit), "CHANGELOG.md bakım sürümünü, basın kitini ve ilk kararlı sürümü içermeli");
   for (let minor = 1; minor <= 9; minor++) {
     assert(history.includes("| v0." + minor + ".0 |"), "CHANGELOG.md eski sürüm özeti eksik");
@@ -85,11 +90,25 @@ function checkVersion() {
   for (const [file, command] of [[workflow, "node audio/prepare.cjs"], [trailerWorkflow, "node steam_store/record_trailer.cjs"]]) {
     const job = text(file);
     const gate = job.indexOf("run: node scripts/release-check.cjs");
+    const tests = job.indexOf("run: " + distributionTests);
+    assert(tests >= 0 && tests < job.indexOf(command), file + " içinde dağıtım testleri eksik");
     assert(gate >= 0 && gate < job.indexOf(command), file + " içinde yayın denetimi " + command + " öncesinde çalışmalı");
   }
   assert(text(trailerWorkflow).includes("TRAILER_VERSION: '" + tag + "'"),
     trailerWorkflow + " içindeki fragman sürümü " + tag + " olmalı");
   return tag;
+}
+
+function checkSupport(tag) {
+  const faq = text(support);
+  for (const doc of [pressKit, "steam_store/STEAM_LISTING.md"]) {
+    assert(text(doc).includes("](SUPPORT_FAQ.md)"), doc + " destek sayfasına bağlanmalı");
+  }
+  const base = "https://github.com/Zamaneast/sinir-kontrolu-2048";
+  for (const part of ["## Türkçe", "## English", "prefers-reduced-motion", "SmartScreen",
+    base + "/issues)", base + "/releases/download/" + tag + "/SHA256SUMS.txt)"]) {
+    assert(faq.includes(part), support + " içinde eksik bilgi — " + part);
+  }
 }
 
 function checkPressKit(tag) {
@@ -125,7 +144,8 @@ function checkCampaignUI() {
   const ids = Array.from(text("index.html").matchAll(/\sid\s*=\s*["']([^"']+)["']/g), match => match[1]);
   for (const id of ["title-play", "radio-bulletin", "radio-text", "begin-shift", "shift-note",
     "discipline", "day-report", "final-screen", "final-count", "total-correct", "total-wrong",
-    "title-awards", "pause-awards", "archive-dialog", "archive-close", "achievement-list", "history-list", "award-toast"]) {
+    "title-awards", "pause-awards", "archive-dialog", "archive-close", "achievement-list", "history-list", "award-toast",
+    "sound", "title-sound", "pause-sound"]) {
     assert(ids.filter(value => value === id).length === 1, "index.html içinde bir adet #" + id + " olmalı");
   }
 }
@@ -202,6 +222,9 @@ function main() {
   for (const file of required) read(file);
   const tag = checkVersion();
   console.log("OK", tag, "·", required.length, "dosya · web, belgeler ve Windows sürümü");
+  const { documents, links, templates } = checkDistribution(root);
+  checkSupport(tag);
+  console.log("OK", support, "· TR/EN ·", documents, "belge ·", links, "yerel bağlantı ·", templates, "SteamPipe şablonu");
   checkPressKit(tag);
   console.log("OK", pressKit, "· TR/EN · 10 ekran görüntüsü · 1920×1080");
   checkCampaignUI();

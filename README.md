@@ -1,8 +1,8 @@
 # Sınır Kontrolü: 2048 / Border Control: 2048
 
-[Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Basın kiti / Press kit](steam_store/PRESS_KIT.md) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
+[Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Destek / Support](steam_store/SUPPORT_FAQ.md) · [Basın kiti / Press kit](steam_store/PRESS_KIT.md) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v1.0.1** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+**v1.0.2** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
 
 ## English quick start
 
@@ -35,7 +35,9 @@ Tüm işlemleri fareyle de yapabilirsin. **TR / EN** düğmesi başlık ekranın
 
 **Esc** veya üst çubuktaki duraklatma düğmesi taramayı ve damga sonrası beklemeyi durdurur. Bu menüden **Tam ekran** ile görünümü değiştirebilirsin. Bazı tarayıcılarda Esc önce tam ekrandan çıkar. Bu durumda menü için tekrar Esc kullan.
 
-Ses düğmesi telsiz parazitini, kâğıt hışırtısını, Geiger tıkırtısını, damgayı ve sonuç tonunu açar veya kapatır. Harici kayıt bulunmadığında sesler Web Audio ile üretilir. Dağıtımına izin verilen MP3 dosyalarını eklemek için [ses kılavuzuna](audio/README.md) bak. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
+Başlık ekranında, masada veya Esc menüsünde **Tab** ile ses düğmesine gel. **Enter** veya **Boşluk** ile sesi açınca kısa bir tık duyarsın. Düğmenin etiketi ve ekran okuyucu açık veya kapalı durumunu bildirir. Sesi kapattığında çalmakta olan sesler durur.
+
+Harici kayıt bulunmadığında telsiz, kâğıt, Geiger, damga ve sonuç sesleri Web Audio ile üretilir. Dağıtımına izin verilen MP3 dosyalarını eklemek için [ses kılavuzuna](audio/README.md) bak. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
 
 ## Başarımlar ve vardiya geçmişi
 
@@ -87,10 +89,10 @@ Aynı profilde ve adreste v0.2–v0.8 kayıtları `sinir-kontrolu-2048:shift-v5`
 
 ## Windows x64 sürümünü indirme
 
-1. [v1.0.1 sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.1) **Border-Control-2048-1.0.1-Windows-x64.zip** ve **SHA256SUMS.txt** dosyalarını indir.
+1. [v1.0.2 sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.2) **Border-Control-2048-1.0.2-Windows-x64.zip** ve **SHA256SUMS.txt** dosyalarını indir.
 2. [Dosya doğrulama ve SmartScreen adımlarını](steam_store/PUBLISH_STEPS.md) izle. Arşivde imzasız `Border Control 2048.exe` ve sürümün Git kimliğini taşıyan `RELEASE_MANIFEST.json` yer alır. Kurulum gerekmez.
 
-[Publish verified game](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) iş akışı sürüm etiketinde Windows ve fragman işlerini birlikte başlatır. İki iş de geçerse v1.0.1 için kalıcı indirmeleri yayımlar. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) ayrı çalıştırılırsa yalnızca test amaçlı geçici bir EXE arşivi üretir.
+[Publish verified game](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) iş akışı sürüm etiketinde Windows ve fragman işlerini birlikte başlatır. İki iş de geçerse v1.0.2 için kalıcı indirmeleri yayımlar. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) ayrı çalıştırılırsa yalnızca test amaçlı geçici bir EXE arşivi üretir.
 
 Electron paketi GitHub'ın Windows makinesinde oluşturulur. İş akışı önce EXE adını, sürümü ve gömülü simgeyi, ardından uygulamanın açılışını ve kayıt erişimini denetler. Oyuncunun bilgisayarında derleme araçlarına ihtiyaç yoktur. Taşınabilir uygulama açılırken geçici dizin kullanır. Windows kayıtları, önceki sürümle aynı `%APPDATA%\Sinir-Kontrolu-2048` profilinde tutulur. Tarayıcı kayıtları ayrıdır.
 
@@ -112,7 +114,7 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 ## Fragman ve SteamPipe
 
-[İngilizce oynanış fragmanını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.0.1/Border-Control-2048-1.0.1-1080p.mp4). Bu 54 saniyelik sesli kayıt oyun içinden alınmıştır. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
+[İngilizce oynanış fragmanını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.0.2/Border-Control-2048-1.0.2-1080p.mp4). Bu 54 saniyelik sesli kayıt oyun içinden alınmıştır. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
 
 [SteamPipe kılavuzunda](steam_store/steampipe/README.md) Windows paketini hazırlama, dosya listesini önizleme ve SteamCMD ile yükleme adımları yer alır. VDF dosyalarında uygulama ve depo kimlikleri yer tutucudur. GitHub Actions, Steam'e yükleme veya dal değişikliği yapmaz.
 
@@ -124,6 +126,8 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 | `style.css` | Metal ve kâğıt yüzeyler, ekran ölçeği, tarama ve damga animasyonları |
 | `game.js` | 30 başvuru ve portre, kurallar, seçimler, puanlama, ses, kayıt, yerel başarımlar, vardiya geçmişi ve kontroller |
 | `README.md` | Kullanım ve yayın rehberi |
+| [Destek](steam_store/SUPPORT_FAQ.md) | Kayıtlar, Windows uyarıları, erişilebilirlik ve hata bildirimleri için TR/EN yanıtlar |
+| `scripts/distribution-check.cjs` · `scripts/distribution-check.test.cjs` | Yerel bağlantı ve SteamPipe kontrolleri ile bozuk örnekler |
 | [Basın kiti](steam_store/PRESS_KIT.md) | İki dilde tanıtım metinleri, fragman, kapsüller ve on Full HD oyun görüntüsü |
 | `.nojekyll` | GitHub Pages için doğrudan statik yayın |
 | `.github/workflows/build-windows.yml` | Windows için taşınabilir uygulama derlemesi ve açılış testi |
@@ -153,6 +157,8 @@ node scripts/build-release-bundle.cjs --commit (git rev-parse HEAD) --out dist/R
 
 ## Hızlı doğrulama
 
+Dağıtım kontrolleri dört belgenin yerel bağlantılarını ve iki SteamPipe şablonunu çevrimdışı doğrular. Bu kontrolleri bozuk örneklerle sınamak için `node scripts/distribution-check.test.cjs` çalıştır. Test yalnız geçici klasördeki kopyaları değiştirir. GitHub Actions her iki komutu da paketlemeden önce çalıştırır.
+
 Yayın öncesinde proje kökünde Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Ek paket gerekmez. Araç dosyalara yazmadan zorunlu kaynakları, sürüm numaralarını, beş günlük akışın ekran öğelerini, oyundaki sekiz başarımın Türkçe ve İngilizce tanımlarla eşleşmesini, Steam görsellerinin ölçülerini, saydamlığı ve ses listesini denetler. GitHub Actions, etiketin de eşleşmesini bekler. Hata varsa komut 1 döndürür ve Windows paketlemesi başlamaz.
 
 Ses dosyaları değiştiyse `node audio/prepare.cjs` ile listeyi, ardından `node scripts/build-release-bundle.cjs` ile paket bilgilerini güncelle. Görsel hatasında ilgili üretim komutunu çalıştır. Ardından yayın denetimini tekrarla.
@@ -176,4 +182,4 @@ Her sabah bültende Enter’a bas. A onay, D ret anlamına gelir. İlk dört gü
 
 Hatasız oyunda 30 doğru ve 200 krediyle **Örnek Memur** olur, **Kusursuz Vardiya** başarımını açarsın. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
 
-v1.0.1, ilk kararlı sürümün kayıtlarıyla uyumludur. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.
+v1.0.2, ilk kararlı sürümün kayıtlarıyla uyumludur. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.

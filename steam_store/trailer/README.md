@@ -1,8 +1,8 @@
 # Border Control: 2048 · İngilizce oynanış fragmanı
 
-**v1.0.1** · 54 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
+**v1.0.2** · 54 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
 
-[MP4 dosyasını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.0.1/Border-Control-2048-1.0.1-1080p.mp4). İndirdiğin dosyayı [sürümdeki](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.1) SHA256SUMS.txt ile karşılaştırabilirsin. [Yayın iş akışındaki](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) geçici arşivin adı **Border-Control-2048-Trailer-1080p**. MP4 tarayıcı oyununa veya Windows uygulamasına eklenmez.
+[MP4 dosyasını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.0.2/Border-Control-2048-1.0.2-1080p.mp4). İndirdiğin dosyayı [sürümdeki](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.2) SHA256SUMS.txt ile karşılaştırabilirsin. [Yayın iş akışındaki](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) geçici arşivin adı **Border-Control-2048-Trailer-1080p**. MP4 tarayıcı oyununa veya Windows uygulamasına eklenmez.
 
 ## Yeniden kaydetme
 
@@ -10,7 +10,7 @@
 
 **Yerelde.** Yalnızca fragman üretimi için Node.js 24, kurulu Google Chrome, Playwright Core ve `libx264` ile AAC destekli FFmpeg gerekir. FFmpeg sistem yolunda yoksa `FFMPEG_PATH` ile çalıştırılabilir dosyayı belirt. Oyunu çalıştırmak için bunlar gerekmez.
 
-PowerShell'de temiz v1.0.1 kaynak klasöründen aşağıdaki komutları çalıştır. İlk komut, buluttaki kayıt iş akışıyla aynı yayın denetimini yapar. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
+PowerShell'de temiz v1.0.2 kaynak klasöründen aşağıdaki komutları çalıştır. İlk komut, buluttaki kayıt iş akışıyla aynı yayın denetimini yapar. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
 
 ```powershell
 node scripts/release-check.cjs
@@ -45,7 +45,7 @@ Betik beş gün boyunca 30 başvurunun tamamını fare ve klavyeyle oynar. Her v
 
 Başarım kazanıldığında karar düğmelerinin üstündeki şeritte üç saniyelik bir bildirim belirir. Kayıt betiği bildirim görünürken her kareyi ayrı yakalar. Kurguda kesilen bir sahnedeki bildirimin yalnızca bir bölümü görünebilir.
 
-Fragman oyunun Web Audio örneklerini zamanlarıyla toplar. Harici müzik kullanılmaz. Bu sürüm, lisanslı kayıtların yanlışlıkla fragmana eklenmesini önlemek için dolu bir `audio/manifest.js` ile çalışmayı durdurur. Orijinal sesler için v1.0.1 etiketinin temiz bir kopyasını kullan.
+Fragman oyunun Web Audio örneklerini zamanlarıyla toplar. Harici müzik kullanılmaz. Bu sürüm, lisanslı kayıtların yanlışlıkla fragmana eklenmesini önlemek için dolu bir `audio/manifest.js` ile çalışmayı durdurur. Orijinal sesler için v1.0.2 etiketinin temiz bir kopyasını kullan.
 
 ## Teslim kontrolü
 
