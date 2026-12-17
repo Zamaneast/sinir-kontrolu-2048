@@ -1,14 +1,14 @@
 # Sınır Kontrolü: 2048 · Yayın kontrol listesi
 
-**v0.9.0 RC1 · Windows x64**
+**v1.0.0 Gold Master · Windows x64**
 
-Bu sürüm ilk yayın adayıdır. Steam mağaza yayını henüz yapılmadı. Her kutuyu ilgili testi veya işlemi tamamladığında işaretle.
+Bu, oyunun ilk kararlı sürümüdür. Steam mağaza yayını henüz yapılmadı. Her kutuyu ilgili testi veya işlemi tamamladığında işaretle.
 
 Kaynak klasöründe Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Denetimin çıkış kodu 0 olmalı. Windows iş akışı da bu kontrolü paketlemeden önce yapar.
 
 ## 1. Düşük donanımlı Windows 10 ve 11 x64 cihazlarında beş kontrol
 
-- [ ] **Dosyayı doğrula.** [GitHub Actions](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) içindeki başarılı sürümden `Border-Control-2048-0.9.0-Windows-x64.zip` arşivini indir ve çıkar. PowerShell'de `Get-FileHash -Algorithm SHA256 -LiteralPath '.\Border Control 2048.exe'` sonucunu aynı çalışmanın **Smoke test** adımındaki EXE özetiyle karşılaştır. Eşleşmezse dur.
+- [ ] **Dosyayı doğrula.** [GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.0) `Border-Control-2048-1.0.0-Windows-x64.zip` ve `SHA256SUMS.txt` dosyalarını indir. PowerShell’de `Get-FileHash` ile önce arşivi, sonra çıkarılan EXE’yi ve manifesti listedeki SHA-256 değerleriyle karşılaştır. Eşleşmezse dur.
 - [ ] **İlk açılışı dene.** Paket imzasız. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) uyarısı çıkarsa metni ve sürümü kaydet. Uyarıyı atlama veya korumayı kapatma. Engellenen cihazda testi durdur ve imzalı paketle yeniden dene.
 - [ ] **Performansı ölç.** İşletim sistemi, işlemci, grafik birimi ve RAM'i kaydet. 1280 × 720 ve 1920 × 1080'de soğuk açılış süresini, en yüksek bellek ve disk kullanımını ölç. [Gereksinim tahminlerini](STEAM_LISTING.md) gerçek sonuçlarla güncelle.
 - [ ] **Bir vardiyayı tamamla.** Beş günde 30 başvuruyu incele. Her sabah telsiz bültenini Enter ile veya tek tıkla geç. Kısa paraziti, taramayı, iki damgayı ve günlük 20 kredi giderini doğrula. [Hatasız karar dizileriyle](../README.md#hızlı-doğrulama) 40, 80, 120, 160 ve 200 kredi ile Örnek Memur rütbesini bekle. Türkçe ve İngilizce ipuçlarını, sesi, Esc ve tam ekranı dene. Dördüncü gün ışık 1,3 saniye hafifçe dalgalanmalı. Azaltılmış harekette yalnız sabit ton değişimini görmelisin.
@@ -18,15 +18,15 @@ Kaynak klasöründe Node.js 24 ile `node scripts/release-check.cjs` çalıştır
 
 - [ ] **Paneli dene.** Başlık ve Esc menülerinden **Başarımlar (X/8)** panelini aç. [Sekiz tanımı](ACHIEVEMENTS.json) iki dilde karşılaştır. Enter ve Boşluk ile düğmeleri etkinleştir. Bildirimler sağ üstte sırayla üçer saniye görünmeli. Hareketi azaltma ayarını da dene.
 - [ ] **Arşivi doğrula.** Altı vardiya bitir. **Son 5 Vardiya** sekmesinde yalnızca son beş kaydın tarih, gün, kasa, doğru ve yanlış sayıları, rüşvet durumu ve rütbesini kontrol et. Normal sıfırlama ve uygulamayı yeniden açma arşivi korumalı.
-- [ ] **Kayıt aktarımını ve silmeyi sına.** Ayrı bir test profilinde v0.2–v0.8 kayıtlarının `shift-v5` biçimine aktarımını dene. Eski kayıtta tarama kanıtı yoksa **Geiger Gözcüsü** açılmamalı. Yeni oyunda yüksek dozu ölçüp reddederek başarımı doğrula. Panelde **Tüm Verileri ve Başarımları Sil** seçeneğinden önce vazgeç, ardından yeniden açıp onayla. Yalnız dil ve ses tercihleri kalmalı.
+- [ ] **Kayıt aktarımını ve silmeyi sına.** Ayrı bir test profilinde v0.2–v0.9 kayıtlarının `shift-v5` biçimine aktarımını dene. Eski kayıtta tarama kanıtı yoksa **Geiger Gözcüsü** açılmamalı. Yeni oyunda yüksek dozu ölçüp reddederek başarımı doğrula. Panelde **Tüm Verileri ve Başarımları Sil** seçeneğinden önce vazgeç, ardından yeniden açıp onayla. Yalnız dil ve ses tercihleri kalmalı.
 
 **Ek senaryolar** · İnsani istisnayı onaylayınca 15 kredi ceza alıp ertesi sabah olumlu haber aldığını doğrula. Rüşveti kabul edince kasa 10 kredi artmalı, yanlış sayısı yükselmeli ve disiplin notu düşmeli. Vardiya notunu kontrol et. 30 kararda üç yanlış ve rüşvet yoksa Örnek Memur, rüşvet varsa Şüpheli Nöbetçi, dört yanlışta Sınır İhlali bekle.
 
-## 2. Beş gerçek ses kaydını ekle ve yeniden paketle
+## 2. İsteğe bağlı ses kayıtları
 
 - [ ] Ticari kullanıma ve dağıtıma izin veren kayıtların kaynağını, lisansını ve gerekli atıfları sakla. MP3 ve gömülü veriyi açık depoda paylaşma hakkını ayrıca doğrula.
 - [ ] [Ses kılavuzuna](../audio/README.md) göre `audio/` klasörüne `paper.mp3`, `stamp_approve.mp3`, `stamp_reject.mp3`, `geiger_tick.mp3` ve `alarm_soft.mp3` ekle. Her kayıt en fazla 256 KiB ve 4 saniye olsun.
-- [ ] Proje kökünde `node audio/prepare.cjs` çalıştır. **5 / 5** sonucunu kontrol et. Beş efekti de dinle. Güncel `audio/manifest.js` ile web paketini yenile. Windows iş akışı MP3’leri yeniden okuduğu için derlemede beş dosyanın da bulunduğunu doğrula. Yeni EXE ile ilk bölümdeki testleri tekrarla.
+- [ ] Proje kökünde `node audio/prepare.cjs` çalıştır. **5 / 5** sonucunu kontrol et. `node scripts/build-release-bundle.cjs` ve `node scripts/release-check.cjs` çalıştır. Beş efekti de dinle. Güncel `audio/manifest.js` ile web paketini yenile. Windows iş akışı MP3’leri yeniden okuduğu için derlemede beş dosyanın da bulunduğunu doğrula. Yeni EXE ile ilk bölümdeki testleri tekrarla.
 
 ## 3. Steamworks hesabını ve uygulamayı hazırla
 
@@ -48,7 +48,7 @@ Kaynak klasöründe Node.js 24 ile `node scripts/release-check.cjs` çalıştır
 - [x] Uygulama simgesi [184 × 184 JPG](capsules/client_icon_184x184.jpg) ve ek kısayol simgesi [128 × 128 PNG](capsules/shortcut_icon_128x128.png) hazır.
 - [ ] [Steamworks simge alanlarında](https://partner.steamgames.com/doc/store/assets/community) uygulama için 184 × 184 JPG, kısayol için [256 × 256 PNG](../desktop/icon.png) kullan. Kütüphane başlığını 920 × 430 boyutunda önizle.
 - [ ] [Kayıt rehberine](trailer/README.md) göre 54 saniyelik İngilizce MP4 dosyasını indir. Telsiz parazitini, iki damgayı, düşük ve yüksek doz seslerini, ışık dalgalanmasını ve finali kontrol et. Fragmanın sonunda 27 doğru, 3 yanlış, 150 kredi ve **Under Watch** görünmeli.
-- [ ] [En az beş gerçek oyun görüntüsü](https://partner.steamgames.com/doc/store/assets/standard) yükle. 1920 × 1080 boyutundaki altı sahneyi son sürümle karşılaştır ve Türkçe ile İngilizce karşılıklarını eşleştir. [Oynanış fragmanını](https://partner.steamgames.com/doc/store/trailer) yükle, **Gameplay** olarak işaretle ve işlenince mağazada görünür olduğunu doğrula.
+- [ ] [En az beş gerçek oyun görüntüsü](https://partner.steamgames.com/doc/store/assets/standard) yükle. 1920 × 1080 boyutundaki oynanış sahnelerini son sürümle karşılaştır ve Türkçe ile İngilizce karşılıklarını eşleştir. [Oynanış fragmanını](https://partner.steamgames.com/doc/store/trailer) yükle, **Gameplay** olarak işaretle ve işlenince mağazada görünür olduğunu doğrula.
 - [ ] [İnceleme ve lisans notlarını](COMPLIANCE_NOTES.md) son yapıyla karşılaştır. [İçerik anketinde](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) genel içerik, yetişkin içeriği ve üretken yapay zekâ bölümlerini eksiksiz yanıtla.
 - [ ] **Store Presence** listesini tamamlayıp mağaza sayfasını incelemeye gönder. Onaydan sonra [Yakında sayfasını](https://partner.steamgames.com/doc/store/coming_soon) çıkıştan önce en az **iki hafta** herkese açık tut.
 

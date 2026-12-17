@@ -2,7 +2,7 @@
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v0.9.0 RC1** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+**v1.0.0 Gold Master** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
 
 ## English quick start
 
@@ -83,15 +83,14 @@ Beşinci günü borçsuz bitirirsen 30 dosyadaki doğru ve yanlış sayıların�
 
 Önce iflas, ardından ceza eşiği kontrol edilir. Dördüncü yanlışta ceza 60 krediye ulaşır ve sonuç **Sınır İhlali** olur. Rüşvet alındığında en iyi sonuç **Şüpheli Nöbetçi** olur.
 
-Aynı profilde ve adreste v0.2–v0.8 kayıtları `sinir-kontrolu-2048:shift-v5` biçimine aktarılır. Yalnızca eski kayıttan doğrulanabilen başarımlar açılır. Tarama yapıldığına dair kayıt yoksa **Geiger Gözcüsü** verilmez. Üçüncü günü borçsuz tamamlayan eski bir kayıttan dördüncü güne geçebilirsin. Önceki kayıtta bulunmayan seçimler boş bırakılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
+Aynı profilde ve adreste v0.2–v0.8 kayıtları `sinir-kontrolu-2048:shift-v5` biçimine aktarılır. v0.9 bu biçimi zaten kullanır. Yalnızca eski kayıttan doğrulanabilen başarımlar açılır. Tarama yapıldığına dair kayıt yoksa **Geiger Gözcüsü** verilmez. Üçüncü günü borçsuz tamamlayan eski bir kayıttan dördüncü güne geçebilirsin. Önceki kayıtta bulunmayan seçimler boş bırakılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
 
 ## Windows x64 sürümünü indirme
 
-1. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) sayfasını GitHub oturumun açıkken ziyaret et.
-2. Yeşil işaretli v0.9.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.9.0-Windows-x64** bağlantısına tıkla.
-3. ZIP'i çıkar. Uygulama imzasızdır. [Dosya doğrulama ve SmartScreen adımlarını](steam_store/LAUNCH_CHECKLIST.md) izle. `Border Control 2048.exe` kurulum gerektirmez.
+1. [v1.0.0 sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.0) **Border-Control-2048-1.0.0-Windows-x64.zip** ve **SHA256SUMS.txt** dosyalarını indir.
+2. [Dosya doğrulama ve SmartScreen adımlarını](steam_store/PUBLISH_STEPS.md) izle. Arşivde imzasız `Border Control 2048.exe` ve sürümün Git kimliğini taşıyan `RELEASE_MANIFEST.json` yer alır. Kurulum gerekmez.
 
-Yeni derleme başlatmak için depoya yazma yetkisiyle aynı iş akışında **Run workflow → main → Run workflow** seç. `v` ile başlayan bir Git etiketi gönderildiğinde de derleme otomatik başlar. Süresi dolmuş bir indirme için yeni bir çalışma gerekir.
+[Publish verified game](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) iş akışı sürüm etiketinde Windows ve fragman işlerini birlikte başlatır. İki iş de geçerse v1.0.0 için kalıcı indirmeleri yayımlar. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) ayrı çalıştırılırsa yalnızca test amaçlı geçici bir EXE arşivi üretir.
 
 Electron paketi GitHub'ın Windows makinesinde oluşturulur. İş akışı önce EXE adını, sürümü ve gömülü simgeyi, ardından uygulamanın açılışını ve kayıt erişimini denetler. Oyuncunun bilgisayarında derleme araçlarına ihtiyaç yoktur. Taşınabilir uygulama açılırken geçici dizin kullanır. Windows kayıtları, önceki sürümle aynı `%APPDATA%\Sinir-Kontrolu-2048` profilinde tutulur. Tarayıcı kayıtları ayrıdır.
 
@@ -113,7 +112,7 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 ## Fragman ve SteamPipe
 
-[Record gameplay trailer](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml) bölümünde v0.9.0 kaydını aç. **Artifacts** altındaki **Border-Control-2048-Trailer-1080p** arşivinde İngilizce oynanışın 54 saniyelik, sesli MP4 kaydı bulunur. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
+[İngilizce oynanış fragmanını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.0.0/Border-Control-2048-1.0.0-1080p.mp4). Bu 54 saniyelik sesli kayıt oyun içinden alınmıştır. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
 
 [SteamPipe kılavuzunda](steam_store/steampipe/README.md) Windows paketini hazırlama, dosya listesini önizleme ve SteamCMD ile yükleme adımları yer alır. VDF dosyalarında uygulama ve depo kimlikleri yer tutucudur. GitHub Actions, Steam'e yükleme veya dal değişikliği yapmaz.
 
@@ -141,11 +140,21 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 İlk beş dosyayı deponun kökünde tut. Alt klasörleri koru. Tarayıcıda oyunu açarken `audio/manifest.js` dosyası da bulunmalı. GitHub'da **Settings → Pages → Build and deployment** bölümünden **Deploy from a branch**, **main** ve **/(root)** seçimlerini kaydet. Mevcut depoda yayın bu konumdan yapılır. Değişiklikler `main` dalına gönderildiğinde Pages dağıtımı otomatik çalışır.
 
+## Sürüm paketi
+
+[Sürüm geçmişi](CHANGELOG.md) · [Yayın adımları](steam_store/PUBLISH_STEPS.md) · [Dosya listesi](steam_store/RELEASE_MANIFEST.json)
+
+Proje kökünde `node scripts/build-release-bundle.cjs` komutuyla görselleri, başarım kimliklerini, sesleri ve Windows sürümünü içeren JSON dosyasını yeniden üret. Depodaki kopya Git etiketini gösterir. İndirilen kopya ayrıca bu etiketin işaret ettiği commit kimliğini içerir. Aynı dosyayı etiketlenmiş, temiz bir Git kopyasında PowerShell ile üretmek için aşağıdaki komutu kullan.
+
+```powershell
+node scripts/build-release-bundle.cjs --commit (git rev-parse HEAD) --out dist/RELEASE_MANIFEST.json
+```
+
 ## Hızlı doğrulama
 
 Yayın öncesinde proje kökünde Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Ek paket gerekmez. Araç dosyalara yazmadan zorunlu kaynakları, sürüm numaralarını, beş günlük akışın ekran öğelerini, oyundaki sekiz başarımın Türkçe ve İngilizce tanımlarla eşleşmesini, Steam görsellerinin ölçülerini, saydamlığı ve ses listesini denetler. GitHub Actions, etiketin de eşleşmesini bekler. Hata varsa komut 1 döndürür ve Windows paketlemesi başlamaz.
 
-Ses dosyaları değiştiyse `node audio/prepare.cjs` ile listeyi güncelle. Görsel hatasında ilgili üretim komutunu çalıştır. Ardından yayın denetimini tekrarla.
+Ses dosyaları değiştiyse `node audio/prepare.cjs` ile listeyi, ardından `node scripts/build-release-bundle.cjs` ile paket bilgilerini güncelle. Görsel hatasında ilgili üretim komutunu çalıştır. Ardından yayın denetimini tekrarla.
 
 <details>
 <summary>Test için doğru karar dizileri ve beklenen sonuçlar</summary>
@@ -166,4 +175,4 @@ Her sabah bültende Enter’a bas. A onay, D ret anlamına gelir. İlk dört gü
 
 Hatasız oyunda 30 doğru ve 200 krediyle **Örnek Memur** olur, **Kusursuz Vardiya** başarımını açarsın. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
 
-v0.9.0 RC1, beş günlük tarayıcı ve Windows sürümünün ilk yayın adayıdır. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.
+v1.0.0 Gold Master, beş günlük tarayıcı ve Windows sürümünün ilk kararlı sürümüdür. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.

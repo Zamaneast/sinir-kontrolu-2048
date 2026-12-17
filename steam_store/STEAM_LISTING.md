@@ -62,7 +62,7 @@ In this 2D single-player sim, everything you need fits on one screen. Play with 
 
 ---
 
-## Ekip içi hazırlık notları · v0.9.0 RC1
+## Ekip içi hazırlık notları · v1.0.0 Gold Master
 
 Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir. Yüklemeleri ve Windows testlerini [yayın kontrol listesinden](LAUNCH_CHECKLIST.md) takip edin.
 

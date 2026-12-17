@@ -1,6 +1,6 @@
 # Border Control: 2048 · Steamworks inceleme notları
 
-**v0.9.0 RC1 · Gönderim öncesi taslak.** [Steamworks içerik anketini](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) doldururken yanıtları gönderilecek Windows paketi, mağaza sayfası ve fragmanla karşılaştır. Genel içerik ve yetişkin içeriği bölümlerinde tüm dosyaları değerlendir. Oyunda kıyamet sonrası bir sığınak, radyasyon riski, geçiş reddi, kıtlık, rüşvet, insani istisnalar ve iflas temaları var. Dördüncü gün kontrol masasındaki ışık 1,3 saniye hafifçe dalgalanır. Hareketi azaltma tercihinde yalnızca sabit bir ton değişimi görülür.
+**v1.0.0 Gold Master · Gönderim öncesi taslak.** [Steamworks içerik anketini](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) doldururken yanıtları gönderilecek Windows paketi, mağaza sayfası ve fragmanla karşılaştır. Genel içerik ve yetişkin içeriği bölümlerinde tüm dosyaları değerlendir. Oyunda kıyamet sonrası bir sığınak, radyasyon riski, geçiş reddi, kıtlık, rüşvet, insani istisnalar ve iflas temaları var. Dördüncü gün kontrol masasındaki ışık 1,3 saniye hafifçe dalgalanır. Hareketi azaltma tercihinde yalnızca sabit bir ton değişimi görülür.
 
 ## Kayıt ve başarım kapsamı
 

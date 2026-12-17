@@ -3,7 +3,8 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { checkPng, checkJpeg } = require("./check-image.cjs");
+const { checkPng } = require("./check-image.cjs");
+const { version: releaseVersion, manifestFile, awardIds, buildManifest } = require("./build-release-bundle.cjs");
 
 const root = path.resolve(__dirname, "..");
 const workflow = ".github/workflows/build-windows.yml";
@@ -11,23 +12,20 @@ const trailerWorkflow = ".github/workflows/record-trailer.yml";
 const trailerGuide = "steam_store/trailer/README.md";
 const checklist = "steam_store/LAUNCH_CHECKLIST.md";
 const achievements = "steam_store/ACHIEVEMENTS.json";
-const awardIds = [
-  "FIRST_SHIFT", "CLEAN_HANDS", "BRIBE_TAKER", "MERCIFUL_GUARD",
-  "RADIATION_HAWK", "PERFECT_RUN", "SURVIVOR_FIVE", "BANKRUPT_SHIFT"
-];
-const images = [
-  "header_capsule_920x430.png", "small_capsule_462x174.png",
-  "main_capsule_1232x706.png", "library_capsule_600x900.png",
-  "vertical_capsule_748x896.png", "library_hero_3840x1240.png",
-  "library_logo_1280x720.png", "page_background_1438x810.png",
-  "client_icon_184x184.jpg", "shortcut_icon_128x128.png"
+const changelog = "CHANGELOG.md";
+const publishSteps = "steam_store/PUBLISH_STEPS.md";
+const publisher = ".github/workflows/publish-release.yml";
+const releaseNotes = ".github/release-notes.md";
+const versionedDocs = [
+  "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md",
+  "steam_store/steampipe/README.md", "steam_store/steampipe/app_build.vdf", releaseNotes
 ];
 const required = [
   "index.html", "style.css", "game.js", "README.md", workflow, checklist,
+  changelog, publishSteps, manifestFile, "scripts/build-release-bundle.cjs",
   trailerWorkflow, trailerGuide, "steam_store/record_trailer.cjs",
   "audio/manifest.js", "audio/prepare.cjs", "desktop/icon.ico", "desktop/icon.svg",
-  "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md", achievements,
-  "steam_store/steampipe/app_build.vdf", "steam_store/steampipe/depot_build_win64.vdf"
+  ...versionedDocs, publisher, achievements, "steam_store/steampipe/depot_build_win64.vdf"
 ];
 
 function read(file) {
@@ -41,7 +39,7 @@ const text = file => read(file).toString("utf8").replaceAll("\r\n", "\n");
 function checkVersion() {
   const html = text("index.html");
   const version = html.match(/<small class="build">v(\d+\.\d+\.\d+)<\/small>/)?.[1];
-  assert(version, "index.html içinde sürüm yok");
+  assert.equal(version, releaseVersion, "index.html sürümü v" + releaseVersion + " olmalı");
   const tag = "v" + version;
   const artifact = "Border-Control-2048-" + version + "-Windows-x64";
   const { GITHUB_REF_TYPE, GITHUB_REF_NAME, GITHUB_REF } = process.env;
@@ -50,6 +48,23 @@ function checkVersion() {
   for (const url of ["style.css", "audio/manifest.js", "game.js"]) {
     assert(html.includes('"' + url + '?v=' + version + '"'), "index.html içinde " + url + " sürümü " + version + " olmalı");
   }
+  // CHANGELOG can include previous releases below the current entry.
+  for (const file of [changelog, publishSteps]) {
+    const firstVersion = text(file).match(/\bv?(\d+\.\d+\.\d+)\b/)?.[1];
+    assert.equal(firstVersion, version, file + " içinde ilk sürüm " + tag + " olmalı");
+  }
+  const history = text(changelog);
+  for (let minor = 1; minor <= 9; minor++) {
+    assert(history.includes("| v0." + minor + ".0 |"), "CHANGELOG.md eski sürüm özeti eksik");
+  }
+  for (const file of [...versionedDocs, publishSteps, "steam_store/record_trailer.cjs"]) {
+    const versions = text(file).match(/\bv\d+\.\d+\.\d+\b/g);
+    assert(versions?.every(v => v === tag), file + " sürümü " + tag + " olmalı");
+  }
+  const pipeline = text(publisher);
+  assert(pipeline.includes("refs/tags/" + tag + "'") && pipeline.includes("-n " + artifact + " ") &&
+    pipeline.includes("dist/" + artifact + ".zip") && pipeline.includes("dist/Border-Control-2048-" + version + "-1080p.mp4"),
+    "Yayın iş akışının etiketi veya paket adı hatalı");
   for (const file of ["README.md", checklist, trailerGuide]) {
     const doc = text(file);
     const archive = file === trailerGuide ? "Border-Control-2048-Trailer-1080p" : artifact;
@@ -60,6 +75,7 @@ function checkVersion() {
   const win = text(workflow);
   const pattern = "^" + version.replaceAll(".", "\\.") + "(?:\\.\\d+)?$";
   for (const field of ['"version": "' + version + '"', 'app.getVersion() !== "' + version + '"',
+    '"productName": "Border Control 2048"', '--win portable --x64', "path: desktop/dist/Border Control 2048.exe",
     "name: " + artifact, "ProductVersion -notmatch '" + pattern + "'", "FileVersion -notmatch '" + pattern + "'"]) {
     assert(win.includes(field), workflow + " sürüm alanı eksik veya hatalı — " + field);
   }
@@ -130,7 +146,26 @@ function checkManifest() {
   const { output, count } = generateManifest(message => { throw Error(message); });
   assert(text("audio/manifest.js") === output,
     "audio/manifest.js kaynaklarla eşleşmiyor. MP3 dosyalarını kontrol et ve node audio/prepare.cjs çalıştır.");
+  assert(text("game.js").includes("window.AudioContext"), "Web Audio yedeği eksik");
   return count;
+}
+
+function checkReleaseManifest() {
+  let data;
+  try {
+    data = JSON.parse(text(manifestFile));
+  } catch (error) {
+    throw Error(manifestFile + " geçerli JSON olmalı — " + error.message);
+  }
+  const commit = data?.git?.commit;
+  if (commit !== undefined && process.env.GITHUB_SHA) {
+    assert.equal(commit, process.env.GITHUB_SHA.toLowerCase(), "Dağıtım kimliği GITHUB_SHA ile eşleşmiyor");
+  }
+  // Rebuild in memory. This checks each source image, including alpha where
+  // required. The release gate never writes into the checkout.
+  const expected = buildManifest(commit);
+  assert.deepEqual(data, expected, manifestFile + " kaynaklarla eşleşmiyor. node scripts/build-release-bundle.cjs çalıştır.");
+  return expected;
 }
 
 function main() {
@@ -145,19 +180,12 @@ function main() {
   console.log("OK audio/manifest.js ·", sounds, "MP3 · Web Audio yedeği");
   checkPng(read("desktop/icon.png"), 256, 256, true);
   console.log("OK desktop/icon.png · 256×256");
-  for (const name of images) {
-    const [, w, h] = name.match(/_(\d+)x(\d+)\./);
-    const data = read("steam_store/capsules/" + name);
-    const alpha = name.startsWith("library_logo_") || name.startsWith("shortcut_icon_");
-    try {
-      if (name.endsWith(".jpg")) checkJpeg(data, +w, +h);
-      else checkPng(data, +w, +h, alpha);
-    } catch (error) {
-      throw Error(name + " — " + error.message);
-    }
-    console.log("OK", name, alpha ? "· saydamlık doğrulandı" : "");
+  const manifest = checkReleaseManifest();
+  for (const { file, width, height } of manifest.steamImages) {
+    console.log("OK", file, width + "×" + height);
   }
-  console.log(tag, "yayın denetimi tamamlandı ·", images.length, "Steam görseli");
+  console.log("OK", manifestFile, manifest.git.ref, manifest.git.commit ?? "");
+  console.log(tag, "yayın denetimi tamamlandı ·", manifest.steamImages.length, "Steam görseli");
 }
 
 try {

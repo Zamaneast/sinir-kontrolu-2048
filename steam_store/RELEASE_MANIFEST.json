@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "git": {
+    "ref": "refs/tags/v1.0.0"
+  },
+  "steamImages": [
+    {
+      "file": "steam_store/capsules/header_capsule_920x430.png",
+      "width": 920,
+      "height": 430
+    },
+    {
+      "file": "steam_store/capsules/small_capsule_462x174.png",
+      "width": 462,
+      "height": 174
+    },
+    {
+      "file": "steam_store/capsules/main_capsule_1232x706.png",
+      "width": 1232,
+      "height": 706
+    },
+    {
+      "file": "steam_store/capsules/library_capsule_600x900.png",
+      "width": 600,
+      "height": 900
+    },
+    {
+      "file": "steam_store/capsules/vertical_capsule_748x896.png",
+      "width": 748,
+      "height": 896
+    },
+    {
+      "file": "steam_store/capsules/library_hero_3840x1240.png",
+      "width": 3840,
+      "height": 1240
+    },
+    {
+      "file": "steam_store/capsules/library_logo_1280x720.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "steam_store/capsules/page_background_1438x810.png",
+      "width": 1438,
+      "height": 810
+    },
+    {
+      "file": "steam_store/capsules/client_icon_184x184.jpg",
+      "width": 184,
+      "height": 184
+    },
+    {
+      "file": "steam_store/capsules/shortcut_icon_128x128.png",
+      "width": 128,
+      "height": 128
+    }
+  ],
+  "achievements": [
+    "FIRST_SHIFT",
+    "CLEAN_HANDS",
+    "BRIBE_TAKER",
+    "MERCIFUL_GUARD",
+    "RADIATION_HAWK",
+    "PERFECT_RUN",
+    "SURVIVOR_FIVE",
+    "BANKRUPT_SHIFT"
+  ],
+  "audio": {
+    "webAudio": true,
+    "externalMp3": []
+  },
+  "windows": {
+    "productName": "Border Control 2048",
+    "architecture": "x64",
+    "file": "Border Control 2048.exe",
+    "version": "1.0.0"
+  }
+}
