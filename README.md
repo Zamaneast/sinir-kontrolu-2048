@@ -2,6 +2,8 @@
 
 Papers, Please tarzında, kıyamet sonrası bir sığınakta geçen tek ekranlı belge kontrol oyununun ilk oynanabilir prototipi. HTML, CSS ve düz JavaScript kullanır; harici kütüphane, npm paketi, build aracı, uzaktan font, görsel veya ağ bağlantısı gerektirmez. Portreler özgün, kod içinde üretilen SVG çizimleridir.
 
+Canlı oyun: [GitHub Pages](https://zamaneast.github.io/sinir-kontrolu-2048/) · Kaynak kod: [Zamaneast/sinir-kontrolu-2048](https://github.com/Zamaneast/sinir-kontrolu-2048).
+
 ## Yerel çalıştırma
 
 `index.html` dosyasını güncel bir masaüstü tarayıcısında açın. Kurulum gerekmiyor; `file://` üzerinden çalışır. Alternatif olarak Python yüklüyse bu klasörde `python -m http.server 8080 --bind 127.0.0.1` çalıştırıp `http://127.0.0.1:8080` adresini açın.
@@ -35,7 +37,7 @@ Masa 1280×720 olarak tasarlanmıştır ve pencereye bütünüyle sığacak şek
 3. **Deploy from a branch** seçin; dosyaların bulunduğu dalı (genellikle `main`) ve **/(root)** klasörünü seçip kaydedin.
 4. Pages dağıtımı tamamlandığında aynı sayfada verilen canlı adresi açın. Dosya yolları göreli olduğu için proje alt dizininde de çalışır.
 
-Bu teslim paketi GitHub hesabı, erişilebilir hedef depo veya Pages yetkilendirmesi içermez. Canlı adres ancak hedef depoda dağıtım tamamlandıktan sonra doğrulanabilir. Oyun herhangi bir sunucu koduna ihtiyaç duymaz.
+Bu proje `Zamaneast/sinir-kontrolu-2048` deposunda `main` dalının kökünden yayınlanır. Sonraki güncellemelerde beş dosyayı aynı konumda güncellemek yeterlidir; Pages dağıtımı otomatik tetiklenir. Oyun herhangi bir sunucu koduna ihtiyaç duymaz.
 
 ## Doğrulama ve kapsam
 
