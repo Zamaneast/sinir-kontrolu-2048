@@ -8,7 +8,7 @@ Sınır Kontrolü: 2048
 
 ### Kısa açıklama
 
-Kuzey Sığınağı’nda ilk nöbetin. Dışarısı −18 °C. Bu kısa belge kontrol simülasyonunda üç günde 18 kişi kapına gelecek. Evrakları incele, Geiger sayacıyla radyasyonu ölç ve kimin içeri gireceğine karar ver. Her akşam elektrik ve su parasını da sen ödeyeceksin.
+Kuzey Sığınağı’nda ilk nöbetin. Dışarısı −18 °C. Bu kısa belge kontrol simülasyonunda beş günde 30 kişi kapına gelecek. Evrakları incele, Geiger sayacıyla radyasyonu ölç ve kimin içeri gireceğine karar ver. Her akşam elektrik ve su parasını da sen ödeyeceksin.
 
 ### Bu oyun hakkında
 
@@ -21,9 +21,10 @@ Kuzey Sığınağı’nın 07 numaralı kapısında nöbettesin. Her gün altı 
 - **Her sabah kitapçığı aç.** İlk gün tarih, bölge kodu ve resmî mührü kontrol et. Ertesi sabah C-03’ten gelenlerin belgelerinde tıbbi onay da ara.
 - **Geiger sayacına kulak ver.** Tıkırtılar sıklaştıkça göstergeyi izle. İkinci günden itibaren 3,0 mSv ve üzeri ölçüm ret sebebi. Taramayı atlasan da sınır geçerli.
 - **Sıkıyönetimde ayrıntıları yakala.** Üçüncü gün başvuranın söylediği çıkış noktasıyla belgedeki bölge kodunu karşılaştır. Silinmiş ve şüpheli mühürlere dikkat et.
+- **Her sabah telsizi dinle.** Dün içeri aldığın birinin haberi gelebilir. Dördüncü gün erzak azalırken masaya para bırakan biri çıkarsa hangi damgayı kullanacaksın?
 - **Akşama 20 kredi ayır.** Her doğru kararla 10 kredi kazanır, her hatada 15 kredi kaybedersin. Elektrik ve su giderleri düşüldükten sonra kasa eksiye inerse nöbetin iflasla biter.
 
-Üç günü de tamamlarsan en uzun doğru karar serini, toplam cezanı ve kalan kredini görürsün. İsabet oranın ve cezaların üç rütbeden hangisini alacağını belirler.
+Beşinci gün son belgeyi damgaladığında en uzun doğru karar serini, toplam cezanı ve kalan kredini görürsün. Üç rütbeden hangisini alacağını isabet oranın, cezaların ve disiplin kaydın belirler.
 
 Tek oyunculu bu 2D simülasyonda bütün kontroller aynı masada. Fareyle veya klavyeyle oyna, tam ekrana geç, Esc ile duraklat ve oyun sırasında Türkçe ile İngilizce arasında geçiş yap. İlerlemen otomatik olarak cihazına kaydedilir.
 
@@ -35,7 +36,7 @@ Border Control: 2048
 
 ### Short description
 
-It’s −18°C outside. You have three days and 18 people to screen. In this short checkpoint sim, inspect permits, take Geiger readings and decide who gets through Gate 07. The rules change each morning. Every night, the power and water bills come due.
+It’s −18°C outside. You have five days and 30 people to screen. In this short checkpoint sim, inspect permits, take Geiger readings and decide who gets through Gate 07. The morning radio brings news of yesterday’s decisions. Every night, the power and water bills come due.
 
 ### About This Game
 
@@ -48,15 +49,16 @@ You’re on duty at Gate 07, the entrance to the northern shelter. Six people st
 - **Check the rulebook every morning.** Start with expiry dates, region codes and official seals. By the second morning, anyone arriving from C-03 also needs medical clearance.
 - **Listen to the Geiger counter.** Watch the display as the clicks pick up. From day two, a reading of 3.0 mSv or higher means you must turn the applicant away. You can stamp a permit without scanning, but the limit still applies.
 - **Spot conflicting accounts.** Martial law takes effect on day three. Compare each person’s stated point of departure with the region on their permit. Look out for suspicious or smudged seals.
+- **Tune in each morning.** You might hear what happened to someone you let through yesterday. On day four, rations are running low. Someone slides money across your desk. Which stamp do you reach for?
 - **Set aside 20 credits for tonight.** A correct call earns 10 credits. A mistake costs 15. If the power and water bills leave you in the red, your run ends in bankruptcy.
 
-Make it through all three days to see your longest streak of correct calls, total penalties and remaining credits. Your accuracy and penalties determine which of three ranks you earn.
+Make it through all five days to see your longest streak of correct calls, total penalties and remaining credits. Your accuracy, penalties and disciplinary record determine which of three ranks you earn.
 
 In this 2D single-player sim, everything you need fits on one screen. Play with a mouse or keyboard. Go fullscreen, pause with Esc or switch between English and Turkish mid-shift. Your progress saves automatically on your device.
 
 ---
 
-## Ekip içi hazırlık notları · v0.7.0
+## Ekip içi hazırlık notları · v0.8.0
 
 Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir. Yüklemeleri ve Windows testlerini [yayın kontrol listesinden](LAUNCH_CHECKLIST.md) takip edin.
 
@@ -77,7 +79,7 @@ Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. A
 | Boş alan / Available space | 1 GB | 2 GB |
 | Ekran / Display | 1280 × 720 | 1920 × 1080 |
 
-Dağıtılacak Windows paketinde soğuk açılışı, geçici dosyalar dahil en yüksek disk kullanımını ve üç günlük oynanış boyunca bellek kullanımını ölçün. İki çözünürlükte metinleri, taramayı, damga animasyonunu, tam ekranı, dil geçişini ve kayıttan devamı kontrol edin.
+Dağıtılacak Windows paketinde soğuk açılışı, geçici dosyalar dahil en yüksek disk kullanımını ve beş günlük oynanış boyunca bellek kullanımını ölçün. İki çözünürlükte metinleri, taramayı, damga animasyonunu, tam ekranı, dil geçişini ve kayıttan devamı kontrol edin.
 
 ### Görsel üretim planı
 
@@ -101,7 +103,7 @@ Dağıtılacak Windows paketinde soğuk açılışı, geçici dosyalar dahil en 
 
 [İsteğe bağlı mağaza arka planı](capsules/page_background_1438x810.png) 1438 × 810 boyutundadır. Etkinlik veya duyuru yayımlanırsa ayrıca gereken Event Cover (800 × 450) için o duyuruyla ilgili oyun sahnesini seçin.
 
-İngilizce [oynanış fragmanı](trailer/README.md) 39 saniyedir. İlk başvurudan üçüncü günün değerlendirmesine uzanır ve oyunun kendi seslerini kullanır.
+İngilizce [oynanış fragmanı](trailer/README.md) 54 saniyedir. İlk telsiz bülteninden beşinci günün değerlendirmesine uzanır. İnsani bir kararın ertesi günkü etkisini, rüşvet teklifini ve ışık dalgalanmasını oyunun kendi sesleriyle gösterir.
 
 ### Oynanış çekim listesi
 

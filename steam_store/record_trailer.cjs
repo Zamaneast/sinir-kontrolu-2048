@@ -11,7 +11,7 @@ const { chromium } = require("playwright-core");
 const ffmpeg = process.env.FFMPEG_PATH || "ffmpeg";
 const output = path.join(__dirname, "trailer", "gameplay_trailer_1080p.mp4");
 const game = pathToFileURL(path.resolve(__dirname, "../index.html")).href;
-const fps = 30, rate = 24000;
+const fps = 30, rate = 24000, seconds = 54;
 const ms = frame => Math.round(frame * 1000 / fps);
 
 function run(args) {
@@ -94,7 +94,7 @@ async function capture(tmp, browser) {
   let failed;
   encoder.stdin.on("error", e=>{ failed=e; });
   let frame=0, elapsed=0, position=[810,765], cases=0;
-  const audio=new Float32Array(45*rate);
+  const audio=new Float32Array(seconds*rate);
   let clipCount=0;
   const origin=await page.evaluate(()=>performance.now());
   let cutTime=0;
@@ -167,8 +167,12 @@ async function capture(tmp, browser) {
     await hold(48,wrong?17:10);
   }
 
-  // Play omitted cases using normal game keys. Discard their footage and audio.
-  // The last transition starts the next shot, including its paper sound.
+  // Keep the last transition (including the next paper sound) at the cut.
+  async function trim(start) {
+    cutTime+=ms(elapsed)-ms(start);
+    await page.evaluate(()=>{window.recorded=window.recorded.filter(e=>e.time>=performance.now());});
+  }
+  // Play omitted cases using the standard keyboard controls.
   async function cut(keys) {
     const start=elapsed;
     for(const key of keys) {
@@ -177,8 +181,30 @@ async function capture(tmp, browser) {
       await advance(48);
       cases++;
     }
-    cutTime+=ms(elapsed)-ms(start);
-    await page.evaluate(()=>{window.recorded=window.recorded.filter(e=>e.time>=performance.now());});
+    await trim(start);
+  }
+  async function bulletin(day) {
+    assert.equal(cases,(day-1)*6);
+    assert(await page.locator("#radio-bulletin").isVisible());
+    assert((await read("radio-text")).trim());
+    if (day===1) {
+      label("Day 1 / shift broadcast");
+      await hold(37,10);
+      await click("begin-shift",14);
+    } else {
+      if (day===4) {
+        label("Day 4 / broadcast after the exception");
+        await hold(60,10);
+      } else {
+        // Leave these broadcasts and their static outside the edit.
+        const start=elapsed;
+        await advance(36);
+        await trim(start);
+      }
+      await page.keyboard.press("Enter");
+    }
+    assert(await page.locator("#radio-bulletin").isHidden());
+    assert.equal(await read("day"),String(day).padStart(2,"0"));
   }
 
   try {
@@ -186,6 +212,7 @@ async function capture(tmp, browser) {
     await page.mouse.move(...position);
     await hold(36);
     await click("title-play",17);
+    await bulletin(1);
     assert.equal(await read("applicant-name"),"Mira Voss");
     label("Day 1 / first permit");
     await hold(26,10);
@@ -205,6 +232,7 @@ async function capture(tmp, browser) {
     assert(await page.locator("#day-report").isVisible());
     await hold(58);
     await page.keyboard.press("Enter");
+    await bulletin(2);
 
     label("Day 2 / radiation limit");
     await hold(22,10);
@@ -213,36 +241,58 @@ async function capture(tmp, browser) {
     await hold(18,10);
     await scan("2.9",17);
     await stamp("approve",12);
-    await cut("aaad");                       // Miss Sema's missing clearance
-    assert.equal(await read("report-wrong"),"1");
+    await cut("daad");                       // Sema has no clearance
+    assert.equal(await read("report-wrong"),"0");
     label("Curfew notice");
     await hold(45);
     await click("restart",14);
+    await bulletin(3);
 
     label("Day 3 / conflicting zones");
-    assert.equal(await read("day"),"03");
     await hold(21,10);
     await move("origin",13,.85,1);
     await hold(9);
     await move("doc-region",15,.92,1);
     await hold(13);
     await stamp("reject",17);
-    await cut("dadd");                       // Cut to the last applicant
-    assert.equal(await read("applicant-name"),"Selma Acar");
+    assert.equal(await read("applicant-name"),"İnci Soy");
+    label("Humanitarian exception");
     await hold(20,10);
+    await stamp("approve",18,true);
+    await cut("adda");
+    await page.keyboard.press("Enter");
+    await bulletin(4);
+    await cut("a");
+    label("Day 4 / bribe");
+    await hold(42,10);
+    await stamp("approve",18,true);
+    await cut("d");
+    label("Day 4 / power surge");
+    assert(await page.locator("#console.surge").isVisible());
+    await hold(47,47);
+    await stamp("approve",17);
+    await cut("da");
+    await page.keyboard.press("Enter");
+    await bulletin(5);
+    await cut("addad");
+    label("Day 5 / last applicant");
+    await hold(41,10);
     await stamp("approve",18);
-    assert.equal(cases,18);
+    assert.equal(cases,30);
+    assert(await page.locator("#final-screen").isVisible());
+    assert.match(await read("final-count"),/30\s*\/\s*30/);
     assert.equal(await read("rank"),"Under Watch");
-    assert.equal(await read("total-correct"),"16");
-    assert.equal(await read("total-wrong"),"2");
+    assert.equal(await read("total-correct"),"27");
+    assert.equal(await read("total-wrong"),"3");
+    assert.match(await read("total-credits"),/^150\b/);
     label("Under Watch");
     await hold(104,6);
     encoder.stdin.end();
     const [code] = await closed;
     assert.equal(code,0);
     assert.deepEqual(errors,[]);
-    assert.equal(frame,39*fps);
-    assert.equal(clipCount,17,"Expected seven papers, seven stamps and three scans");
+    assert.equal(frame,seconds*fps);
+    assert.equal(clipCount,25,"Expected ten papers, ten stamps, three scans and two broadcasts");
     const mix=audio.subarray(0,frame*rate/fps);
     const peak=mix.reduce((p,s)=>Math.max(p,Math.abs(s)),0);
     assert(peak>.05 && peak<1);

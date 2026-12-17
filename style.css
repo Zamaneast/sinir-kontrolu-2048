@@ -93,8 +93,8 @@ blockquote{font:italic 17.5px/1.27 Georgia,serif;color:#f2e2c4;margin-top:15px;p
 .doc-header small{letter-spacing:2.1px}
 .doc-header h2{font-size:28px;letter-spacing:.25px;line-height:1.12}
 .series{margin-left:auto;align-self:center;line-height:1.05;font:700 16px var(--type);border:1px solid;padding:2px 7px;color:#776448}
-.document dl{display:grid;grid-template-columns:44% 56%;grid-template-rows:80px 78px 85px}
-.document dl>div{border-bottom:1px solid #664e3570;padding:14px 0 9px}
+.document dl{display:grid;grid-template-columns:44% 56%;grid-template-rows:75px 71px 76px}
+.document dl>div{border-bottom:1px solid #664e3570;padding:11px 0 8px}
 .document dl>div:nth-child(4),#med-row{border-bottom:0}
 .name-row{grid-column:span 2}
 .document dt{font:700 12px var(--type);letter-spacing:1.15px;color:#65543d}
@@ -103,14 +103,16 @@ blockquote{font:italic 17.5px/1.27 Georgia,serif;color:#f2e2c4;margin-top:15px;p
 #doc-seal,#medical{display:inline-block;border:2px solid;padding:3px 8px;transform:rotate(-2deg);font-size:18px;letter-spacing:1px;color:#455542;mix-blend-mode:multiply}
 #medical{color:#455663;transform:rotate(1deg)}
 .watermark{position:absolute;width:182px;top:102px;right:47px;opacity:.055;z-index:-1}
-.ink-seal{position:absolute;right:28px;bottom:46px;width:82px;height:82px;border:4px double;border-radius:50%;color:#76412f;opacity:.45;display:grid;place-items:center;transform:rotate(17deg);mix-blend-mode:multiply}
-.ink-seal svg{width:46px;height:46px}
-.ink-seal::before{content:"";position:absolute;inset:4px;border-radius:50%;border:4px dotted}
-.document-footer{margin-top:auto;border-top:2px dashed #67583d82;padding:12px 0 4px;display:flex;align-items:center;justify-content:space-between;font:700 13px var(--type);letter-spacing:1px;color:#5d503d}
-.barcode{height:25px;width:135px;background:repeating-linear-gradient(90deg,#433b2e 0 1px,transparent 1px 4px,#433b2e 4px 6px,transparent 6px 7px,#433b2e 7px 11px,transparent 11px 13px,#433b2e 13px 14px,transparent 14px 16px,#433b2e 16px 19px,transparent 19px 21px)}
-#decision-stamp{position:absolute;top:174px;left:43px;width:328px;line-height:1;text-align:center;letter-spacing:2px;padding:10px 0 13px;border:7px double currentColor;transform:rotate(-13deg);font:900 37px/1.1 var(--bold);background:#edddbbdf;box-shadow:0 0 0 2px currentColor;animation:stamp .27s ease-out}
+.ink-seal{position:absolute;right:28px;top:100px;width:61px;height:61px;border:4px double;border-radius:50%;color:#76412f;opacity:.48;display:grid;place-items:center;transform:rotate(17deg);mix-blend-mode:multiply}
+.ink-seal svg{width:34px;height:34px}
+.ink-seal::before{content:"";position:absolute;inset:3px;border-radius:50%;border:3px dotted}
+/* Keep a clear decision field beside the serial number, including on medical permits. */
+.document-footer{margin-top:auto;border-top:2px dashed #67583d82;height:85px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;font:700 12px var(--type);color:#514634}
+.barcode{height:29px;width:103px;background:repeating-linear-gradient(90deg,#433b2e 0 1px,transparent 1px 4px,#433b2e 4px 6px,transparent 6px 7px,#433b2e 7px 11px,transparent 11px 13px,#433b2e 13px 14px,transparent 14px 16px,#433b2e 16px 19px,transparent 19px 21px)}
+#doc-number{word-spacing:-3px;white-space:nowrap}
+#decision-stamp{position:absolute;right:24px;bottom:33px;width:246px;text-align:center;letter-spacing:1.5px;padding:6px 0 8px;border:5px double currentColor;transform:rotate(-6.5deg);font:900 29px/1.1 var(--bold);opacity:.91;mix-blend-mode:multiply;box-shadow:0 0 0 1px currentColor;animation:stamp .27s ease-out}
 .approved{color:#205b3a}.rejected{color:#982c1b}
-@keyframes stamp{0%{opacity:0;transform:rotate(-16deg) scale(1.6)}28%{opacity:1;transform:rotate(-13deg) scale(.97)}52%{transform:rotate(-13deg) scale(1.025)}}
+@keyframes stamp{0%{opacity:0;scale:1.04}28%{opacity:1;scale:.93}52%{scale:1.015}}
 @keyframes enter{from{opacity:.3;translate:12px 22px}}
 @keyframes deliver{from{opacity:.3;translate:-9px 22px}}
 .slide-0{animation:enter .24s ease-out}.slide-1{animation:deliver .24s ease-out}
@@ -153,6 +155,14 @@ blockquote{font:italic 17.5px/1.27 Georgia,serif;color:#f2e2c4;margin-top:15px;p
 .readout{font:700 16px/1.1 var(--type)}
 .readout b{font:700 27px/1.1 var(--type);letter-spacing:1px}
 .display.danger{background:#391e15;color:#ff8c68}
+@media (max-width:1100px),(max-height:619px) {
+  .geiger{padding:6px;gap:8px}
+  .display{gap:12px;color:#c7eaa5}
+  .display.danger{color:#ffab86}
+  .display small{font-size:16px;line-height:1.15;letter-spacing:0}
+  .readout{font-size:18px;white-space:nowrap}
+  .readout b{font-size:31px;letter-spacing:0}
+}
 .level{width:9px;height:40px;position:relative;background:#ffffff17}
 .level::after,.level::before{position:absolute;content:"";bottom:0;width:100%;height:var(--reading);background:currentColor}
 .level::after{height:100%;background:repeating-linear-gradient(0deg,transparent 0 3px,#0d1814 3px 5px)}
@@ -295,7 +305,7 @@ html:lang(tr) .language span:first-child,html:lang(en) .language span:last-child
 .tally i{font-style:normal}
 .tally>span+span b{color:#863222}
 :lang(en) .doc-header h2{letter-spacing:1.1px}
-:lang(en) #rules.day-3 p{font-size:14px}
+:lang(en) #rules:is(.day-3,.day-4,.day-5) p{font-size:14px}
 :lang(en) .grade small{letter-spacing:1px}
 :lang(en) .book-footer{font-size:14px}
 :lang(en) .stamp-button{font-size:25px}
@@ -317,3 +327,40 @@ html:lang(tr) .language span:first-child,html:lang(en) .language span:last-child
 #pause-dialog .sheet-top{border-bottom-color:#715937}
 #pause-dialog .sheet-top small{letter-spacing:.8px}
 #title-screen,#console{user-select:none}
+
+/* The radio sits on top of the desk. Only the start key is active during a call. */
+#radio-bulletin{background:radial-gradient(ellipse at 50% 34%,#181c188c,#080d0deb)}
+.receiver{width:648px;border:2px solid #121614;border-radius:9px;padding:17px 20px 22px;
+  box-shadow:inset 0 2px #727566,inset 0 -5px #171c19,0 6px 0 #080b0a,0 27px 54px #060806b8}
+.receiver header,.receiver footer{position:relative;display:flex;align-items:center;gap:16px}
+.receiver header svg{height:37px;width:37px;color:var(--amber)}
+.receiver h2{font:900 23px var(--bold);letter-spacing:1.4px;text-transform:uppercase}
+.receiver .grille{flex:1}
+.receiver header b{font:700 15px var(--type);color:#f8d495;letter-spacing:1px}
+.receiver header b::before{content:"";display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:11px;
+  background:#ffb464;box-shadow:0 0 9px #ff9e38,0 0 0 3px #131815}
+.receiver-glass{position:relative;isolation:isolate;margin:17px 7px 21px;background:linear-gradient(105deg,#354638,#1c3026 69%,#1d2821);
+  border:3px solid #111411;border-radius:5px;padding:16px 25px 23px;color:#e5edcd;
+  box-shadow:inset 1px 3px 21px #081208bc,0 1px #717266}
+.receiver-glass::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(#080e0817 0 1px,transparent 1px 3px)}
+.band{display:flex;justify-content:space-between;position:relative;color:#c4c99e;font:700 13px var(--type);padding-bottom:18px;border-bottom:1px solid #929b70;
+  background:repeating-linear-gradient(90deg,#b4c69e99 0 1px,transparent 1px 9px) left bottom / 100% 10px no-repeat}
+.band::after{content:"";position:absolute;left:42%;top:0;bottom:-4px;width:2px;background:#ffa04a;box-shadow:0 0 6px #ff964b}
+.air-date{display:flex;justify-content:space-between;font:700 16px var(--type);letter-spacing:1px;color:#ffcf87;margin:20px 0 10px}
+#radio-text{font:20px/1.42 var(--type);text-shadow:0 0 6px #b1ec9936;min-height:85px}
+#begin-shift{display:flex;align-items:center;gap:26px;padding:0 18px;height:50px;background:linear-gradient(115deg,#efbe77,#d39c58);
+  font:900 17px var(--bold);color:#211f16;letter-spacing:1.1px;box-shadow:inset 0 1px #fbd392,inset 0 -3px #925b2c,0 3px #0d100d,0 0 0 2px #151715}
+#feedback.offer{color:#ffd089;font-weight:600}
+#bribe-entry,#discipline{color:#822e1c;font-weight:700}
+#shift-note{font:15px/1.42 var(--type);border-left:3px solid var(--rust);background:#81663b17;padding:5px 10px;margin-top:9px}
+#discipline{display:block}
+.evaluation:has(#shift-note:not([hidden])){padding-block:26px 31px}
+.evaluation:has(#shift-note:not([hidden])) .final-heading{margin-top:16px}
+
+/* One low-intensity change of emergency lighting, with no flicker in reduced motion. */
+#console.surge::after{background:radial-gradient(ellipse at 54% 0%,#ff522938,transparent 64%),#19334217;
+  animation:brownout 1.3s ease-in-out both}
+@keyframes brownout{0%,100%{opacity:0}14%{opacity:.76}27%{opacity:.32}49%,68%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #console.surge::after{background:#b9593810}
+}

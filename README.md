@@ -2,11 +2,11 @@
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v0.7.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Üç nöbet boyunca 18 kişinin belgesini denetle. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
+**v0.8.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli.
 
 ## English quick start
 
-[Play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/) or extract the source ZIP and open `index.html`. Press **TR / EN** on the title screen to switch to English. Select **Start** to begin a three-day shift. Check every permit against the day's rules. Press **T** to scan, **A** or **←** to approve, **D** or **→** to reject. Press **Esc** to pause, change language or sound, toggle full screen or start over. Your language and progress are stored locally. A negative balance after the 20-credit daily expense ends the run.
+[Play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/) or extract the source ZIP and open `index.html`. Press **TR / EN** on the title screen to switch to English. Select **Start** for five days at Gate 07. Read each morning’s radio bulletin, then press **Enter** or click **Begin Shift**. Check six permits a day against the rulebook. Watch the hints below the desk. Your decisions can change the next bulletin, and a bribe can cost you the top rank. Press **T** to scan, **A** or **←** to approve, **D** or **→** to reject. Press **Esc** to pause, change language or sound, toggle full screen or start over. Your language and progress are stored locally. A negative balance after the 20-credit daily expense ends the run.
 
 ## Kurulum ve çalıştırma
 
@@ -14,14 +14,15 @@ ZIP paketini bir klasöre çıkar ve `index.html` dosyasını güncel bir masaü
 
 İstersen Python yüklü bir bilgisayarda proje klasöründen `python -m http.server 8080 --bind 127.0.0.1` komutuyla yerel sunucu başlatıp [yerel oyunu açabilirsin](http://127.0.0.1:8080/).
 
-Masa 1280×720 boyutunda tasarlandı. Ekran oranı değiştiğinde arayüz ortalanır ve bütünüyle pencereye sığar. Küçük ekranlarda yazılar da küçülür. Sisteminde hareketi azaltmayı seçersen kâğıt, damga ve sarsıntı animasyonları kapanır.
+Masa 1280×720 boyutunda tasarlandı. Ekran oranı değiştiğinde arayüz ortalanır ve bütünüyle pencereye sığar. Küçük ekranlarda yazılar da küçülür. Sisteminde hareketi azaltmayı seçersen kâğıt, damga ve sarsıntı animasyonları kapanır. Dördüncü gün 1,3 saniye süren hafif ışık dalgalanması da bu ayarda sabit bir ton değişimine dönüşür.
 
-Açılışta **Başla** ile nöbete gir. Kayıt varsa **Devam Et** seni sıradaki başvuruya veya rapora götürür. **Sıfırla** onay ister ve ses tercihini korur. Tab ve Shift+Tab ile düğmeler arasında dolaşabilirsin.
+Açılışta **Başla** ile ilk telsiz bültenini aç. Her vardiyanın başında kısa bir parazit duyarsın. Mesajı okuduktan sonra **Vardiyaya Başla** düğmesine bir kez tıkla veya Enter tuşuna bas. **Devam Et** kayıtlı bültene, sıradaki başvuruya veya rapora döner. **Sıfırla** onay ister ve ses tercihini korur. Tab ve Shift+Tab ile düğmeler arasında dolaşabilirsin.
 
 ## Masadaki kontroller
 
 | İşlem | Tuş |
 | --- | --- |
+| Bültenden masaya geç | Enter |
 | Radyasyon tara | T |
 | Onayla | A veya sol ok |
 | Reddet | D, sağ ok veya R |
@@ -33,47 +34,51 @@ Tüm işlemleri fareyle de yapabilirsin. **TR / EN** düğmesi başlık ekranın
 
 **Esc** veya üst çubuktaki duraklatma düğmesi taramayı ve damga sonrası beklemeyi durdurur. Bu menüden **Tam ekran** ile görünümü değiştirebilirsin. Bazı tarayıcılarda Esc önce tam ekrandan çıkar. Bu durumda menü için tekrar Esc kullan.
 
-Ses düğmesi kâğıt hışırtısını, Geiger tıkırtısını, damgayı ve sonuç tonunu açar veya kapatır. Harici kayıt bulunmadığında sesler Web Audio ile üretilir. Dağıtımına izin verilen MP3 dosyalarını eklemek için [ses kılavuzuna](audio/README.md) bak. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
+Ses düğmesi telsiz parazitini, kâğıt hışırtısını, Geiger tıkırtısını, damgayı ve sonuç tonunu açar veya kapatır. Harici kayıt bulunmadığında sesler Web Audio ile üretilir. Dağıtımına izin verilen MP3 dosyalarını eklemek için [ses kılavuzuna](audio/README.md) bak. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
 
-## Üç nöbet
+## Beş günlük vardiya
 
 | Gün | Yürürlükteki talimat |
 | --- | --- |
 | 17 Aralık 2048 | Belgenin süresi dolmamış olmalı. Yalnızca A-01, B-02 ve C-03 bölgelerini ve GEÇERLİ mührünü kabul et. |
 | 18 Aralık 2048 | Önceki kurallar sürer. 3.0 mSv ve üzerini reddet. C-03 için ayrıca tıbbi onay iste. |
 | 19 Aralık 2048 | Önceki kurallara ek olarak kişinin beyan ettiği çıkış noktasını belgedeki bölge koduyla karşılaştır. Uyuşmazlık, ŞÜPHELİ veya SİLİNMİŞ mühür ret nedenidir. |
+| 20 Aralık 2048 | Erzak azalıyor. Tarihi ve mührü tekrar kontrol et. Para teklifi giriş kurallarını değiştirmez. |
+| 21 Aralık 2048 | Son altı başvuruda tüm kurallar geçerli. Çıkış beyanını ve 3.0 mSv sınırını unutma. |
 
-Geçerlilik sınırı her sabah günün tarihine ilerler. O gün sona eren belge kabul edilir. Kitapçık yeni kuralları **YENİ** etiketiyle gösterir.
+Geçerlilik sınırı her sabah günün tarihine ilerler. O gün sona eren belge kabul edilir. Kitapçık yeni kuralları **YENİ** etiketiyle gösterir. Masanın altındaki satırda önce günlük ipucunu veya başvuruya özel uyarıyı, damgadan sonra kararının gerekçesini görürsün.
 
 Her başvuruda ölçüm gizlidir. **Radyasyon Tara** ile yaklaşık 0,68 saniyede sonucu alırsın. Yüksek dozda gösterge kırmızıya döner ve tıkırtı sıklaşır. Tarama yapmadan karar verebilirsin. İkinci günden itibaren dozu görmesen bile sınır uygulanır.
 
 ## Kasa, rapor ve kayıt
 
-- İlk gün kasa 0 krediyle açılır. Doğru kararda 10 kredi kazanır, yanlış kararda 15 kredi kaybedersin. Damga kararını, alt satır kararın gerekçesini gösterir. Sonraki başvuru 1,6 saniye sonra gelir.
+- İlk gün kasa 0 krediyle açılır. Doğru kararda 10 kredi kazanır, yanlış kararda 15 kredi kaybedersin. Damga verdiğin kararı gösterir. Sonraki başvuru 1,6 saniye sonra gelir.
+- İnsani gerekçeyle kural dışı bir geçişe izin verirsen 15 kredi ceza alırsın. Ertesi gün telsizden bu kararın sonucunu duyabilirsin.
+- Rüşveti kabul edersen 25 kredi alır, geçersiz belgeyi onayladığın için 15 kredi kaybedersin. Kasa net 10 kredi artar ama kararın yanlış sayılır ve disiplin notun düşer.
 - Altıncı kararın ardından elektrik ve su için 20 kredi kesilir. Gün sonu raporu devri, kazancı, kaybı, gideri, günlük değişimi ve kalan bakiyeyi ayrı gösterir.
-- Gider sonrası kasa 0 veya üstündeyse bakiye ertesi güne devreder. Negatifse vardiya iflasla biter. İflas veya üçüncü günün ardından **Yeni Vardiya Başlat** ilk güne döndürür.
-- Gün, başvuru sırası, karar sayıları, kasa, tamamlanmış tarama ve ses tercihi tarayıcının `localStorage` alanına yazılır. Yenileme sırasında son kararı tekrar veremezsin. Rapora dönersen gider ikinci kez kesilmez.
+- Gider sonrası kasa 0 veya üstündeyse bakiye ertesi güne devreder. Negatifse vardiya iflasla biter. İflas veya beşinci günün ardından **Yeni Vardiya Başlat** ilk güne döndürür.
+- Gün, başvuru sırası, karar sayıları, kasa, tamamlanmış tarama, bülten durumu, özel seçimler ve ses tercihi tarayıcının `localStorage` alanına yazılır. Yenileme sırasında son kararı tekrar veremezsin. Rapora dönersen gider ikinci kez kesilmez.
 - Duraklatma menüsünde **Yeni vardiya** seçeneğiyle ilerlemeyi sıfırlayabilirsin. Onay penceresinde **Sıfırla** ilk güne döner ve ses tercihini korur. **Vazgeç** önceki menüye döner.
 - Kayıt, kullanılan tarayıcı profiline ve adrese bağlıdır. Yerel dosya ve GitHub Pages kayıtları birbirinden ayrıdır. Depolama engellendiğinde oyun uyarı gösterir ve o oturumda çalışmaya devam eder. Sekmeyi yenilersen kayıt kaybolabilir.
 
 ## Sığınak değerlendirmesi
 
-Üçüncü gün borçsuz biterse toplam doğru ve yanlış sayılarını, en uzun kesintisiz doğru serini, cezanı ve kalan kredini görürsün. Gece değişimi seriyi bozmaz.
+Beşinci günü borçsuz bitirirsen 30 dosyadaki doğru ve yanlış sayılarını, en uzun kesintisiz doğru serini, cezanı ve kalan kredini görürsün. Gece değişimi seriyi bozmaz. İnsani istisna yaptıysan veya rüşvet aldıysan finalde bir **Vardiya notu** da görünür.
 
 | Değerlendirme | Koşul |
 | --- | --- |
-| Örnek Memur | En az %90 isabet |
-| Şüpheli Nöbetçi | %65 ile %90 arası isabet, %90 hariç |
+| Örnek Memur | Rüşvet almadan en az %90 isabet, yani 30 kararda en fazla 3 yanlış |
+| Şüpheli Nöbetçi | Ceza 60 kredinin altındayken rüşvet kaydı veya %65 ile %90 arası isabet (%90 hariç) |
 | Sınır İhlali | %65 altı isabet veya 60 kredi ve üzeri toplam ceza |
 
-Ceza eşiği yüzdeye göre önceliklidir. Dört yanlış 60 kredi cezaya denk gelir. Beş yanlışta üç günlük net bakiye zaten negatif olur. İflas, rütbe değerlendirmesinden önce gelir.
+Önce iflas, ardından ceza eşiği kontrol edilir. Dördüncü yanlışta ceza 60 krediye ulaşır ve sonuç **Sınır İhlali** olur. Rüşvet alındığında en iyi sonuç **Şüpheli Nöbetçi** olur.
 
-v0.3 kaydı aynı adreste doğrudan okunur. Bu kayıt yoksa v0.2 kaydı ilk açılışta aktarılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
+Aynı profilde ve adreste v0.2–v0.7 kayıtları `sinir-kontrolu-2048:shift-v4` biçimine aktarılır. Üçüncü günü borçsuz tamamlayan eski bir kayıttan dördüncü güne geçebilirsin. Önceki kayıtta bulunmayan seçimler boş bırakılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
 
 ## Windows x64 sürümünü indirme
 
 1. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) sayfasını GitHub oturumun açıkken ziyaret et.
-2. Yeşil işaretli v0.7.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.7.0-Windows-x64** bağlantısına tıkla.
+2. Yeşil işaretli v0.8.0 çalışmasını aç. **Artifacts** altında **Border-Control-2048-0.8.0-Windows-x64** bağlantısına tıkla.
 3. ZIP'i çıkar. Uygulama imzasızdır. [Dosya doğrulama ve SmartScreen adımlarını](steam_store/LAUNCH_CHECKLIST.md) izle. `Border Control 2048.exe` kurulum gerektirmez.
 
 Yeni derleme başlatmak için depoya yazma yetkisiyle aynı iş akışında **Run workflow → main → Run workflow** seç. `v` ile başlayan bir Git etiketi gönderildiğinde de derleme otomatik başlar. Süresi dolmuş bir indirme için yeni bir çalışma gerekir.
@@ -98,7 +103,7 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 ## Fragman ve SteamPipe
 
-[Record gameplay trailer](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml) bölümünde v0.7.0 kaydını aç. **Artifacts** altındaki **Border-Control-2048-Trailer-1080p** arşivinde İngilizce oynanışın 39 saniyelik, sesli MP4 kaydı bulunur. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
+[Record gameplay trailer](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/record-trailer.yml) bölümünde v0.8.0 kaydını aç. **Artifacts** altındaki **Border-Control-2048-Trailer-1080p** arşivinde İngilizce oynanışın 54 saniyelik, sesli MP4 kaydı bulunur. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
 
 [SteamPipe kılavuzunda](steam_store/steampipe/README.md) Windows paketini hazırlama, dosya listesini önizleme ve SteamCMD ile yükleme adımları yer alır. VDF dosyalarında uygulama ve depo kimlikleri yer tutucudur. GitHub Actions, Steam'e yükleme veya dal değişikliği yapmaz.
 
@@ -106,9 +111,9 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 | Dosya | İşlev |
 | --- | --- |
-| `index.html` | Başlık çizimi, kontrol masası, belge, kitapçık, rapor ve final |
+| `index.html` | Başlık çizimi, telsiz bülteni, kontrol masası, belge, kitapçık, rapor ve final |
 | `style.css` | Metal ve kâğıt yüzeyler, ekran ölçeği, tarama ve damga animasyonları |
-| `game.js` | 18 başvuru ve portre, kurallar, puanlama, ses, kayıt ve kontroller |
+| `game.js` | 30 başvuru ve portre, kurallar, seçimler, puanlama, ses, kayıt ve kontroller |
 | `README.md` | Kullanım ve yayın rehberi |
 | `.nojekyll` | GitHub Pages için doğrudan statik yayın |
 | `.github/workflows/build-windows.yml` | Windows için taşınabilir uygulama derlemesi ve açılış testi |
@@ -127,10 +132,27 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 ## Hızlı doğrulama
 
-Yayın öncesinde proje kökünde Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Ek paket gerekmez. Araç dosyalara yazmadan zorunlu kaynakları, sürüm numaralarını, Steam görsellerinin ölçülerini, saydamlığı ve ses listesini denetler. GitHub Actions, etiketin de eşleşmesini bekler. Hata varsa komut 1 döndürür ve Windows paketlemesi başlamaz.
+Yayın öncesinde proje kökünde Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Ek paket gerekmez. Araç dosyalara yazmadan zorunlu kaynakları, sürüm numaralarını, beş günlük akışın ekran öğelerini, Steam görsellerinin ölçülerini, saydamlığı ve ses listesini denetler. GitHub Actions, etiketin de eşleşmesini bekler. Hata varsa komut 1 döndürür ve Windows paketlemesi başlamaz.
 
 Ses dosyaları değiştiyse `node audio/prepare.cjs` ile listeyi güncelle. Görsel hatasında ilgili üretim komutunu çalıştır. Ardından yayın denetimini tekrarla.
 
-İlk günün doğru karar sırası onay, ret, onay, ret, ret, onay şeklindedir. Kusursuz oyunda raporlar sırasıyla 40, 80 ve 120 kredi gösterir. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
+<details>
+<summary>Test için doğru karar dizileri ve beklenen sonuçlar</summary>
 
-Bu sürüm üç günlük tarayıcı ve Windows prototipidir. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.
+Her sabah bültende Enter’a bas. A onay, D ret anlamına gelir. İlk dört günde rapor, beşinci günün sonunda değerlendirme açılır.
+
+| Gün | Karar sırası | Gider sonrası bakiye |
+| --- | --- | --- |
+| 1 | `adadda` | 40 |
+| 2 | `dadaad` | 80 |
+| 3 | `ddadda` | 120 |
+| 4 | `addada` | 160 |
+| 5 | `addada` | 200 |
+
+İkinci gün üçüncü sıradaki Sema’yı ve üçüncü gün ikinci sıradaki İnci’yi onaylarsan her bir karar 15 kredi cezaya yol açar. Ertesi sabah olumlu haber alırsın. Dördüncü gün ikinci başvuruda rüşveti kabul edersen net 10 kredi kazanırsın. Finalde yanlış karar, disiplin kaydı ve vardiya notu görünür.
+
+</details>
+
+Hatasız oyunda 30 doğruyla **Örnek Memur** olursun. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
+
+Bu sürüm beş günlük tarayıcı ve Windows prototipidir. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.

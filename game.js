@@ -37,7 +37,7 @@ const COPY = {
   day: ["GÜN","DAY"],
   dayNumber: ["{0}. GÜN","DAY {0}"],
   date: ["{0} ARALIK 2048","{0} DECEMBER 2048"],
-  days: ["17 – 19 ARALIK 2048","17 – 19 DECEMBER 2048"],
+  days: ["17 – 21 ARALIK 2048","17 – 21 DECEMBER 2048"],
   balance: ["KASA","BALANCE"],
   unit: ["KR","CR"],
   tally: ["DOĞRU / YANLIŞ","RIGHT / WRONG"],
@@ -65,6 +65,8 @@ const COPY = {
   chapter1: ["Temel kontrol","Basic checks"],
   chapter2: ["Bölge ve radyasyon","Zones and radiation"],
   chapter3: ["Sıkıyönetim","Martial law"],
+  chapter4: ["Kıtlık ve rüşvet","Rations and bribes"],
+  chapter5: ["Son vardiya","The last shift"],
   new: ["YENİ","NEW"],
   dateRule: ["Son geçerlilik","Expiry date"],
   validFrom: ["{0} veya sonrası.","{0} or later."],
@@ -88,6 +90,34 @@ const COPY = {
   hint1: ["Belgeyi kontrol et. Tek ihlal varsa reddet.","Check the permit. Reject on any violation."],
   hint2: ["Dozu kontrol et. C-03 için tıbbi onay ara.","Check the dose. Look for medical clearance on C-03 permits."],
   hint3: ["Beyan edilen çıkış noktasını bölge koduyla karşılaştır.","Compare the stated departure zone with the code on the permit."],
+  hint4: ["Dünün belgesi bugün geçmez. Mühre de bak.","Yesterday’s permits have expired. Check the seal, too."],
+  hint5: ["Son vardiya. 3.0 mSv sınırını unutma.","Last shift. Remember the 3.0 mSv limit."],
+  radio: ["Sığınak telsizi","Shelter radio"],
+  channel: ["KANAL 07","CHANNEL 07"],
+  begin: ["VARDİYAYA BAŞLA","BEGIN SHIFT"],
+  radio1: ["Kuzey Kapısı, duyuyor musun? Son otobüs geldi, camın önündeki çizgiyi boş tut.","North Gate, do you copy? Keep the line clear for the last bus."],
+  radio2: ["C-03’te filtre patladı. Sayacı aç, revir onayı olmayanı geri çevir.","A filter blew in C-03. Switch on the counter and check their medical clearance."],
+  radio3: ["Sıkıyönetim başladı. Bu sabah her yolcuya nereden geldiğini sor.","Martial law is in force. Check where each passenger came from."],
+  radio4: ["Erzak yarıya indi. Dün gece bir nöbetçinin cebinden üç kişilik tayın çıktı.","Rations have been cut in half. Last night they caught a guard with enough for three."],
+  radio5: ["Altı kişi daha, sonra kapıya kaynak vuruyoruz. Son damgadan sonra içeri geç.","Six more, then we weld the gate shut. Get inside after the last stamp."],
+  antennaYes: ["Sema anteni onardı, tüneldeki çocukların yerini bulduk. Sıkıyönetim başladı, çıkışları denetle.","Sema fixed the antenna and we found the kids in the tunnel. Martial law now requires departure checks."],
+  antennaNo: ["Tünel anteni hâlâ sessiz, çocuklardan haber yok. Sıkıyönetim başladı, çıkışları denetle.","The tunnel antenna is down and there’s no word from the kids. Martial law now requires departure checks."],
+  insulinYes: ["İnci’nin getirdiği insülin çocuk koğuşuna ulaştı. Erzak yarıya indi, kapıda para döndüğü söyleniyor.","İnci’s insulin reached the children’s ward. Rations are down by half and we hear cash is changing hands at the gate."],
+  insulinNo: ["Çocuk koğuşunda son insülin de bitti. Erzak yarıya indi, kapıda para döndüğü söyleniyor.","The children’s ward is out of insulin. Rations are down by half and we hear cash is changing hands at the gate."],
+  bribeYes: ["Denetçi masandaki parayı sordu. Altı kişi daha, sonra kapıya kaynak vuruyoruz.","The inspector asked about the money on your desk. Six more, then we weld the gate shut."],
+  antennaOffer: ["Sema’nın onayı yok. Tüneldeki çocuklara ancak o ulaşabilir.","Sema has no clearance. Only she can reach the kids in the tunnel."],
+  antennaAccepted: ["Tıbbi onay eksik. Sema anten kulesine koştu.","No clearance. Sema ran for the antenna tower."],
+  antennaDenied: ["Tıbbi onay eksik. Tünelden ses gelmiyor.","No clearance. The tunnel has gone silent."],
+  insulinOffer: ["İnci çocuk koğuşuna insülin götürüyor. Mührüne bak.","İnci has insulin for the children’s ward. Look at her seal."],
+  insulinAccepted: ["Mühür şüpheli. İnci soğuk kutuyu revire götürdü.","Suspect seal. İnci took the cooler to the ward."],
+  insulinDenied: ["Mühür şüpheli. İlaçlar dışarıda kaldı.","Suspect seal. The medicine stayed outside."],
+  bribeOffer: ["Rüşvet · Onaylarsan +25 KR alırsın. Disiplin notun düşer.","Bribe · Approve for +25 CR. It goes on your record."],
+  bribeAccepted: ["Süresi dolmuş. Rüşvet +25 KR, ceza −15 KR. Disiplin kaydı açıldı.","Expired. Bribe +25 CR, fine −15 CR. Misconduct logged."],
+  bribeDenied: ["Belgenin süresi dolmuş. Parayı geri ittin.","Expired permit. You slid the money back."],
+  illicit: ["Rüşvet","Bribe"],
+  shiftNote: ["Vardiya notu","Shift note"],
+  exceptions: ["İnsani istisna × {0}","Humanitarian exceptions × {0}"],
+  discipline: ["Disiplin notu düştü. Rüşvet siciline işlendi.","Discipline downgraded. Bribe on record."],
   file: ["BAŞVURU","CASE"],
   right: ["Doğru","Correct"],
   wrong: ["Yanlış","Wrong"],
@@ -116,6 +146,8 @@ const COPY = {
   overdrawn: ["Kasa açık verdi. Nöbeti devret.","The till is short. Hand over your post."],
   tomorrow: ["Sabah radyasyon kontrolü başlıyor. Yeni genelgeyi oku.","Radiation checks start at dawn. Read the new order."],
   curfew: ["Sıkıyönetim ilan edildi. Yarın çıkış beyanlarını da denetle.","Martial law. Check departure zones tomorrow."],
+  shortage: ["Depo bu gece kilitlendi. Yarın tayınlar azalacak.","They locked the stores tonight. Smaller rations tomorrow."],
+  shutdown: ["Kaynak ekibi kapıda. Yarın son vardiyan.","The welding crew is here. Tomorrow is your last shift."],
   next: ["YENİ GÜNE BAŞLA","START NEXT DAY"],
   restart: ["YENİ VARDİYA BAŞLAT","START NEW SHIFT"],
   final: ["SIĞINAK DEĞERLENDİRMESİ","SHELTER ASSESSMENT"],
@@ -126,10 +158,10 @@ const COPY = {
   penalties: ["Toplam ceza","Total penalties"],
   threshold: ["İhlal eşiği","Breach threshold"],
   credits: ["KALAN KREDİ","CREDITS LEFT"],
-  ledger: ["3. gün / Devir {0} / Kararlar {1} / Gider {2}","Day 3 / Opening {0} / Decisions {1} / Costs {2}"],
+  ledger: ["5. gün / Devir {0} / Kararlar {1} / Gider {2}","Day 5 / Opening {0} / Decisions {1} / Costs {2}"],
   partial: ["* Eski kayıtta karar sırası yok. Yalnızca bilinen seri gösterilir.","* Older save. Only the confirmed streak is shown."],
   exemplary: ["Örnek Memur","Model Officer"],
-  exemplaryNote: ["Son otobüs de içeri girdi. Amir, yarınki nöbet çizelgesini sana bıraktı.","The last bus made it in. The chief left tomorrow’s duty roster on your desk."],
+  exemplaryNote: ["Kaynak ışığı camı doldurdu. Amir elini omzuna koydu. “Tamamdır. Geç içeri.”","Welding sparks lit up the glass. The chief put a hand on your shoulder. “That’s it. Come inside.”"],
   watch: ["Şüpheli Nöbetçi","Under Watch"],
   watchNote: ["Sabah sayımında iki dosya daha istediler. Artık her damganı bir nöbetçi izleyecek.","They asked for two more files at roll call. A guard will watch every stamp from now on."],
   breach: ["Sınır İhlali","Border Breach"],
@@ -169,7 +201,31 @@ const COPY = {
   job16: ["Tren görevlisi", "Train attendant"],
   line16: ["Son vagonda tek ben vardım.", "Just me in the last car."],
   job17: ["Doktor", "Doctor"],
-  line17: ["İçeride kaç yatak boş?", "How many beds are free?"]
+  line17: ["İçeride kaç yatak boş?", "How many beds are free?"],
+  job18: ["Su teknisyeni","Water technician"],
+  line18: ["Depoda bir karış su kaldı.","A handspan of water left."],
+  job19: ["Erzak tüccarı","Ration trader"],
+  line19: ["Yirmi beş. Aramızda kalır.","Twenty-five. Just us two."],
+  job20: ["Aşçı","Cook"],
+  line20: ["Önlüğümdeki un. Ölçün.","It’s flour. Go on, scan me."],
+  job21: ["Pompa ustası","Pump mechanic"],
+  line21: ["Yine mi ışıklar gitti?","Lights out again?"],
+  job22: ["Terzi","Tailor"],
+  line22: ["Kar suyu cebime sızmış.","Snow got into my pocket."],
+  job23: ["Tohum bekçisi","Seed keeper"],
+  line23: ["Bunlar bahara kalmalı.","These have to last till spring."],
+  job24: ["Elektrikçi","Electrician"],
+  line24: ["Akü bir saat daha gider.","One hour left on the battery."],
+  job25: ["Nöbetçi","Guard"],
+  line25: ["Bizim kuleyi boşalttılar.","They cleared out our tower."],
+  job26: ["Ebe","Midwife"],
+  line26: ["Revir kapısı kilitliydi.","The clinic was locked."],
+  job27: ["Telsizci","Radio operator"],
+  line27: ["Güney hattı da sustu.","South went quiet too."],
+  job28: ["Haritacı","Surveyor"],
+  line28: ["Bir yol daha buldum.","I found another way in."],
+  job29: ["Kapı ustası","Gate fitter"],
+  line29: ["Senden sonra kapatırım.","I’ll seal it once you’re in."]
 };
 let lang = "tr";
 const LANGUAGE_KEY = "sinir-kontrolu-2048:language";
@@ -179,11 +235,13 @@ function t(key, ...values) {
   return values.length ? value.replace(/\{(\d+)\}/g, (_, n) => values[n]) : value;
 }
 
-// Only the three completed shifts are playable. Dose values use tenths of mSv.
+// Dose values use tenths of mSv, including readings just below the cutoff.
 const DAYS = [
   { date: "2048-12-17", temperature: "−18°C" },
   { date: "2048-12-18", temperature: "−21°C" },
-  { date: "2048-12-19", temperature: "−24°C" }
+  { date: "2048-12-19", temperature: "−24°C" },
+  { date: "2048-12-20", temperature: "−26°C" },
+  { date: "2048-12-21", temperature: "−29°C" }
 ];
 const REGIONS = ["A-01", "B-02", "C-03"];
 const LIMIT = 30;
@@ -192,9 +250,10 @@ const PASS = "GEÇERLİ";
 const PER_DAY = 6;
 const AWARD = 10;
 const PENALTY = 15;
+const BRIBE = 25;
 
-function file(name, job, line, region, expiry, dose, { seal = PASS, medical = false, origin = region } = {}) {
-  return { name, job, line, region, expiry, dose, seal, medical, origin };
+function file(name, job, line, region, expiry, dose, { seal = PASS, medical = false, origin = region, event = null } = {}) {
+  return { name, job, line, region, expiry, dose, seal, medical, origin, event };
 }
 const CASES = [
   [
@@ -208,18 +267,34 @@ const CASES = [
   [
     file("Feride Er", "job6", "line6", "B-02", "2049-02-02", 30),
     file("Kerem Ak", "job7", "line7", "C-03", "2048-12-18", 29, { medical: true }),
-    file("Sema Tan", "job8", "line8", "C-03", "2049-04-14", 5),
+    file("Sema Tan", "job8", "line8", "C-03", "2049-04-14", 5, { event: "antenna" }),
     file("Timur Arı", "job9", "line9", "A-01", "2049-03-21", 12),
     file("Ada Kurt", "job10", "line10", "C-03", "2049-01-05", 4, { medical: true }),
     file("Vedat Can", "job11", "line11", "A-01", "2048-12-31", 42)
   ],
   [
     file("Yavuz Ergin", "job12", "line12", "A-01", "2049-01-11", 13, { origin: "B-02" }),
-    file("İnci Soy", "job13", "line13", "C-03", "2049-09-30", 20, { seal: "ŞÜPHELİ", medical: true }),
+    file("İnci Soy", "job13", "line13", "C-03", "2049-09-30", 20, { seal: "ŞÜPHELİ", medical: true, event: "insulin" }),
     file("Rıza Tunç", "job14", "line14", "B-02", "2048-12-19", 28),
     file("Leyla Şen", "job15", "line15", "B-02", "2049-02-15", 2, { seal: "SİLİNMİŞ" }),
     file("Baran Koç", "job16", "line16", "A-01", "2049-05-12", 37),
     file("Selma Acar", "job17", "line17", "C-03", "2050-04-01", 11, { medical: true })
+  ],
+  [
+    file("Halim Su", "job18", "line18", "C-03", "2048-12-20", 29, { medical: true }),
+    file("Nora Keskin", "job19", "line19", "B-02", "2048-12-19", 11, { event: "bribe" }),
+    file("Cem Aydın", "job20", "line20", "A-01", "2049-02-17", 30),
+    file("Esra Mutlu", "job21", "line21", "B-02", "2048-12-20", 28),
+    file("Nuri Yaz", "job22", "line22", "C-03", "2049-01-04", 22, { medical: true, seal: "SİLİNMİŞ" }),
+    file("Duru Akay", "job23", "line23", "A-01", "2049-03-02", 29)
+  ],
+  [
+    file("Emel Yurt", "job24", "line24", "C-03", "2048-12-21", 29, { medical: true }),
+    file("Nazım Akın", "job25", "line25", "B-02", "2049-01-12", 26, { origin: "A-01" }),
+    file("Ela Öz", "job26", "line26", "C-03", "2048-12-21", 27),
+    file("Mert Ekin", "job27", "line27", "A-01", "2049-02-21", 29),
+    file("İpek Sarı", "job28", "line28", "B-02", "2049-03-07", 28, { seal: "ŞÜPHELİ" }),
+    file("Orhan Taş", "job29", "line29", "A-01", "2048-12-21", 29)
   ]
 ];
 
@@ -244,8 +319,8 @@ function rulesFor(day) {
       { title: t("medRule"), text: t("zoneC"), fresh: day === 2,
         failure: p => p.region === "C-03" && !p.medical && t("missing") }
     ] : []),
-    ...(day === 3 ? [
-      { title: t("originRule"), text: t("match"), fresh: true,
+    ...(day >= 3 ? [
+      { title: t("originRule"), text: t("match"), fresh: day === 3,
         failure: p => p.region !== p.origin && t("mismatch", p.origin, p.region) }
     ] : [])
   ];
@@ -263,19 +338,25 @@ function inspect(day, person) {
 function newShift(day = 1, carry = 0, sound = true, previous = null) {
   return { day, carry, sound, correct: 0, wrong: 0, scanned: false, credits: carry,
     active: true, streak: previous?.streak ?? 0, longest: previous?.longest ?? 0,
-    partial: previous?.partial ?? false };
+    partial: previous?.partial ?? false, briefed: false, surgeSeen: false,
+    choices: { ...previous?.choices } };
 }
 const processed = record => record.correct + record.wrong;
 const settled = record => processed(record) === PER_DAY;
-const netChange = record => record.correct * AWARD - record.wrong * PENALTY - (settled(record) ? COST : 0);
-const SAVE = "sinir-kontrolu-2048:shift-v3";
+const bribeIncome = s => s.day === 4 && s.choices.bribe ? BRIBE : 0;
+const netChange = s => s.correct * AWARD - s.wrong * PENALTY + bribeIncome(s) - (settled(s) ? COST : 0);
+const SAVE = "sinir-kontrolu-2048:shift-v4";
+const OLD_SAVE = "sinir-kontrolu-2048:shift-v3";
 const PREVIOUS_SAVE = "sinir-kontrolu-2048:shift-v2";
 
 // A wrong decision costs 15 instead of earning 10. That 25-credit gap also
 // recovers the exact prior totals of v0.2 saves, which stored only the carry.
 function totals(s) {
   const prior = s.day - 1;
-  const missed = (prior * (PER_DAY * AWARD - COST) - s.carry) / (AWARD + PENALTY);
+  // From day five, remove the one-off cash payment from the opening balance
+  // before inferring errors. It must never erase the misconduct from the tally.
+  const bonus = s.day > 4 && s.choices.bribe ? BRIBE : 0;
+  const missed = (prior * (PER_DAY * AWARD - COST) + bonus - s.carry) / (AWARD + PENALTY);
   const wrong = missed + s.wrong;
   const count = prior * PER_DAY + processed(s);
   return { count, wrong, correct: count - wrong };
@@ -285,10 +366,12 @@ function assessment(s) {
   const { correct, wrong, count } = totals(s);
   const accuracy = count ? correct / count : 0;
   const severe = wrong * PENALTY >= HIGH_PENALTY;
-  const id = severe || accuracy < .65 ? "breach" : accuracy >= .9 ? "exemplary" : "watch";
+  const id = severe || accuracy < .65 ? "breach" : accuracy >= .9 && !s.choices.bribe ? "exemplary" : "watch";
   return { rank: t(id), note: t(id + "Note"), id, correct, wrong, severe, percent: Math.round(accuracy * 100) };
 }
-function score(s, correct) {
+function score(s, correct, approved) {
+  const { event } = CASES[s.day - 1][processed(s)];
+  if (event) s.choices[event] = approved;
   s[correct ? "correct" : "wrong"]++;
   s.streak = correct ? s.streak + 1 : 0;
   s.longest = Math.max(s.longest, s.streak);
@@ -300,16 +383,34 @@ function emptySlot(sound = true) {
 }
 function loadShift() {
   try {
-    const raw = localStorage.getItem(SAVE);
+    const current = localStorage.getItem(SAVE);
+    const raw = current ?? localStorage.getItem(OLD_SAVE);
     const legacy = raw === null;
-    const s = JSON.parse(legacy ? localStorage.getItem(PREVIOUS_SAVE) : raw);
+    const s = JSON.parse(raw ?? localStorage.getItem(PREVIOUS_SAVE));
+    if (!s || typeof s !== "object") return emptySlot();
+    if (current === null) {
+      if (s.day > 3) return emptySlot();
+      // Legacy saves contain totals only. Leave past events unknown rather than
+      // inventing a decision or playing a bulletin in the middle of a queue.
+      s.choices = {};
+      s.surgeSeen = false;
+      s.briefed = processed(s) > 0 || s.scanned;
+    }
+    if (!s.choices || typeof s.choices !== "object" || Array.isArray(s.choices)
+        || typeof s.briefed !== "boolean" || typeof s.surgeSeen !== "boolean"
+        || (!s.briefed && (processed(s) || s.scanned))) return emptySlot();
     if (s && DAYS[s.day - 1] && [s.day, s.correct, s.wrong, s.carry, s.credits].every(Number.isSafeInteger)
         && s.correct >= 0 && s.wrong >= 0 && processed(s) <= PER_DAY
         && s.carry >= 0 && s.carry <= (s.day - 1) * (PER_DAY * AWARD - COST)
         && s.credits === s.carry + netChange(s)
         && typeof s.sound === "boolean" && typeof s.scanned === "boolean") {
       const { count, wrong, correct } = totals(s);
-      if (!Number.isInteger(wrong) || (s.scanned && settled(s))) return emptySlot(s.sound);
+      if (!Number.isInteger(wrong) || wrong < s.wrong || (s.scanned && settled(s))) return emptySlot(s.sound);
+      const events = CASES.flat().slice(0,count).map(p => p.event);
+      if (Object.keys(s.choices).some(key => !events.includes(key) || typeof s.choices[key] !== "boolean")
+          || Object.values(s.choices).filter(Boolean).length > wrong
+          || (events.includes("bribe") && typeof s.choices.bribe !== "boolean")
+          || (s.day === 4 && s.choices.bribe && !s.wrong)) return emptySlot(s.sound);
       if (legacy) {
         if (!count && !s.scanned) return emptySlot(s.sound);
         // The old record lacks decision order. Never guess a streak after a mistake.
@@ -523,12 +624,22 @@ function createFoley() {
     });
   }
 
+  function radio() {
+    play("radio", .39, layer => {
+      let low = 0;
+      layer(0, .39, t => {
+        low += .36 * (noise() - low);
+        const burst = Math.exp(-19 * t) + .4 * Math.exp(-29 * Math.abs(t - .29));
+        return .21 * low * burst + .032 * Math.sin(tau * 815 * t) * Math.exp(-46 * Math.abs(t - .15));
+      });
+    });
+  }
   return {
     enable(value) {
       enabled = Boolean(value);
       if (!enabled) stop();
     },
-    unlock, paper, scan, stamp, stop, pause, resume
+    unlock, paper, scan, stamp, radio, stop, pause, resume
   };
 }
 
@@ -546,7 +657,13 @@ function portrait(id) {
     [.98,.98,-1,3,3,0,'wrap','medic'], [1.07,1.02,3,1,4,4,'visor','moustache'],
     [1.15,.97,-4,0,2,1,'crop','beard'], [.94,1.04,2,2,0,0,'bob','glasses'],
     [1.1,1,1,1,1,3,'radio','moustache'], [1.04,.97,-2,1,2,2,'wool','freckles'],
-    [.98,1.02,2,3,4,0,'visor','glasses'], [1,1,-4,0,3,4,'bun','scar']
+    [.98,1.02,2,3,4,0,'visor','glasses'], [1,1,-4,0,3,4,'bun','scar'],
+    [1.06,.98,3,1,5,0,'watch','goatee'], [.99,1.02,-4,0,2,1,'kerchief','hoops'],
+    [1.16,.98,-2,2,6,4,'cook','walrus'], [.96,1,5,3,0,0,'band','grease'],
+    [.98,1.04,-5,0,4,3,'part','frames'], [1.02,.97,2,1,7,1,'hood','freckles'],
+    [1.03,1.01,-2,2,2,2,'volt','tape'], [1.13,1.02,1,3,4,0,'beret','scar'],
+    [.96,.97,-3,1,3,4,'veil','frames'], [1.01,1.05,4,0,1,1,'radio','goatee'],
+    [.97,.99,-5,2,5,1,'flight','freckles'], [1.14,.99,3,1,1,3,'gate','beard']
   ][id];
   const ink='#171e1e', dark='#303936', brass='#c89a59', thread='#d9c69b', brick='#8e4836';
   const [skin,lit,warm,shade,deep]=[
@@ -555,10 +672,13 @@ function portrait(id) {
     ['#d5a37d','#f4cf9c','#b86f59','#91594a','#573c37'],
     ['#935e45','#c88859','#824732','#62382d','#382727']
   ][tone];
-  const [coat,edge]=[['#345150','#64847a'],['#555038','#88815a'],['#6e4033','#a46446'],['#736f5a','#aba482'],['#37424d','#647987']][fabric];
+  const [coat,edge]=[
+    ['#345150','#64847a'],['#555038','#88815a'],['#6e4033','#a46446'],['#736f5a','#aba482'],
+    ['#37424d','#647987'],['#294753','#527d82'],['#78644e','#b89e74'],['#495642','#88916b']
+  ][fabric];
   const [hair,sheen]=[['#2c2927','#624739'],['#443127','#8d5638'],['#69442f','#b8854e'],['#3c3b33','#777361'],['#7d7967','#c7b693']][locks];
-  const woman=[0,2,4,6,8,10,13,15,17].includes(id);
-  const old=[6,11,14,17].includes(id);
+  const woman=[0,2,4,6,8,10,13,15,17,19,21,23,24,26,28].includes(id);
+  const old=[6,11,14,17,20,22,26,29].includes(id);
   const p=(fill,d,stroke='none',w=1.6)=>`<path fill="${fill}" d="${d}" stroke="${stroke}" stroke-width="${w}"/>`;
   const l=(c,d,w=1.3)=>p('none',d,c,w);
   const oval=(x,y,r,h,c,s='none',w=1.6)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`;
@@ -569,7 +689,7 @@ function portrait(id) {
   const iris=['#56716a','#6b4d31','#77837b','#513929'][id%4];
   function eye(right) {
     const t=right?1:-1;
-    const angle=[-2,4,9,-6,0,-3,8,1,6,-4,-2,8,4,1,4,-7,-1,5][id];
+    const angle=[-2,4,9,-6,0,-3,8,1,6,-4,-2,8,4,1,4,-7,-1,5,3,-6,8,1,6,0,-3,8,5,-5,6,2][id];
     return group(`translate(${id%4-2} ${(right?1:0)+(id%3)-1}) rotate(${angle} 140 96)`,
       p(right?shade:warm,'M122 87L135 81 154 88 155 98 148 103 128 101 124 96Z')+
       p(deep,'M122 94L132 89 144 89 151 94 148 100 135 102Z')+
@@ -579,7 +699,7 @@ function portrait(id) {
       p(ink,'M122 92L128 92Q139 86 149 96Q137 90 127 96Z')+
       l(deep,'M128 100L134 102 145 101M127 104L136 106 142 104',1)+
       l(right?skin:lit,'M132 100L141 100M127 108L136 109',1)+
-      group(`translate(0 ${id%4===1 && right?-3:0}) rotate(${[2,6,8,10,13,17].includes(id)?-15:0} 136 84)`,
+      group(`translate(0 ${id%4===1 && right?-3:0}) rotate(${[2,6,8,10,13,17,19,22,26,28].includes(id)?-15:0} 136 84)`,
         p(hair,woman?'M120 87L129 80 139 80 153 85 151 88 132 83Z':'M118 85L129 78 142 79 154 84 151 90 131 84Z',ink,1))+
       (old?l(shade,'M120 98L125 96M118 103L126 99M122 105L126 101M127 110L139 112 145 108'):''));
   }
@@ -601,6 +721,17 @@ function portrait(id) {
   const moustache=p(hair,'M132 147L144 132 156 128 162 131 167 128 180 133 190 148 174 142 163 138 151 141Z',ink,1)+l(sheen,'M143 138L151 133M147 138L156 132M169 132L178 137');
   function features() {
     switch(detail) {
+      case 'goatee': return p(hair,'M141 149L154 157 156 151 168 151 169 157 183 148 178 169 163 178 146 170Z',ink,1.6)+
+        lines(150,158,5,8,sheen)+(id===27?moustache:l(shade,'M147 138L158 132M165 132L177 138',2));
+      case 'hoops': return both(()=>oval(114,131,6,10,'none',ink,4)+oval(114,131,6,10,'none',brass,2)+oval(113,122,2,2,thread));
+      case 'walrus': return p(hair,'M125 151L136 134 153 127 162 132 172 127 186 133 200 151 183 147 188 153 162 139 139 152 142 146Z',ink,2)+
+        l(sheen,'M133 145L144 135 154 131M142 142L153 135M169 132L182 141M174 131L187 139',1.7);
+      case 'grease': return p('#473830','M124 112L143 121 131 119 144 127 128 122Z M187 73L191 64 193 75 185 81Z')+
+        l(deep,'M123 115L134 122M180 112L191 110M148 64L158 67',1.8);
+      case 'frames': return both(()=>oval(137,99,14,12,'none',ink,3.2)+oval(137,99,14,12,'none',brass,1.3)+
+        l(thread,'M126 94L132 90M128 96L132 93',1.2)+l(ink,'M122 98L112 89',2.2))+
+        l(ink,'M151 98Q162 91 173 98',3)+l(brass,'M151 98Q162 91 173 98')+
+        (id===22?p(hair,'M142 139L152 132 160 132 160 136Z M164 132L173 133 182 140 164 136Z'):'');
       case 'beard':
         if (id===9) return p(hair,'M122 139L143 155 154 156 155 150 168 150 170 156 178 156 201 142 193 160 174 174 150 174 125 154Z',ink,1.6)+lines(149,160,8,8,sheen);
         return p(hair,'M115 96L125 115 131 132 144 143 154 154 161 150 169 153 183 141 194 126 209 94 207 133 200 158 189 168 172 180 151 179 128 166 119 152Z',ink,2)+
@@ -626,6 +757,53 @@ function portrait(id) {
     lines(182,37,5,12,ink);
   function headwear() {
     switch(cap) {
+      case 'watch': return p(coat,'M105 57Q104 15 154 10Q201 6 216 49L215 65Z',ink,3)+
+        p(edge,'M112 44Q117 19 155 14L132 24 127 44Z')+
+        p('#243435','M101 45L133 39 214 44 219 64 129 59 102 67Z',ink,2.5)+
+        lines(112,47,33,10,edge)+oval(171,51,14,14,dark,brass,2)+
+        p('#92b4a5','M171 41Q157 58 171 59Q185 58 171 41Z')+l(thread,'M168 50L167 54',2);
+      case 'kerchief': return p('#803d31','M106 81L96 54 111 26 149 12 190 17 216 39 216 75 182 54 163 46 129 56Z',ink,3)+
+        p('#b06745','M103 54L116 30 143 20 126 38 161 26 124 47Z')+
+        l(brass,'M103 62Q166 19 211 58',3)+
+        p(brick,'M197 42L210 18 237 13 226 38 245 55 222 56 215 83 205 53Z',ink,2.6)+
+        l('#dd9360','M205 40L221 24 214 43 232 50',2)+oval(209,45,7,8,brass,ink,2);
+      case 'cook': return p('#b3a587','M110 63L98 32 104 21 133 17 148 10 202 19 218 30 212 60Z',ink,3)+
+        p('#776b58','M155 33L183 20 210 31 202 48Z M103 32L133 23 123 34Z')+
+        p(thread,'M106 43Q156 26 215 43L214 66Q165 51 107 68Z',ink,2.6)+
+        l('#fff0be','M112 48L140 42 178 42',2.2)+lines(189,46,7,11,'#8a7254');
+      case 'band': return p('#8b372a','M107 42L166 34 214 48 217 67 161 54 104 64Z',ink,2.6)+
+        l('#dd8751','M111 47L158 39 193 46',2)+lines(181,48,8,8,brass)+
+        p(brick,'M108 50L86 35 81 45 97 58 78 80 98 76 111 57Z',ink,2)+
+        oval(108,55,7,7,'#be5833',ink,2)+l(ink,'M141 27Q130 45 135 65L145 82',3);
+      case 'part': return p(hair,'M110 82L99 48 114 24 165 12 185 22 191 17 216 38 213 81 201 66 188 39 172 56 122 64Z',ink,3)+
+        p(sheen,'M107 50L118 30 160 18 141 31 174 23 150 39 127 48Z M189 26L207 41 211 65 195 42Z')+
+        l(ink,'M116 54Q169 45 182 23M117 59Q166 50 177 39',1.7);
+      case 'volt': case 'gate': {
+        const enamel=cap==='volt'?'#d5ab61':'#495a55';
+        const light=cap==='volt'?'#f7d28a':'#819083';
+        const badge=cap==='volt'?p(ink,'M164 19L150 40H160L156 53 174 30H164L170 19Z'):
+          oval(162,37,19,18,'#654631',ink,3)+oval(162,37,13,12,'#c78c48',ink,2)+
+          p('#fbe5a1','M151 36L155 30 166 28 160 39 152 42Z')+l(ink,'M151 36H173M162 25V49',1.5);
+        return p(enamel,'M103 57Q109 15 145 16L149 10 177 10 181 16Q218 22 221 59Z',ink,3)+
+          p(light,'M112 50Q116 26 140 21L130 34 127 50Z')+l(ink,'M139 51L147 16M185 51L178 16',2.4)+
+          p(enamel,'M96 56L161 51 223 57 231 70 202 68 162 63 92 70Z',ink,3)+
+          l(light,'M101 60L159 55 211 59',2)+lines(193,36,6,14,dark)+badge;
+      }
+      case 'beret': return p('#642f26','M103 55L88 45 94 27 137 8 195 18 220 39 211 58 123 67Z',ink,3)+
+        p('#974632','M94 38L101 29 138 13 171 19 132 21Z')+
+        p(ink,'M106 56L197 41 214 48 211 60 199 51 109 66Z')+
+        p(brass,'M171 21L193 24 191 43 182 50 171 42Z',ink,2)+
+        l(ink,'M176 35L182 29 188 35M176 41L182 35 188 41',2.1);
+      case 'veil': return p('#60352f','M93 169L99 108 92 54 118 24 158 12 199 21 222 44 232 132 242 179 213 182 204 132 209 91 198 65 159 45 119 61 111 96 120 155Z',ink,3)+
+        p('#944f3d','M102 97L99 55 126 28 162 16 136 34 156 31 119 52Z M181 26L210 38 219 66 206 54Z')+
+        l(thread,'M101 86Q113 19 197 35M211 57L227 133',2.2);
+      case 'flight': return both(()=>p('#553d2f','M110 53L100 69 94 122 108 145 118 134 115 83 125 55Z',ink,2.6)+
+          l(brass,'M107 73L101 118 108 135',1.7)+oval(106,117,4,5,brass,ink))+
+        p('#805839','M103 61L111 32 142 13 186 12 209 29 221 65 185 49 150 44Z',ink,3)+
+        l('#c99859','M110 52L127 30 147 22M165 16L171 42',2.4)+
+        p(dark,'M101 57L147 39 212 24 215 36 154 48 104 68Z',ink,2)+
+        oval(185,41,21,21,brass,ink,3)+oval(185,41,15,15,'#304543',ink,2)+
+        p('#72a09a','M172 39L180 30 192 30 177 49Z')+l(thread,'M175 35L181 31 186 31',2);
       case 'goggles': return group('rotate(-6 162 45)',
         p('#513a2e','M102 52L105 41 153 32 210 32 218 44 217 57 162 52 104 72Z',ink,2)+
         both(()=>oval(133,44,25,20,'#946441',ink,3)+oval(133,44,20,16,'#334144',ink,2)+
@@ -642,7 +820,8 @@ function portrait(id) {
         p(ink,'M106 55L165 44 217 58 221 73 188 76 151 67 100 69 88 67Z')+
         p(coat,'M107 51L155 44 211 55 172 53 129 62 89 67Z',ink,1.8)+l(edge,'M96 63L129 57 154 51',2)+
         l(brass,'M159 25L177 26M160 30L172 30',3);
-      case 'radio': return l(ink,'M103 98Q91 11 163 13Q225 13 219 94M219 93L235 14',5)+
+      case 'radio': return (id===27?p(coat,'M107 41L148 29 214 39 214 56 146 48 107 60Z',ink,2)+lines(119,40,14,9,edge):'')+
+        l(ink,'M103 98Q91 11 163 13Q225 13 219 94M219 93L235 14',5)+
         both(()=>p(dark,'M94 84L106 77 115 86 116 122 103 130 92 120Z',ink,3)+l(edge,'M99 90V117',3))+
         l(ink,'M219 116Q219 146 186 146',3)+oval(184,146,7,4,ink);
       case 'helmet': return p('#a67539','M102 62Q103 14 159 12Q213 10 221 63Z',ink,3)+
@@ -667,7 +846,7 @@ function portrait(id) {
     oval(103,197,4,4,brass,ink)+lines(75,204,4,5,ink))+
     p(shade,'M131 136L126 176 109 190 159 222 212 189 191 173 188 135Z',ink,2)+
     p(deep,'M127 162L158 198 179 199 188 160Z');
-  const scarf=[3,5,7,11,13,16].includes(id)?
+  const scarf=[3,5,7,11,13,16,18,20,22,24,25,27,29].includes(id)?
     p(inner,'M102 167L163 197 216 162 200 208 160 243 120 206Z',ink,3)+
     both(()=>p(coat,'M95 154L154 190 159 238 111 206Z',ink,3)+
       p(edge,'M99 160L153 192 155 211 148 196 109 172 120 189Z')+
@@ -682,9 +861,41 @@ function portrait(id) {
       l(dark,'M223 219H251M223 224H248M223 230H230',2)+l(brick,'M235 230H253',3)))+
     (id%2===0?group('rotate(16 73 213)',p('#69513c','M58 193L83 190 88 255 58 255Z',ink,3)+l('#b38e59','M62 195V248',2)+
       p(dark,'M55 215H88V235H55Z',ink,2)+l('#b19e79','M58 232V218H85V233H58M72 216V227',2)):lines(61,219,8,13,edge));
+  // Silhouettes and tools carried on the shoulder closest to the window.
+  function tools() {
+    switch(cap) {
+      case 'watch': return oval(70,217,16,16,'#84744f',ink,3)+oval(70,217,12,12,thread,ink)+
+        l(ink,'M62 217V215M65 210L66 212M71 208V210M78 211L76 213M70 217L64 212',1.7)+oval(70,217,2,2,brick);
+      case 'kerchief': return p('#533b29','M69 193L83 188 131 246H106Z',ink,2)+
+        group('rotate(-36 94 218)',p(brass,'M81 208H106V228H81Z',ink,2)+p(dark,'M85 213H102V223H85Z')+l(thread,'M94 209V218',3));
+      case 'cook': return both(()=>p('#a79572','M78 190L92 184 120 246H97Z',ink,2)+
+        l(thread,'M82 191L102 240',2)+oval(100,222,4,4,brass,ink));
+      case 'band': return p('#858575','M65 230L78 205 78 193 85 187 84 199 91 202 98 193 99 203 91 212 77 235Z',ink,2)+
+        l(thread,'M69 228L81 206M93 205L96 201',1.8)+p('#4d392d','M58 223L93 231 91 252H52Z',ink,2);
+      case 'part': return p('#d6ac57','M79 191L92 186 119 247H104Z',ink,2)+
+        group('rotate(-24 100 221)',l(ink,'M93 196H101M93 201H98M93 206H98M93 211H101M93 216H98M93 221H98M93 226H101M93 231H98M93 236H98',1.8));
+      case 'hood': return oval(163,204,15,15,'#2a4039',ink,2)+
+        p('#c7b169','M164 214L162 207Q150 208 152 196Q163 197 162 204Q161 193 174 194Q174 206 164 207L165 214Z');
+      case 'volt': return both(()=>p('#b78a38','M68 194L83 187 107 247H93Z',ink,2)+
+        p(thread,'M79 222L94 216 99 228 84 235Z'))+l(ink,'M121 215H150M175 215H202',2);
+      case 'beret': return both(()=>group('rotate(-23 77 206)',p('#303d43','M51 194H102V211H51Z',ink,2)+
+        l(brass,'M59 196V209M64 196V209M69 196V209',3)+oval(94,202,3,3,brass)));
+      case 'veil': return l(ink,'M62 216Q80 201 105 211Q121 219 120 235',5)+
+        l('#9e9781','M62 215Q80 200 104 210',1.8)+oval(120,235,10,10,'#989680',ink,2.5)+oval(120,235,6,6,dark);
+      case 'radio': return group('rotate(-9 68 218)',l(ink,'M56 196V155',5)+
+        p(dark,'M48 190H86V237H48Z M67 183H79V190H67Z',ink,2.6)+
+        l(edge,'M54 199H81M54 204H81M54 209H81M54 214H81',2)+oval(58,226,4,4,brass,ink)+oval(72,226,3,3,brick));
+      case 'flight': return group('rotate(-18 73 223)',p('#b49e71','M61 235V171H82V234Z M80 183H91V231H80Z',ink,2)+
+        oval(71,171,11,4,thread,ink)+oval(72,171,6,2,shade)+l(thread,'M65 177V222',3)+
+        p('#674634','M57 211H93V251H57Z',ink,2)+l(brass,'M59 215H91M59 223H91',2));
+      case 'gate': return oval(70,207,13,13,'none',ink,5)+oval(70,207,13,13,'none',brass,2.5)+
+        l(ink,'M65 218L58 240M75 218L89 237',6)+l(brass,'M65 218L58 240 65 242M75 218L89 237 96 233M84 231L90 228',3.6);
+      default: return '';
+    }
+  }
   const head=group(`translate(162 102) rotate(${tilt}) scale(${sx} ${sy}) translate(-162 -102)`,back+face+
     (mane?bangs:crop)+features()+headwear());
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 242" preserveAspectRatio="xMidYMax meet" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${jacket+head+scarf+uniform}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 242" preserveAspectRatio="xMidYMax meet" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${jacket+head+scarf+uniform+(id>=18?tools():'')}</svg>`;
 }
 
 const $ = id => document.getElementById(id);
@@ -796,6 +1007,7 @@ function scan() {
 
 function drawApplicantText() {
   const p = displayed;
+  $("feedback").classList.toggle("offer", Boolean(p.event && !decision));
   text("applicant-role", t(p.job));
   text("dialogue", "“" + t(p.line) + "”");
   text("doc-seal", t(p.seal));
@@ -803,13 +1015,53 @@ function drawApplicantText() {
   if (decision) {
     const { approved, correct } = decision;
     text("decision-stamp", t(approved ? "approved" : "rejected"));
-    text("status-label", t(correct ? "ok" : "error") + "  " + money(correct ? AWARD : -PENALTY, true));
-    text("feedback", inspect(state.day, p).reason);
+    const income = approved && p.event === "bribe" ? BRIBE : 0;
+    text("status-label", t(correct ? "ok" : "error") + "  " + money(correct ? AWARD : income - PENALTY, true));
+    text("feedback", p.event ? t(p.event + (approved ? "Accepted" : "Denied")) : inspect(state.day, p).reason);
   } else {
     text("status-label", t("file") + " " + pad(Math.min(processed(state)+1, PER_DAY)) + " / 06");
-    text("feedback", t("hint" + state.day));
+    text("feedback", t(p.event ? p.event + "Offer" : "hint" + state.day));
   }
   meter();
+}
+let lampTimer;
+function resetLamp() {
+  clearTimeout(lampTimer);
+  $("console").classList.remove("surge");
+}
+function enterDesk() {
+  phase = "review";
+  $("radio-bulletin").hidden = true;
+  $("console").inert = false;
+  if (!state.briefed) {
+    state.briefed = true;
+    save();
+  }
+  if (state.day === 4 && processed(state) === 3 && !state.surgeSeen) {
+    state.surgeSeen = true;
+    save();
+    $("console").classList.add("surge");
+    lampTimer = setTimeout(resetLamp, 1300);
+  }
+  audio.paper();
+  if (document.activeElement === document.body || !$("console").contains(document.activeElement))
+    focusOn("console");
+}
+function bulletin(s) {
+  const { antenna, insulin, bribe } = s.choices;
+  if (s.day === 3 && antenna !== undefined) return t(antenna ? "antennaYes" : "antennaNo");
+  if (s.day === 4 && insulin !== undefined) return t(insulin ? "insulinYes" : "insulinNo");
+  if (s.day === 5 && bribe) return t("bribeYes");
+  return t("radio" + s.day);
+}
+function showBulletin() {
+  phase = "radio";
+  $("console").inert = true;
+  text("radio-date", t("dayNumber", state.day) + "  /  " + dateLabel(state.day));
+  text("radio-text", bulletin(state));
+  $("radio-bulletin").hidden = false;
+  focusOn("begin-shift");
+  audio.radio();
 }
 function showApplicant() {
   phase = "review";
@@ -833,10 +1085,9 @@ function showApplicant() {
   $("status-label").parentElement.dataset.result = "waiting";
   drawApplicantText();
   drawCounters();
-  if (!settled(state)) {
-    audio.paper();
-    if (document.activeElement === document.body) focusOn("console");
-  }
+  if (settled(state)) showReport();
+  else if (!state.briefed) showBulletin();
+  else enterDesk();
 }
 
 function decide(approved) {
@@ -848,7 +1099,7 @@ function decide(approved) {
   $("approve").disabled = $("reject").disabled = true;
   audio.unlock();
   audio.stamp(approved, correct);
-  score(state, correct);
+  score(state, correct, approved);
   if (!correct) $("console").classList.add("fault");
   // Persist the next file before animating. Reloading cannot replay a decision.
   save();
@@ -869,6 +1120,15 @@ function showFinal() {
   text("rank", result.rank);
   text("rank-note", result.note);
   text("total-correct", result.correct);
+  text("final-count", (result.correct + result.wrong) + " / " + (DAYS.length * PER_DAY));
+  const { antenna, insulin, bribe } = state.choices;
+  const notes = [];
+  const exceptions = [antenna, insulin].filter(Boolean).length;
+  if (exceptions) notes.push(t("exceptions", exceptions));
+  if (bribe) notes.push(t("illicit") + " " + money(BRIBE, true));
+  $("shift-note").hidden = notes.length === 0;
+  text("choice-summary", notes.join(" · "));
+  $("discipline").hidden = !bribe;
   text("total-wrong", result.wrong);
   text("total-credits", money(state.credits));
   text("best-streak", String(state.longest) + (state.partial ? "*" : ""));
@@ -896,16 +1156,19 @@ function showReport() {
   text("report-start", money(state.carry));
   text("report-earned", money(state.correct * AWARD, true));
   text("report-lost", money(-state.wrong * PENALTY));
+  $("bribe-entry").hidden = !bribeIncome(state);
+  text("report-bribe", money(bribeIncome(state), true));
   text("report-cost", money(-COST));
   text("report-change", money(netChange(state), true));
   text("report-net", money(state.credits));
-  text("report-note", t(failed ? "overdrawn" : state.day === 1 ? "tomorrow" : "curfew"));
+  text("report-note", t(failed ? "overdrawn" : ["tomorrow","curfew","shortage","shutdown"][state.day-1]));
   text("restart-label", t(failed ? "restart" : "next"));
   focusOn("restart");
 }
 
 function startShift(next) {
   cancelTimer();
+  resetLamp();
   audio.stop();
   audio.resume();
   audio.unlock();
@@ -920,8 +1183,6 @@ function startShift(next) {
   save();
   drawBook();
   showApplicant();
-  if (settled(state)) showReport();
-  else focusOn("console");
 }
 function nextDay() {
   if (phase !== "report" && phase !== "final") return;
@@ -1018,6 +1279,7 @@ function cancelReset() {
 $("title-play").onclick = () => {
   if (phase === "title" && !dialog) startShift(state.active ? state : newShift(1, 0, state.sound));
 };
+$("begin-shift").onclick = () => { if (phase === "radio") enterDesk(); };
 $("sound").onclick = $("title-sound").onclick = $("pause-sound").onclick = () => {
   state.sound = !state.sound;
   soundSetting();
@@ -1054,7 +1316,7 @@ document.addEventListener("keydown", event => {
     return;
   }
   if (key === "tab") {
-    const panel = {title: "title-screen", report: "day-report", reset: "reset-dialog", final: "final-screen", pause: "pause-dialog"}[dialog || phase] || "console";
+    const panel = {title: "title-screen", radio: "radio-bulletin", report: "day-report", reset: "reset-dialog", final: "final-screen", pause: "pause-dialog"}[dialog || phase] || "console";
     const controls = [...$(panel).querySelectorAll("button:enabled")];
     const edge = event.shiftKey ? 0 : controls.length - 1;
     if (controls.length && (document.activeElement === controls[edge] || !controls.includes(document.activeElement))) {
@@ -1071,6 +1333,13 @@ document.addEventListener("keydown", event => {
     return;
   }
   if (dialog || phase === "title") return;
+  if (phase === "radio") {
+    if (key === "enter") {
+      event.preventDefault();
+      enterDesk();
+    }
+    return;
+  }
   if (phase === "report" || phase === "final") {
     if (key === "enter") {
       event.preventDefault();

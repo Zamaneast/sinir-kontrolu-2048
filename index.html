@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181e1d">
-  <meta name="description" content="Kuzey Sığınağı'nda üç günlük nöbet. Belgeleri incele, radyasyonu ölç ve kapıdan kimin geçeceğine karar ver.">
+  <meta name="description" content="Kuzey Sığınağı'nda beş gün, otuz kişi. Telsizi dinle, belgeleri incele, radyasyonu ölç ve kapıdan kimin geçeceğine karar ver.">
   <title>Sınır Kontrolü: 2048</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23212625' d='M0 0H60V60H0Z'/%3E%3Cpath fill='%23eab36e' d='M5 48L30 6 55 48H39V32H21V48Z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=0.7.0">
-  <script src="audio/manifest.js?v=0.7.0" defer></script>
-  <script src="game.js?v=0.7.0" defer></script>
+  <link rel="stylesheet" href="style.css?v=0.8.0">
+  <script src="audio/manifest.js?v=0.8.0" defer></script>
+  <script src="game.js?v=0.8.0" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -230,7 +230,7 @@
         <span id="menu-sound-label"></span>
       </button>
     </div>
-    <small class="build">v0.7.0</small>
+    <small class="build">v0.8.0</small>
   </section>
   <div id="console" tabindex="-1" hidden>
     <header class="topbar steel">
@@ -359,6 +359,26 @@
     </footer>
   </div>
 
+  <section id="radio-bulletin" class="overlay" role="dialog" aria-modal="true" aria-labelledby="radio-heading" aria-describedby="radio-text" hidden>
+    <article class="receiver steel">
+      <header>
+        <i class="screw"></i><svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="15" r="3" fill="currentColor"/>
+          <path fill="none" stroke="currentColor" stroke-width="2.5" d="M14 21a8.5 8.5 0 0 1 0-12M26 9a8.5 8.5 0 0 1 0 12M10 25a14 14 0 0 1 0-20M30 5a14 14 0 0 1 0 20M14 36l6-20 6 20M15 31h10"/>
+        </svg>
+        <h2 id="radio-heading" data-i18n="radio"></h2><span class="grille"></span>
+        <b data-i18n="channel"></b><i class="screw"></i>
+      </header>
+      <div class="receiver-glass">
+        <div class="band" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+        <div class="air-date"><b id="radio-date"></b><span>FM 96.4</span></div>
+        <p id="radio-text"></p>
+      </div>
+      <footer><i class="screw"></i><span class="grille"></span>
+        <button id="begin-shift" type="button"><span data-i18n="begin"></span><kbd>ENTER ↵</kbd></button>
+        <i class="screw"></i></footer>
+    </article>
+  </section>
   <section id="day-report" class="overlay" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
     <div class="sheet paper">
       <div class="sheet-top"><svg aria-hidden="true"><use href="#emblem"/></svg><div><span data-i18n="station"></span> / <span data-i18n="gate"></span><small id="report-subtitle"></small></div></div>
@@ -368,6 +388,7 @@
         <div><dt><span data-i18n="carry"></span></dt><dd id="report-start"></dd></div>
         <div><dt><span data-i18n="earned"></span></dt><dd id="report-earned"></dd></div>
         <div><dt><span data-i18n="lost"></span></dt><dd id="report-lost"></dd></div>
+        <div id="bribe-entry" hidden><dt data-i18n="illicit"></dt><dd id="report-bribe"></dd></div>
         <div><dt><span data-i18n="expenses"></span></dt><dd id="report-cost"></dd></div>
         <div><dt><span data-i18n="change"></span></dt><dd id="report-change"></dd></div>
         <div><dt><span data-i18n="net"></span></dt><dd id="report-net"></dd></div>
@@ -378,7 +399,7 @@
   </section>
   <section id="final-screen" class="overlay" role="dialog" aria-modal="true" aria-labelledby="rank" hidden>
     <article class="sheet paper evaluation">
-      <div class="sheet-top"><svg aria-hidden="true"><use href="#emblem"/></svg><div><span data-i18n="station"></span> / <span data-i18n="gate"></span><small><span data-i18n="days"></span></small></div><span>SB-07<br>18 / 18</span></div>
+      <div class="sheet-top"><svg aria-hidden="true"><use href="#emblem"/></svg><div><span data-i18n="station"></span> / <span data-i18n="gate"></span><small><span data-i18n="days"></span></small></div><span>SB-07<br><b id="final-count"></b></span></div>
       <div class="final-heading"><span data-i18n="final"></span></div>
       <div class="rank-block">
         <div><h2 id="rank"></h2><p id="rank-note"></p></div>
@@ -392,6 +413,8 @@
       <div class="record-notes"><span><span data-i18n="penalties"></span> <b id="penalties"></b></span><span><span data-i18n="threshold"></span> <b id="penalty-limit"></b></span></div>
       <div class="settlement"><span><span data-i18n="credits"></span></span><b id="total-credits"></b></div>
       <small class="closing" id="final-ledger"></small>
+      <div id="shift-note" hidden><b data-i18n="shiftNote"></b> · <span id="choice-summary"></span>
+        <span id="discipline" data-i18n="discipline" hidden></span></div>
       <small id="partial-note" hidden><span data-i18n="partial"></span></small>
       <button id="new-shift" type="button"><span data-i18n="restart"></span> <kbd>ENTER ↵</kbd></button>
     </article>

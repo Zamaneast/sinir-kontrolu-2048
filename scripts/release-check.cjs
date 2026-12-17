@@ -7,6 +7,8 @@ const { checkPng, checkJpeg } = require("./check-image.cjs");
 
 const root = path.resolve(__dirname, "..");
 const workflow = ".github/workflows/build-windows.yml";
+const trailerWorkflow = ".github/workflows/record-trailer.yml";
+const trailerGuide = "steam_store/trailer/README.md";
 const checklist = "steam_store/LAUNCH_CHECKLIST.md";
 const images = [
   "header_capsule_920x430.png", "small_capsule_462x174.png",
@@ -17,6 +19,7 @@ const images = [
 ];
 const required = [
   "index.html", "style.css", "game.js", "README.md", workflow, checklist,
+  trailerWorkflow, trailerGuide, "steam_store/record_trailer.cjs",
   "audio/manifest.js", "audio/prepare.cjs", "desktop/icon.ico", "desktop/icon.svg",
   "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md",
   "steam_store/steampipe/app_build.vdf", "steam_store/steampipe/depot_build_win64.vdf"
@@ -42,11 +45,12 @@ function checkVersion() {
   for (const url of ["style.css", "audio/manifest.js", "game.js"]) {
     assert(html.includes('"' + url + '?v=' + version + '"'), "index.html içinde " + url + " sürümü " + version + " olmalı");
   }
-  for (const file of ["README.md", checklist]) {
+  for (const file of ["README.md", checklist, trailerGuide]) {
     const doc = text(file);
-    assert(doc.includes("**" + tag) && doc.includes(artifact) &&
-      doc.match(/\bv\d+\.\d+\.\d+\b/g).every(item => item === tag),
-      file + " içindeki yayın ve Windows arşivi " + tag + " ile eşleşmeli");
+    const archive = file === trailerGuide ? "Border-Control-2048-Trailer-1080p" : artifact;
+    assert(doc.includes("**" + tag) && doc.includes(archive) &&
+      doc.match(/\bv\d+\.\d+\.\d+\b/g)?.every(item => item === tag),
+      file + " içinde " + tag + " ve " + archive + " olmalı");
   }
   const win = text(workflow);
   const pattern = "^" + version.replaceAll(".", "\\.") + "(?:\\.\\d+)?$";
@@ -54,7 +58,22 @@ function checkVersion() {
     "name: " + artifact, "ProductVersion -notmatch '" + pattern + "'", "FileVersion -notmatch '" + pattern + "'"]) {
     assert(win.includes(field), workflow + " sürüm alanı eksik veya hatalı — " + field);
   }
+  for (const [file, command] of [[workflow, "node audio/prepare.cjs"], [trailerWorkflow, "node steam_store/record_trailer.cjs"]]) {
+    const job = text(file);
+    const gate = job.indexOf("run: node scripts/release-check.cjs");
+    assert(gate >= 0 && gate < job.indexOf(command), file + " içinde yayın denetimi " + command + " öncesinde çalışmalı");
+  }
   return tag;
+}
+
+// Stable UI hooks used by the packaged smoke test and the five-shift recording.
+// The recorder exercises the actual decisions and verifies the final totals.
+function checkCampaignUI() {
+  const ids = Array.from(text("index.html").matchAll(/\sid\s*=\s*["']([^"']+)["']/g), match => match[1]);
+  for (const id of ["title-play", "radio-bulletin", "radio-text", "begin-shift", "shift-note",
+    "discipline", "day-report", "final-screen", "final-count", "total-correct", "total-wrong"]) {
+    assert(ids.filter(value => value === id).length === 1, "index.html içinde bir adet #" + id + " olmalı");
+  }
 }
 
 function checkManifest() {
@@ -71,6 +90,8 @@ function main() {
   for (const file of required) read(file);
   const tag = checkVersion();
   console.log("OK", tag, "·", required.length, "dosya · web, belgeler ve Windows sürümü");
+  checkCampaignUI();
+  console.log("OK kampanya · telsiz bülteni, vardiya, disiplin ve final alanları");
   const sounds = checkManifest();
   console.log("OK audio/manifest.js ·", sounds, "MP3 · Web Audio yedeği");
   checkPng(read("desktop/icon.png"), 256, 256, true);
