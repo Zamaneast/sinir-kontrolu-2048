@@ -63,7 +63,7 @@ function checkVersion() {
     assert.equal(firstVersion, version, file + " içinde ilk sürüm " + tag + " olmalı");
   }
   const history = text(changelog);
-  const headings = [tag, "v1.2.0", "v1.1.1", "v1.1.0", "v1.0.2", "v1.0.1", "v1.0.0"].map(v => history.indexOf("## " + v + " "));
+  const headings = [tag, "v1.2.1", "v1.2.0", "v1.1.1", "v1.1.0", "v1.0.2", "v1.0.1", "v1.0.0"].map(v => history.indexOf("## " + v + " "));
   assert(headings.every((n, i) => n >= 0 && (!i || n > headings[i - 1])) &&
     history.includes(support) && history.includes(pressKit),
     "CHANGELOG.md içinde güncel ve önceki sürümler, destek ve basın kiti bulunmalı");

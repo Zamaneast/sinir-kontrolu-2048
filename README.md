@@ -2,7 +2,7 @@
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Destek / Support](steam_store/SUPPORT_FAQ.md) · [Basın kiti / Press kit](steam_store/PRESS_KIT.md) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v1.2.1** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Hikâyede 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli. **Sonsuz Nöbet**’te ise sıra her seferinde değişir. İki modda da hatalı onaylar içerideki havayı kirletir.
+**v1.2.2** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Hikâyede 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli. **Sonsuz Nöbet**’te ise sıra her seferinde değişir. İki modda da hatalı onaylar içerideki havayı kirletir.
 
 ## English quick start
 
@@ -15,6 +15,8 @@
 - Both modes charge 20 credits per day. In the story, a negative closing balance ends the run. Your calls can change the next bulletin, and a bribe can cost you the top rank.
 - In **Endless Shift**, the 30 applicants arrive in random order. From day four the radiation limit drops by 0.1 mSv a day to a minimum of 2.0 mSv. A negative balance ends the run immediately. Check today’s limit in the bulletin and tomorrow’s in the report. Both show your best day and your record for correct decisions. The final report shows the limit in effect when your run ended.
 - Open **Achievements** from the title screen or pause menu to check eight local story achievements and your last five runs. Resetting a mode keeps the other save, your history, achievements and personal bests. **Erase all data and achievements** asks for confirmation and keeps only your language and sound preferences.
+- In the **Officer File**, select **Export Save** to download a JSON backup of both modes, records, achievements, the last five shifts and sound settings. Select **Import Save** to choose a backup up to 64 KiB. Confirmation replaces your local progress and returns you to the main menu. Cancelling or selecting an invalid file leaves the current save intact.
+- Backups are local. If storage is blocked, full or corrupt, the game displays a message and continues in memory. Export before closing a private window or reloading the page. Steam Cloud sync is unavailable.
 
 ## Kurulum ve çalıştırma
 
@@ -71,6 +73,18 @@ Hikâyenin beşinci gününü bitirdiğinde, iflas ettiğinde veya sığınak ki
 - **Sıfırla** yalnızca seçili modu başa alır. Diğer modun kaydı, başarımların, vardiya geçmişin ve Sonsuz Nöbet rekorların korunur.
 - Paneldeki **Tüm Verileri ve Başarımları Sil** seçeneği ayrıca onay ister. **Tümünü sil** ile onaylarsan iki modun kayıtları, geçmiş, başarımlar ve rekorlar silinir. Yalnızca dil ve ses tercihlerin kalır.
 
+## Kayıt yedekleme ve geri yükleme
+
+Ana menüde veya **Esc** menüsünde **Başarımlar** düğmesiyle **Nöbetçi Sicili**’ni aç.
+
+1. **Kaydı Dışa Aktar** ile JSON dosyasını bilgisayarına kaydet. Yedek, iki modun ilerlemesini, kişisel rekorlarını, tüm başarımlarını, son beş vardiyanı ve ses tercihini içerir.
+2. Kaydı taşımak istediğin tarayıcı veya Windows uygulamasında aynı paneli aç. **İçe Aktar** ile oyunun ürettiği JSON dosyasını seç. Dosya sınırı 64 KiB.
+3. Mevcut ilerlemenin yerine yedeği yüklemek istiyorsan **Geri yükle** ile onayla. Oyun ana menüye döner. İptal edersen veya dosya geçersizse mevcut kayıt korunur.
+
+Sürüm bilgisi taşıyan JSON yedekleri v1.2.2 ile başlar. İlk yedek biçiminin sürüm numarası 1’dir. Eski bir kaydı taşımak için önce aynı profil ve adreste güncel sürümü açıp yedek al. Steam Cloud eşitlemesi yoktur. Tarayıcı ve Windows kayıtları otomatik olarak birbirine aktarılmaz.
+
+**Depolama uyarısı** görürsen oyunu yenilemeden yedeğini dışa aktar. Depolama engellendiğinde, kota dolduğunda veya yerel kayıt bozuksa oyun bellekte sürer. Gizli pencerede oturum bittiğinde kayıt kaybolabilir. Normal bir pencerede yerel depolamaya izin verip yedeği içe aktarabilirsin.
+
 ## Hava ve kirlenme
 
 **HAVA** iki modda da 100 puanla başlar. Reddetmen gereken birini onaylarsan 25 puan kaybedersin. Hatalı ret havayı etkilemez. Her yeni günün başında 10 puan geri gelir. Gösterge 100’ü geçmez. 50 ve altında kehribar rengine, 25 ve altında kırmızıya döner. Her iki eşikte de sığınak uğultusunun tonu koyulaşır, müzik hafifçe geri çekilir. Kritik değeri okumayı kolaylaştırmak için kırmızı uyarının kontrastı artırıldı. Puan sıfıra indiği anda **Sığınak Kirlendi** sonucu sicile işlenir ve nöbet biter.
@@ -108,7 +122,7 @@ Her başvuruda ölçüm gizlidir. **Radyasyon Tara** ile yaklaşık 0,68 saniyed
 - Hikâyede gider sonrası kasa 0 veya üstündeyse bakiye ertesi güne devreder. Negatifse vardiya iflasla biter. İflas veya beşinci günün ardından **Yeni Vardiya Başlat** ilk güne döndürür.
 - Gün, başvuru sırası, karar sayıları, kasa, hava, tamamlanmış tarama, bülten durumu, özel seçimler ve ses tercihi tarayıcının `localStorage` alanına yazılır. Yenileme sırasında son kararı tekrar veremezsin. Rapora dönersen gider ikinci kez kesilmez.
 - Duraklatma menüsünde **Yeni vardiya** seçeneğiyle yalnızca etkin moddaki ilerlemeyi sıfırlayabilirsin. Onay penceresinde **Sıfırla** ilk güne döner ve ses tercihini korur. **Vazgeç** önceki menüye döner.
-- Kayıt, kullanılan tarayıcı profiline ve adrese bağlıdır. Yerel dosya ve GitHub Pages kayıtları birbirinden ayrıdır. Depolama engellendiğinde oyun uyarı gösterir ve o oturumda çalışmaya devam eder. Sekmeyi yenilersen kayıt kaybolabilir.
+- Yerel kayıt tarayıcı profiline ve adrese bağlıdır. GitHub Pages, yerel dosya ve Windows uygulaması arasında geçiş yaparken [JSON yedeği](#kayıt-yedekleme-ve-geri-yükleme) kullanabilirsin.
 
 ## Sığınak değerlendirmesi
 
@@ -122,14 +136,14 @@ Hikâyede beşinci günü hava tükenmeden ve borçsuz bitirirsen 30 dosyadaki d
 
 Hava kaldığı sürece hikâye finalinde önce iflas, ardından ceza eşiği kontrol edilir. Dördüncü yanlışta ceza 60 krediye ulaşır ve sonuç **Sınır İhlali** olur. Rüşvet alındığında en iyi sonuç **Şüpheli Nöbetçi** olur.
 
-v0.2–1.2.0 arasındaki kayıtlar desteklenir. Hava değeri kayıtlıysa korunur, eksikse 100 puanla devam edersin. Aynı profilde ve adreste v0.2–v0.8 kayıtları `sinir-kontrolu-2048:shift-v5` biçimine aktarılır. v0.9, v1.0, v1.1 ve v1.2 bu biçimi zaten kullanır. Yalnızca eski kayıttan doğrulanabilen başarımlar açılır. Tarama yapıldığına dair kayıt yoksa **Geiger Gözcüsü** verilmez. Üçüncü günü borçsuz tamamlayan eski bir kayıttan dördüncü güne geçebilirsin. Önceki kayıtta bulunmayan seçimler boş bırakılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
+v0.2–1.2.1 arasındaki yerel kayıtlar desteklenir. Hava değeri kayıtlıysa korunur, eksikse 100 puanla devam edersin. Aynı profilde ve adreste v0.2–v0.8 kayıtları `sinir-kontrolu-2048:shift-v5` biçimine aktarılır. v0.9, v1.0, v1.1 ve v1.2 bu biçimi zaten kullanır. Yalnızca eski kayıttan doğrulanabilen başarımlar açılır. Tarama yapıldığına dair kayıt yoksa **Geiger Gözcüsü** verilmez. Üçüncü günü borçsuz tamamlayan eski bir kayıttan dördüncü güne geçebilirsin. Önceki kayıtta bulunmayan seçimler boş bırakılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
 
 ## Windows x64 sürümünü indirme
 
-1. [v1.2.1 sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.1) **Border-Control-2048-1.2.1-Windows-x64.zip** ve **SHA256SUMS.txt** dosyalarını indir.
+1. [v1.2.2 sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.2) **Border-Control-2048-1.2.2-Windows-x64.zip** ve **SHA256SUMS.txt** dosyalarını indir.
 2. [Dosya doğrulama ve SmartScreen adımlarını](steam_store/PUBLISH_STEPS.md) izle. Arşivde imzasız `Border Control 2048.exe` ve sürümün Git kimliğini taşıyan `RELEASE_MANIFEST.json` yer alır. Kurulum gerekmez.
 
-[Publish verified game](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) iş akışı sürüm etiketinde Windows ve fragman işlerini birlikte başlatır. İki iş de geçerse v1.2.1 için kalıcı indirmeleri yayımlar. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) ayrı çalıştırılırsa yalnızca test amaçlı geçici bir EXE arşivi üretir.
+[Publish verified game](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) iş akışı sürüm etiketinde Windows ve fragman işlerini birlikte başlatır. İki iş de geçerse v1.2.2 için kalıcı indirmeleri yayımlar. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) ayrı çalıştırılırsa yalnızca test amaçlı geçici bir EXE arşivi üretir.
 
 Electron paketi GitHub'ın Windows makinesinde oluşturulur. İş akışı önce EXE adını, sürümü ve gömülü simgeyi, ardından uygulamanın açılışını ve kayıt erişimini denetler. Oyuncunun bilgisayarında derleme araçlarına ihtiyaç yoktur. Taşınabilir uygulama açılırken geçici dizin kullanır. Windows kayıtları, önceki sürümle aynı `%APPDATA%\Sinir-Kontrolu-2048` profilinde tutulur. Tarayıcı kayıtları ayrıdır.
 
@@ -151,7 +165,7 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 ## Fragman ve SteamPipe
 
-[İngilizce oynanış fragmanını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.2.1/Border-Control-2048-1.2.1-1080p.mp4). Bu 54 saniyelik sesli kayıt oyun içinden alınmıştır. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
+[İngilizce oynanış fragmanını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.2.2/Border-Control-2048-1.2.2-1080p.mp4). Bu 54 saniyelik sesli kayıt oyun içinden alınmıştır. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
 
 [SteamPipe kılavuzunda](steam_store/steampipe/README.md) Windows paketini hazırlama, dosya listesini önizleme ve SteamCMD ile yükleme adımları yer alır. VDF dosyalarında uygulama ve depo kimlikleri yer tutucudur. GitHub Actions, Steam'e yükleme veya dal değişikliği yapmaz.
 
@@ -161,9 +175,10 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 | --- | --- |
 | `index.html` | Başlık çizimi, mod seçimi, telsiz bülteni, hava göstergesi, kontrol masası, belge, kitapçık, rapor ve final |
 | `style.css` | Metal ve kâğıt yüzeyler, ekran ölçeği, tarama ve damga animasyonları |
-| `game.js` | 30 başvuru ve portre, hikâye ve Sonsuz Nöbet, hava, kurallar, seçimler, puanlama, ses, kayıt, yerel başarımlar, vardiya geçmişi ve kontroller |
+| `game.js` | 30 başvuru ve portre, hikâye ve Sonsuz Nöbet, hava, kurallar, seçimler, puanlama, ses, otomatik kayıt, JSON yedekleri, yerel başarımlar, vardiya geçmişi ve kontroller |
 | `README.md` | Kullanım ve yayın rehberi |
 | [Destek](steam_store/SUPPORT_FAQ.md) | Kayıtlar, Windows uyarıları, erişilebilirlik ve hata bildirimleri için TR/EN yanıtlar |
+| `scripts/smoke-test.cjs` | Ek paket gerektirmeyen hızlı oyun testi |
 | `scripts/shift.test.cjs` | Hikâye, HAVA ve Sonsuz Nöbet kurallarının otomatik testleri |
 | `scripts/distribution-check.cjs` · `scripts/distribution-check.test.cjs` | Yerel bağlantı ve SteamPipe kontrolleri ile bozuk örnekler |
 | [Basın kiti](steam_store/PRESS_KIT.md) | İki dilde tanıtım metinleri, fragman, kapsüller ve on Full HD oyun görüntüsü |
@@ -195,7 +210,13 @@ node scripts/build-release-bundle.cjs --commit (git rev-parse HEAD) --out dist/R
 
 ## Hızlı doğrulama
 
-Proje kökünde Node.js 24 ile önce `node scripts/shift.test.cjs` çalıştır. Hikâye ve Sonsuz Nöbet testleri, Windows paketi, fragman ve GitHub sürümünün her birinde yayın denetiminden önce otomatik çalışır.
+Proje kökünde Node.js 24 ile tek komut çalıştır. Ek paket veya npm kurulumu gerekmez.
+
+```sh
+node scripts/smoke-test.cjs
+```
+
+Windows paketi, fragman ve GitHub yayın iş akışları hızlı testi, `node scripts/shift.test.cjs` ile vardiya testlerini, yayın denetimini ve dağıtım testlerini ayrı ayrı çalıştırır.
 
 Dağıtım kontrolleri beş mağaza belgesi ile iki ses belgesinin yerel bağlantılarını, iki rehberdeki son beş kontrolün aynı olduğunu ve iki SteamPipe şablonunu çevrimdışı doğrular. Bu kontrolleri bozuk örneklerle sınamak için `node scripts/distribution-check.test.cjs` çalıştır. Test yalnız geçici klasördeki kopyaları değiştirir. GitHub Actions her iki komutu da paketlemeden önce çalıştırır.
 
@@ -224,4 +245,4 @@ Hava ve iflası ayrı denemek için ilk gün `aaaaaa` kararlarını ver. Üçün
 
 Hatasız oyunda 30 doğru ve 200 krediyle **Örnek Memur** olur, **Kusursuz Vardiya** başarımını açarsın. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
 
-v1.2.1, ilk kararlı sürümün kayıtlarıyla uyumludur. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.
+v1.2.2, önceki yerel kayıtları destekler. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında otomatik kayıt eşitleme içermez.

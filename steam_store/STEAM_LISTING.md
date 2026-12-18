@@ -31,7 +31,7 @@ Rüşvet almadan beş günü tamamlayıp **Temiz Eller** başarımını kazanabi
 
 **Sonsuz Nöbet’te kaç gün dayanabilirsin?** Her sabah altı kişi kapıda. 30 başvurunun sırası karışır, dördüncü günden itibaren radyasyon sınırı düşer. Gün sonu raporunda yarının sınırına ve rekorlarına bak. Kasa eksiye indiği anda nöbetin biter. Hikâyene kaldığın yerden dönebilir, sonra en iyi gün ve doğru karar rekorlarını geçmeyi deneyebilirsin.
 
-Tek oyunculu bu 2D simülasyonda bütün kontroller aynı masada. Fareyle veya klavyeyle oyna. Tab ile düğmeler arasında dolaş, tam ekrana geç, Esc ile duraklat ve oyun sırasında Türkçe ile İngilizce arasında geçiş yap. İlerlemen otomatik olarak cihazına kaydedilir.
+Tek oyunculu bu 2D simülasyonda bütün kontroller aynı masada. Fareyle veya klavyeyle oyna. Tab ile düğmeler arasında dolaş, tam ekrana geç, Esc ile duraklat ve oyun sırasında Türkçe ile İngilizce arasında geçiş yap. Oyun ilerlemeni cihazına kaydeder. Nöbetçi Sicili’nden yedek alıp başka bir bilgisayarda devam edebilirsin.
 
 ## English
 
@@ -64,15 +64,15 @@ Can you earn **Clean Hands** by finishing all five days without taking a bribe? 
 
 **How long can you last in Endless Shift?** Face six people each morning from a shuffled pool of 30. The radiation limit drops from day four onward. Check the evening report for tomorrow’s limit and your personal bests. Go into debt and your run ends on the spot. Separate saves let you return to your story, then try to beat your best day and correct call count.
 
-In this 2D single-player sim, everything you need fits on one screen. Play with a mouse or use Tab to move between buttons. Go fullscreen, pause with Esc or switch between English and Turkish mid-shift. Your progress saves automatically on your device.
+In this 2D single-player sim, everything you need fits on one screen. Play with a mouse or use Tab to move between buttons. Go fullscreen, pause with Esc or switch between English and Turkish mid-shift. The game saves your progress locally. Export a backup from the Officer File to continue on another computer.
 
 ---
 
-## Ekip içi hazırlık notları · v1.2.1
+## Ekip içi hazırlık notları · v1.2.2
 
 Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir. Yüklemeleri ve Windows testlerini [yayın kontrol listesinden](LAUNCH_CHECKLIST.md) takip edin.
 
-Hikâyedeki [sekiz başarım](ACHIEVEMENTS.json), vardiya geçmişi ve Sonsuz Nöbet rekorları yerel olarak saklanır. Steamworks bağlantısı bulunmadığı için mağazada Steam Başarımları veya Steam Cloud desteğini işaretlemeyin.
+Hikâyedeki [sekiz başarım](ACHIEVEMENTS.json), vardiya geçmişi ve Sonsuz Nöbet rekorları yerel olarak saklanır. Sürümlü JSON dosyasıyla aktarımı oyuncu başlatır ve onaylar. Steamworks bağlantısı bulunmadığı için mağazada Steam Başarımları veya Steam Cloud desteğini işaretlemeyin.
 
 Steam Input için [örnek klavye eşlemesini](../README.md#steam-input-ile-örnek-tuş-eşlemesi) kullanabilirsiniz. Oyun yerel Gamepad API desteği sunmaz. Tek başına bu eşlemeye dayanarak tam veya kısmi kontrolcü desteği beyan etmeyin.
 

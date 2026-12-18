@@ -1,6 +1,6 @@
 # Sınır Kontrolü: 2048 — Ses kılavuzu
 
-**v1.2.1** · Bu sürüm dört kısa efekt ve iki stereo döngü içerir. [Ses kaynakları ve ölçümler](LICENSES.md) dosyasında altı MP3’ün üretim bilgilerini ve SHA-256 değerlerini bulabilirsin.
+**v1.2.2** · Bu sürüm dört kısa efekt ve iki stereo döngü içerir. [Ses kaynakları ve ölçümler](LICENSES.md) dosyasında altı MP3’ün üretim bilgilerini ve SHA-256 değerlerini bulabilirsin.
 
 [Ses-Karsilastirmasi.mp3](../steam_store/Ses-Karsilastirmasi.mp3) 24 saniyelik bir dinleme örneğidir. İlk 12 saniye v1.1.1, son 12 saniye v1.2.0. Bu sürüm v1.2.0 seslerini korur. Karşılaştırma kaydını `steam_store/` altında tut. Oyun yalnız `audio/` altındaki altı özgün MP3’ü kullanır.
 

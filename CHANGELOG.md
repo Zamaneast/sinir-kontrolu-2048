@@ -1,5 +1,21 @@
 # Sınır Kontrolü: 2048 · Border Control: 2048
 
+## v1.2.2 · Kayıt yedekleme / Save backups
+
+**TR**
+
+- Ana menüden veya Esc menüsünden **Nöbetçi Sicili**’ni aç. **Kaydı Dışa Aktar** ile iki modun ilerlemesini, rekorlarını, başarımlarını, son beş vardiyanı ve ses tercihini tek bir JSON dosyasına kaydet.
+- **İçe Aktar** ile yedeği seç. Onaylarsan oyun kayıtları geri yükler ve ana menüye döner. Geçersiz dosyalar ve iptal edilen işlemler mevcut kaydı değiştirmez.
+- Depolama engelliyse, kota dolduysa veya yerel kayıt bozuksa oyun bellekte sürer. Durum notunu gördüğünde sekmeyi kapatmadan yedek al.
+- v0.2–v1.2.1 yerel kayıtları destekleniyor. Sürüm bilgisi taşıyan JSON yedekleri v1.2.2 ile başlıyor. Steam Cloud bağlantısı yok.
+
+**EN**
+
+- Open the **Officer File** from the main menu or the Esc menu. **Export Save** writes progress in both modes, personal bests, achievements, the last five shifts and your sound preference to one JSON file.
+- Choose **Import Save** and select a backup. Confirm to restore it and return to the main menu. Cancelling or selecting an invalid file leaves the current save intact.
+- If storage is blocked, full or corrupt, the game keeps running in memory. When the status message appears, export a backup before closing the tab.
+- Local saves from v0.2 through v1.2.1 remain compatible. Versioned JSON backups start with v1.2.2. There is no Steam Cloud sync.
+
 ## v1.2.1 · Klavye ve vardiya özeti / Keyboard controls and shift summaries
 
 **TR**

@@ -1,6 +1,6 @@
 # Audio provenance · Ses kaynakları
 
-## Sınır Kontrolü 2048 · v1.2.1
+## Sınır Kontrolü 2048 · v1.2.2
 
 The original six tracks and playback settings are unchanged from v1.2.0. The [24-second comparison](../steam_store/Ses-Karsilastirmasi.mp3) plays v1.1.1 for 12 seconds and v1.2.0 for 12 seconds. It is a listening reference outside the game package.
 

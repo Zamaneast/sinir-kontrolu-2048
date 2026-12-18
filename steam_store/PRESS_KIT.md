@@ -1,9 +1,9 @@
 # Sınır Kontrolü: 2048 / Border Control: 2048
 
-**Basın kiti / Press kit** · v1.2.1 · Web / Windows x64 · Türkçe / English · Zamaneast
+**Basın kiti / Press kit** · v1.2.2 · Web / Windows x64 · Türkçe / English · Zamaneast
 <br>Belge denetimi ve karar simülasyonu / Document inspection and decision simulation
 
-[Oyna / Play](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Windows x64](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.1) · [Fragman / Trailer · 1080p MP4 · 54 s](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.2.1/Border-Control-2048-1.2.1-1080p.mp4) · [Görseller / Artwork](https://github.com/Zamaneast/sinir-kontrolu-2048/tree/v1.2.1/steam_store/capsules) · [Logo](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/capsules/library_logo_1280x720.png)
+[Oyna / Play](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Windows x64](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.2) · [Fragman / Trailer · 1080p MP4 · 54 s](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.2.2/Border-Control-2048-1.2.2-1080p.mp4) · [Görseller / Artwork](https://github.com/Zamaneast/sinir-kontrolu-2048/tree/v1.2.2/steam_store/capsules) · [Logo](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/capsules/library_logo_1280x720.png)
 
 [Destek ve hata bildirimi / Support and bug reports](SUPPORT_FAQ.md)
 
@@ -27,7 +27,7 @@
 
 - Beş günlük hikâyede 30 başvuru / A five-day story with 30 applicants
 - Sonsuz Nöbet’te günde altı kişi, giderek sıkılaşan radyasyon sınırı ve kişisel rekorlar / Endless Shift with six arrivals a day, tighter radiation limits and personal bests
-- İki modda ortak hava kuralları, ayrı kayıtlar / The same air rules in both modes, with separate saves
+- İki ayrı kayıt ve taşınabilir JSON yedeği / Separate saves for both modes and a portable JSON backup
 - Masada değişen kâğıt ve damga sesleri, hava azaldıkça koyulaşan sığınak uğultusu / Varied paper and stamp sounds and a bunker hum that darkens as the air runs low
 - Vicdani ikilemler ve rüşvet teklifi / Moral dilemmas and a bribe
 - Fare veya klavye ile oynanış / Mouse or keyboard controls
@@ -37,8 +37,8 @@
 
 | Sahne / Scene | Türkçe | English |
 | --- | --- | --- |
-| Mira’nın belgesi / Mira’s permit | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/TR/01-mira.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/EN/01-mira.jpg) |
-| Ret damgası / Denied entry | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/TR/02-reject.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/EN/02-reject.jpg) |
-| Yüksek doz / High reading | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/TR/03-high.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/EN/03-high.jpg) |
-| Rüşvet / The bribe | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/TR/06-offer.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/EN/06-offer.jpg) |
-| Nöbetçi Sicili / Officer file | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/TR/09-awards.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.1/steam_store/screenshots/EN/09-awards.jpg) |
+| Mira’nın belgesi / Mira’s permit | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/TR/01-mira.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/EN/01-mira.jpg) |
+| Ret damgası / Denied entry | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/TR/02-reject.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/EN/02-reject.jpg) |
+| Yüksek doz / High reading | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/TR/03-high.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/EN/03-high.jpg) |
+| Rüşvet / The bribe | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/TR/06-offer.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/EN/06-offer.jpg) |
+| Nöbetçi Sicili / Officer file | [TR · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/TR/09-awards.jpg) | [EN · JPG](https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/v1.2.2/steam_store/screenshots/EN/09-awards.jpg) |

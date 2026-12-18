@@ -57,6 +57,7 @@ const COPY = {
   unavailable: ["Desteklenmiyor","Unavailable"],
   startOver: ["Yeni vardiya","New shift"],
   archive: ["Nöbetçi sicili","Officer file"],
+  story: ["Ana hikâye","Story"],
   awards: ["Başarımlar","Achievements"],
   earnedAward: ["Başarım açıldı","Achievement unlocked"],
   locked: ["Kilitli","Locked"],
@@ -73,8 +74,23 @@ const COPY = {
   eraseTitle: ["Sicili tamamen sil?","Erase the entire file?"],
   eraseMessage: ["İki modun kaydı, rekorlar, sicil ve başarımlar silinecek. Dil ve ses ayarların korunacak.","Both saves, records, history and achievements will be erased. Language and sound settings will be kept."],
   eraseYes: ["Tümünü sil","Erase all"],
-  storageShort: ["Kayıt kapalı","Saving disabled"],
-  storageLong: ["Kayıt kapalı. Bu oturum saklanmayacak.","Saving is disabled. Progress will be lost."],
+  storageShort: ["Oturumluk kayıt","Session save"],
+  storageLong: ["Oturumluk kayıt. Sicilden yedek alabilirsin.","Session only. Export a backup from your file."],
+  repaired: ["Kayıt okunamadı. Yeni bir kayıt açıldı.","Save unreadable. A new save has been opened."],
+  repairedPart: ["Kayıttaki eksik alanlar onarıldı.","Missing save data was repaired."],
+  exportSave: ["Kaydı Dışa Aktar","Export Save"],
+  importSave: ["İçe Aktar","Import Save"],
+  exportLabel: ["Kaydı Dışa Aktar · JSON yedeği indir","Export Save · Download a JSON backup"],
+  importLabel: ["İçe Aktar · JSON yedeği seç","Import Save · Choose a JSON backup"],
+  exportStarted: ["Yedek hazır. İndirmeleri kontrol et.","Backup ready. Check your downloads."],
+  exportFailed: ["Yedek oluşturulamadı. Kaydın değişmedi.","Could not create a backup. Your save is unchanged."],
+  badBackup: ["Geçersiz veya uyumsuz yedek. Kaydın değişmedi.","Invalid or incompatible backup. Your save is unchanged."],
+  readBackup: ["Yedek kontrol ediliyor…","Checking backup…"],
+  restoreTitle: ["Yedek geri yüklensin mi?","Restore this backup?"],
+  restoreMessage: ["İki modun ilerlemesi, rekorlar, başarımlar, sicil ve ses ayarı bu yedekle değişecek. Ana menüye döneceksin.","This replaces both saves, records, achievements, history and sound preference. You’ll return to the main menu."],
+  restoreTemp: ["Kayıt yalnızca bu oturumda kullanılabilir.","This save may only last for this session."],
+  restoreYes: ["Geri yükle","Restore"],
+  restored: ["Yedek geri yüklendi.","Backup restored."],
   day: ["GÜN","DAY"],
   dayNumber: ["{0}. GÜN","DAY {0}"],
   date: ["{0} ARALIK 2048","{0} DECEMBER 2048"],
@@ -545,58 +561,53 @@ function validEndless(s) {
   const {wrong, correct} = totals(s);
   return Number.isInteger(wrong) && wrong >= s.wrong && s.streak >= 0 && s.streak <= s.longest && s.longest <= correct;
 }
-function readShift() {
-  try {
-    const current = localStorage.getItem(SAVE) ?? localStorage.getItem(CAMPAIGN_SAVE);
-    const raw = current ?? localStorage.getItem(OLD_SAVE);
-    const legacy = raw === null;
-    const s = JSON.parse(raw ?? localStorage.getItem(PREVIOUS_SAVE));
-    if (!s || typeof s !== "object") return emptySlot();
-    if (s.endless) return emptySlot();
-    if (!validAir(s.airQuality)) s.airQuality = 100;
-    if (!validEndless(s.endlessShift)) s.endlessShift = null;
-    for (const key of ["bestEndlessDay", "bestEndlessCorrect"]) {
-      if (!Number.isSafeInteger(s[key]) || s[key] < 0) s[key] = 0;
+const MAX_BACKUP_BYTES = 64 * 1024;
+const BACKUP_FORMAT = "sinir-kontrolu-2048";
+const BACKUP_VERSION = 1;
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+let readBlocked = false;
+let sessionOnly = false;
+let repairedSave = false;
+
+// Older slots are upgraded on a detached object. Never change live state while
+// checking an import, and never turn an invalid file into a blank valid game.
+function parseCampaign(s, source) {
+  if (!isRecord(s) || s.endless) return null;
+  const legacy = source === PREVIOUS_SAVE;
+  if (legacy || source === OLD_SAVE) {
+    if (s.day > 3) return null;
+    // Legacy saves contain totals only. Leave past events unknown rather than
+    // inventing a decision or playing a bulletin in the middle of a queue.
+    s.choices = {};
+    s.surgeSeen = false;
+    s.briefed = processed(s) > 0 || s.scanned;
+  }
+  if (!s.choices || typeof s.choices !== "object" || Array.isArray(s.choices)
+      || typeof s.briefed !== "boolean" || typeof s.surgeSeen !== "boolean"
+      || (!s.briefed && (processed(s) || s.scanned))) return null;
+  if (DAYS[s.day - 1] && [s.day, s.correct, s.wrong, s.carry, s.credits].every(Number.isSafeInteger)
+      && s.correct >= 0 && s.wrong >= 0 && processed(s) <= PER_DAY
+      && s.carry >= 0 && s.carry <= (s.day - 1) * (PER_DAY * AWARD - COST)
+      && s.credits === s.carry + netChange(s)
+      && typeof s.sound === "boolean" && typeof s.scanned === "boolean") {
+    const { count, wrong, correct } = totals(s);
+    if (!Number.isInteger(wrong) || wrong < s.wrong || (s.scanned && settled(s))) return null;
+    const events = CASES.flat().slice(0,count).map(p => p.event);
+    if (Object.keys(s.choices).some(key => !events.includes(key) || typeof s.choices[key] !== "boolean")
+        || Object.values(s.choices).filter(Boolean).length > wrong
+        || (events.includes("bribe") && typeof s.choices.bribe !== "boolean")
+        || (s.day === 4 && s.choices.bribe && !s.wrong)) return null;
+    if (legacy) {
+      if (!count && !s.scanned) return emptySlot(s.sound);
+      // The old record lacks decision order. Never guess a streak after a mistake.
+      const known = wrong === 0 ? correct : s.wrong === 0 ? s.correct : 0;
+      return { ...s, active: true, streak: known, longest: known, partial: wrong > 0 };
     }
-    if (s.endlessShift) {
-      s.bestEndlessDay = Math.max(s.bestEndlessDay, s.endlessShift.day);
-      s.bestEndlessCorrect = Math.max(s.bestEndlessCorrect, totals(s.endlessShift).correct);
-    }
-    if (current === null) {
-      if (s.day > 3) return emptySlot();
-      // Legacy saves contain totals only. Leave past events unknown rather than
-      // inventing a decision or playing a bulletin in the middle of a queue.
-      s.choices = {};
-      s.surgeSeen = false;
-      s.briefed = processed(s) > 0 || s.scanned;
-    }
-    if (!s.choices || typeof s.choices !== "object" || Array.isArray(s.choices)
-        || typeof s.briefed !== "boolean" || typeof s.surgeSeen !== "boolean"
-        || (!s.briefed && (processed(s) || s.scanned))) return emptySlot();
-    if (s && DAYS[s.day - 1] && [s.day, s.correct, s.wrong, s.carry, s.credits].every(Number.isSafeInteger)
-        && s.correct >= 0 && s.wrong >= 0 && processed(s) <= PER_DAY
-        && s.carry >= 0 && s.carry <= (s.day - 1) * (PER_DAY * AWARD - COST)
-        && s.credits === s.carry + netChange(s)
-        && typeof s.sound === "boolean" && typeof s.scanned === "boolean") {
-      const { count, wrong, correct } = totals(s);
-      if (!Number.isInteger(wrong) || wrong < s.wrong || (s.scanned && settled(s))) return emptySlot(s.sound);
-      const events = CASES.flat().slice(0,count).map(p => p.event);
-      if (Object.keys(s.choices).some(key => !events.includes(key) || typeof s.choices[key] !== "boolean")
-          || Object.values(s.choices).filter(Boolean).length > wrong
-          || (events.includes("bribe") && typeof s.choices.bribe !== "boolean")
-          || (s.day === 4 && s.choices.bribe && !s.wrong)) return emptySlot(s.sound);
-      if (legacy) {
-        if (!count && !s.scanned) return emptySlot(s.sound);
-        // The old record lacks decision order. Never guess a streak after a mistake.
-        const known = wrong === 0 ? correct : s.wrong === 0 ? s.correct : 0;
-        return { ...s, active: true, streak: known, longest: known, partial: wrong > 0 };
-      }
-      if (typeof s.active === "boolean" && typeof s.partial === "boolean"
-          && (s.active || (!count && !s.scanned)) && [s.streak,s.longest].every(Number.isSafeInteger)
-          && s.streak >= 0 && s.streak <= s.longest && s.longest <= correct) return s;
-    }
-  } catch { /* Unsupported storage or an interrupted write. */ }
-  return emptySlot();
+    if (typeof s.active === "boolean" && typeof s.partial === "boolean"
+        && (s.active || (!count && !s.scanned)) && [s.streak,s.longest].every(Number.isSafeInteger)
+        && s.streak >= 0 && s.streak <= s.longest && s.longest <= correct) return s;
+  }
+  return null;
 }
 const finished = s => s.airQuality <= 0 || (s.endless ? s.credits < 0 :
   settled(s) && (s.credits < 0 || s.day === DAYS.length));
@@ -666,14 +677,69 @@ function recordProgress(s, scannedRejection = false) {
   }
   return earned;
 }
-function loadShift() {
-  const s = readShift();
+// A local save can be repaired field by field. Portable backups must match
+// this schema completely, including the nested run and every archive row.
+const storyFields = Object.keys(newShift());
+const runFields = storyFields.filter(k => !["endlessShift","sound","achievements","history",
+  "bestEndlessDay","bestEndlessCorrect"].includes(k)).concat("endless", "deck", "permits");
+const rowFields = ["date","day","credits","correct","wrong","bribe","rank","endless"];
+function onlyFields(value, fields) {
+  return isRecord(value) && Object.keys(value).every(key => fields.includes(key));
+}
+function usableRun(run) {
+  return onlyFields(run, runFields) && isRecord(run.choices) && validEndless(run)
+    && typeof run.partial === "boolean" && typeof run.surgeSeen === "boolean"
+    && typeof run.filed === "boolean" && run.filed === finished(run);
+}
+function normalizeShift(raw, source) {
+  const s = parseCampaign(raw, source);
+  if (!s) return null;
+  for (const key of Object.keys(s)) if (!storyFields.includes(key)) delete s[key];
+  if (!validAir(s.airQuality)) s.airQuality = 100;
+  if (!usableRun(s.endlessShift)) s.endlessShift = null;
+  for (const key of ["bestEndlessDay", "bestEndlessCorrect"]) {
+    if (!Number.isSafeInteger(s[key]) || s[key] < 0) s[key] = 0;
+  }
+  if (s.endlessShift) {
+    s.bestEndlessDay = Math.max(s.bestEndlessDay, s.endlessShift.day);
+    s.bestEndlessCorrect = Math.max(s.bestEndlessCorrect, totals(s.endlessShift).correct);
+  }
   s.achievements = Array.isArray(s.achievements)
     ? [...new Set(s.achievements.filter(id => awardById.has(id)))] : [];
-  s.history = Array.isArray(s.history) ? s.history.filter(validSummary).slice(0, 5) : [];
+  s.history = Array.isArray(s.history) ? s.history.filter(row => onlyFields(row, rowFields)
+    && (row.endless === undefined || typeof row.endless === "boolean") && validSummary(row)).slice(0, 5) : [];
   s.filed = s.filed === true && finished(s) && s.history.length > 0;
   recordProgress(s);
   return s;
+}
+
+function loadShift() {
+  readBlocked = repairedSave = false;
+  for (const key of [SAVE, CAMPAIGN_SAVE, OLD_SAVE, PREVIOUS_SAVE]) {
+    let value;
+    try {
+      value = localStorage.getItem(key);
+    } catch {
+      // If reads alone are blocked, don't overwrite an unseen valid slot.
+      readBlocked = true;
+      break;
+    }
+    if (value === null) continue;
+    try {
+      if (value.length > MAX_BACKUP_BYTES) throw new Error("Size");
+      const raw = JSON.parse(value);
+      const current = key === SAVE && isRecord(raw) && "airQuality" in raw;
+      const before = current ? JSON.stringify(raw) : null;
+      const result = normalizeShift(raw, key);
+      if (result) {
+        repairedSave = current && before !== JSON.stringify(result);
+        return result;
+      }
+    } catch { /* The notification below also covers truncated JSON. */ }
+    repairedSave = true;
+    break;
+  }
+  return emptySlot();
 }
 function profile(s) {
   const { sound, achievements, history, bestEndlessDay, bestEndlessCorrect } = s;
@@ -694,16 +760,46 @@ function snapshot(story, run) {
   for (const key of Object.keys(shared)) delete endlessShift[key];
   return { ...story, ...shared, endlessShift };
 }
-function save() {
+function encodeBackup(story, run) {
+  return JSON.stringify({ format: BACKUP_FORMAT, version: BACKUP_VERSION, save: snapshot(story, run) }, null, 2);
+}
+function decodeBackup(contents) {
+  if (typeof contents !== "string" || contents.length > MAX_BACKUP_BYTES) return null;
   try {
-    // One synchronous write commits the decision, credits, awards and history together.
-    localStorage.setItem(SAVE, JSON.stringify(snapshot(parkedStory, state)));
-    $("storage-warning").hidden = true;
-    $("menu-warning").hidden = true;
-  } catch {
-    $("storage-warning").hidden = false;
-    $("menu-warning").hidden = false;
-  }
+    const data = JSON.parse(contents);
+    if (!onlyFields(data, ["format","version","save"]) || data.format !== BACKUP_FORMAT ||
+        data.version !== BACKUP_VERSION || !onlyFields(data.save, storyFields)) return null;
+    const raw = data.save;
+    if (Object.keys(raw).length !== storyFields.length || raw.bestEndlessDay > 2900000 ||
+        raw.bestEndlessCorrect > raw.bestEndlessDay * PER_DAY ||
+        (!raw.active && (raw.briefed || raw.airQuality !== 100)) ||
+        (raw.scanned && finished(raw))) return null;
+    const before = JSON.stringify(raw);
+    const checked = normalizeShift(raw, SAVE);
+    return checked && before === JSON.stringify(checked) ? checked : null;
+  } catch { return null; }
+}
+
+// The active shift and the parked story are authoritative in memory. Menus,
+// downloads and mode switches never read stale data after a failed write.
+function persist(story, run) {
+  if (readBlocked) return false;
+  try {
+    localStorage.setItem(SAVE, JSON.stringify(snapshot(story, run)));
+    return true;
+  } catch { return false; }
+}
+function storageNote() {
+  const menu = $("menu-warning");
+  const note = sessionOnly ? "storageLong" : repairedSave ? (state.active ? "repairedPart" : "repaired") : "";
+  menu.hidden = !note;
+  menu.textContent = note ? t(note) : "";
+  $("storage-warning").hidden = !sessionOnly;
+}
+function save() {
+  // Don't overwrite an unreadable original just by opening the title screen.
+  sessionOnly = !repairedSave && !persist(parkedStory, state);
+  storageNote();
 }
 
 // The generated manifest embeds optional recordings, also usable over file://.
@@ -1512,6 +1608,7 @@ function selectArchiveTab(history) {
 function openArchive() {
   if (phase !== "title" && dialog !== "pause") return;
   dialog = "archive";
+  text("transfer-status", sessionOnly ? t("storageLong") : "");
   $("title-screen").inert = true;
   $("pause-dialog").hidden = true;
   renderArchive();
@@ -1519,6 +1616,7 @@ function openArchive() {
   selectArchiveTab(false);
 }
 function closeArchive() {
+  fileRequest++;
   $("archive-dialog").hidden = true;
   if (phase === "title") {
     dialog = null;
@@ -1536,8 +1634,66 @@ function cancelErase() {
   $("archive-dialog").hidden = false;
   focusOn("erase-data");
 }
-function eraseArchive() {
-  if (dialog !== "erase") return;
+// File reads are asynchronous. Leaving the archive or choosing another file
+// invalidates the previous read, including when the archive is opened again.
+let fileRequest = 0;
+let pendingRestore = null;
+function exportSave() {
+  if (dialog !== "archive") return;
+  try {
+    const data = encodeBackup(parkedStory, state);
+    const url = URL.createObjectURL(new Blob([data], { type:"application/json" }));
+    const link = document.createElement("a");
+    link.download = "sinir-kontrolu-2048-" + new Date().toISOString().replace(/[:.]/g,"-") + ".json";
+    link.href = url;
+    try {
+      link.click();
+      text("transfer-status", t("exportStarted"));
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+  } catch {
+    text("transfer-status", t("exportFailed"));
+  }
+}
+async function readBackup() {
+  const picker = $("save-file");
+  const file = picker.files[0];
+  picker.value = "";
+  if (!file || dialog !== "archive") return;
+  const ticket = ++fileRequest;
+  text("transfer-status", t("readBackup"));
+  let next = null;
+  try {
+    if (file.size > 0 && file.size <= MAX_BACKUP_BYTES && /\.json$/i.test(file.name))
+      next = decodeBackup(await file.text());
+  } catch { /* Unreadable files leave the current session intact. */ }
+  if (ticket !== fileRequest || dialog !== "archive") return;
+  if (!next) {
+    text("transfer-status", t("badBackup"));
+    focusOn("import-save");
+    return;
+  }
+  pendingRestore = next;
+  dialog = "restore";
+  $("archive-dialog").hidden = true;
+  $("restore-dialog").hidden = false;
+  const summary = slot => slot?.active ? t("dayNumber", slot.day) + " · " + money(slot.credits) : "—";
+  text("restore-story", summary(next));
+  text("restore-endless", summary(next.endlessShift));
+  text("restore-awards", next.achievements.length + " / " + ACHIEVEMENTS.length);
+  text("restore-message", t("restoreMessage") + (sessionOnly ? " " + t("restoreTemp") : ""));
+  focusOn("cancel-restore");
+}
+function cancelRestore() {
+  pendingRestore = null;
+  dialog = "archive";
+  $("restore-dialog").hidden = true;
+  text("transfer-status", sessionOnly ? t("storageLong") : "");
+  $("archive-dialog").hidden = false;
+  focusOn("import-save");
+}
+function replaceProgress(next) {
   cancelTimer();
   resetLamp();
   clearTimeout(noticeTimer);
@@ -1546,12 +1702,18 @@ function eraseArchive() {
   audio.stop();
   audio.resume();
   dialog = null;
-  $("erase-dialog").hidden = true;
+  $("erase-dialog").hidden = $("restore-dialog").hidden = true;
   $("console").classList.remove("frozen");
-  state = emptySlot(state.sound);
+  repairedSave = false;
+  state = next;
+  pendingRestore = null;
   parkedStory = null;
-  // Preserve sound and locale. Never clear unrelated storage on the Pages origin.
   showTitle();
+}
+function eraseArchive() {
+  if (dialog !== "erase") return;
+  replaceProgress(emptySlot(state.sound));
+  // Preserve sound and locale. Never clear unrelated storage on the Pages origin.
   try {
     for (const key of [CAMPAIGN_SAVE,OLD_SAVE,PREVIOUS_SAVE]) localStorage.removeItem(key);
   } catch { /* A restricted browser may only permit in-memory progress. */ }
@@ -1639,6 +1801,7 @@ function showTitle() {
     parkedStory = null;
   }
   phase = "title";
+  $("restore-status").hidden = true;
   $("title-screen").hidden = false;
   $("title-screen").inert = false;
   $("console").hidden = true;
@@ -1894,6 +2057,7 @@ function showReport() {
 }
 
 function startShift(next) {
+  repairedSave = false;
   cancelTimer();
   resetLamp();
   audio.stop();
@@ -1943,6 +2107,7 @@ function localize() {
   $("pause").title = t("pause");
   $("pause-lang").setAttribute("aria-label", t("switchLanguage"));
   soundSetting();
+  storageNote();
   fullscreenLabel();
   if (phase === "title") drawTitle();
   else {
@@ -2014,7 +2179,21 @@ $("title-awards").onclick = $("pause-awards").onclick = openArchive;
 $("archive-close").onclick = closeArchive;
 $("achievements-tab").onclick = () => selectArchiveTab(false);
 $("history-tab").onclick = () => selectArchiveTab(true);
+$("export-save").onclick = exportSave;
+$("import-save").onclick = () => {
+  if (dialog !== "archive") return;
+  fileRequest++;
+  $("save-file").click();
+};
+$("save-file").onchange = readBackup;
+$("cancel-restore").onclick = cancelRestore;
+$("confirm-restore").onclick = () => {
+  if (dialog !== "restore" || !pendingRestore) return;
+  replaceProgress(pendingRestore);
+  $("restore-status").hidden = false;
+};
 $("erase-data").onclick = () => {
+  fileRequest++;
   dialog = "erase";
   $("archive-dialog").hidden = true;
   $("erase-dialog").hidden = false;
@@ -2057,7 +2236,8 @@ document.addEventListener("keydown", event => {
   }
   if (key === "tab") {
     const panel = {title: "title-screen", radio: "radio-bulletin", report: "day-report", reset: "reset-dialog",
-      final: "final-screen", pause: "pause-dialog", archive: "archive-dialog", erase: "erase-dialog"}[dialog || phase] || "console";
+      final: "final-screen", pause: "pause-dialog", archive: "archive-dialog", erase: "erase-dialog",
+      restore: "restore-dialog"}[dialog || phase] || "console";
     const controls = [...$(panel).querySelectorAll("button:enabled")].filter(b => b.tabIndex >= 0 && b.getClientRects().length);
     const edge = event.shiftKey ? 0 : controls.length - 1;
     if (controls.length && (document.activeElement === controls[edge] || !controls.includes(document.activeElement))) {
@@ -2069,6 +2249,7 @@ document.addEventListener("keydown", event => {
   if (key === "escape") {
     event.preventDefault();
     if (dialog === "archive") closeArchive();
+    else if (dialog === "restore") cancelRestore();
     else if (dialog === "erase") cancelErase();
     else if (dialog === "reset") cancelReset();
     else if (dialog === "pause") resume();

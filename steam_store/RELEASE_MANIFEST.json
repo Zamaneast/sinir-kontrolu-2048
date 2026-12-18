@@ -1,7 +1,7 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "git": {
-    "ref": "refs/tags/v1.2.1"
+    "ref": "refs/tags/v1.2.2"
   },
   "steamImages": [
     {
@@ -80,6 +80,6 @@
     "productName": "Border Control 2048",
     "architecture": "x64",
     "file": "Border Control 2048.exe",
-    "version": "1.2.1"
+    "version": "1.2.2"
   }
 }
