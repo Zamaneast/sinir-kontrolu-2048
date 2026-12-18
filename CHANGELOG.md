@@ -1,5 +1,19 @@
 # Sınır Kontrolü: 2048 · Border Control: 2048
 
+## v1.2.0 · Sığınağın sesleri / Sounds of the shelter
+
+**TR**
+
+- Masaya düşen kâğıdın hışırtısı, damga vuruşları, telsiz paraziti ve Geiger tıkırtıları her seferinde biraz farklı duyulur. Kısa yansımalar sığınağın kapalı mekân hissini güçlendirir.
+- HAVA 50’ye ve 25’e indiğinde sığınak uğultusunun tonu koyulaşır. Ortam sesi ile müzik arasındaki yumuşak geçiş sürer.
+- Altı özgün MP3 değişmedi. Yeni ses katmanları cihazında üretilir. İki modun kuralları, kayıtların ve başarımların korunur.
+
+**EN**
+
+- Each paper rustle, stamp, burst of radio static and Geiger click sounds a little different. Short reflections give the desk the acoustics of an enclosed bunker.
+- As AIR drops to 50 and 25, the bunker hum takes on a darker tone. The balance between ambience and music still shifts gradually.
+- The six original MP3s are unchanged. Your device generates the extra sounds locally. Both modes keep their rules, saves and achievements.
+
 ## v1.1.1 · Ses dengesi ve nöbet bilgileri / Audio balance and shift details
 
 **TR**

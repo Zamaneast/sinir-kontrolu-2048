@@ -1,23 +1,29 @@
 # Sınır Kontrolü: 2048 — Ses kılavuzu
 
-Bu sürüm dört kısa efekt ve iki stereo döngü içerir. [Ses kaynakları ve ölçümler](LICENSES.md) dosyasında altı MP3’ün üretim bilgilerini ve SHA-256 değerlerini bulabilirsin.
+**v1.2.0** · Bu sürüm dört kısa efekt ve iki stereo döngü içerir. [Ses kaynakları ve ölçümler](LICENSES.md) dosyasında altı MP3’ün üretim bilgilerini ve SHA-256 değerlerini bulabilirsin.
 
 Oyun, kullanılabilen yerel MP3 kayıtlarını Web Audio ile çalar. Kâğıt, damga, Geiger sayacı, telsiz ve sonuç tonları için kayıtsız da çalışabilen sesler vardır. Oynamak için Node.js veya internet gerekmez.
 
 Ana menüde, masada ve Esc menüsünde ses düğmesine tıkla veya düğme odaktayken Enter ya da Boşluk tuşuna bas. Sesi açınca hafif bir tık duyarsın. Kapatınca efektler ve arka plan hemen kesilir. Esc menüsündeki tık vardiyayı devam ettirmez.
+
+## Masadaki sesler
+
+Kâğıt, damga, Geiger ve telsiz efektleri her çalındığında oynatma hızı ±%4, seviye ±0,8 dB ve filtre frekansı ±%8 aralığında değişir. Oyun, kısa seslerin üstüne yerel olarak ürettiği ayrıntıları ekler.
+
+Bu dört efekt ortak bir oda tepkisi kullanır. Sol kanala 11 ve 47 ms, sağ kanala 17 ve 32 ms sonra ulaşan erken yansımaların toplam katkısı kanal başına %12’dir. Müzik ve ortam sesi bu yansımalara girmez. Oyun hiçbir harici ses hizmetine bağlanmaz.
 
 ## Hızlı Kurulum
 
 1. Ticari kullanıma ve açık dağıtıma izin veren kayıtları seç. Aşağıdaki lisans notlarını kontrol et.
 2. `audio/` klasörüne ihtiyacına göre `paper.mp3`, `stamp.mp3`, `geiger.mp3`, `radio.mp3`, `ambience.mp3` ve `music.mp3` ekle. Önceki dosya adları da desteklenir.
 3. Proje kökünde `node audio/prepare.cjs` çalıştır ve `index.html` dosyasını yeniden aç.
-4. Bir kayıt eklediğinde, değiştirdiğinde veya kaldırdığında aynı komutu tekrarla. Yayın için ardından `node scripts/build-release-bundle.cjs` ve `node scripts/release-check.cjs` çalıştır.
+4. Bir kayıt eklediğinde, değiştirdiğinde veya kaldırdığında aynı komutu tekrarla. Yeni kaynak veya değişen dosya için `audio/LICENSES.md` içindeki açıklamayı ve SHA-256 değerini güncelle. Yayın için ardından `node scripts/build-release-bundle.cjs` ve `node scripts/release-check.cjs` çalıştır.
 
 ## Kayıt seçimi
 
-Kısa efektler için konuşma, müzik ve arka plan gürültüsü içermeyen kayıtlar seç. Tablodaki ideal süre, baştaki sessizliği çıkardıktan sonra duyulan bölümü gösterir. Oyun, kayıtları yüklerken tepe seviyelerini ayrı ayrı ayarlar. Tabloda oyun içindeki değerleri görebilirsin.
+Kısa efektler için konuşma, müzik ve arka plan gürültüsü içermeyen kayıtlar seç. Tablodaki ideal süre, baştaki sessizliği çıkardıktan sonra duyulan bölümü gösterir. Oyun, kayıtları yüklerken tepe seviyelerini ayrı ayrı ayarlar. Tablodaki seviyeler değişken oynatma, ek katmanlar ve yansımalardan önceki değerlerdir.
 
-| Dosya | İdeal süre (sn) | Oynatma sınırı (sn) | Oyundaki tepe (dBFS) | Envato araması | Freesound araması |
+| Dosya | İdeal süre (sn) | Oynatma sınırı (sn) | Başlangıç tepe düzeyi (dBFS) | Envato araması | Freesound araması |
 | --- | ---: | ---: | ---: | --- | --- |
 | `paper.mp3` | 0,54 | 0,80 | −17,4 | paper slide on wooden desk | single paper sheet slide |
 | `stamp.mp3` | 0,45 | 0,60 | −10 | rubber stamp office | single stamp impact |
@@ -39,9 +45,17 @@ Belge masaya gelirken kâğıt sesi, bülten açılırken telsiz paraziti duyulu
 
 Ortam sesi ve müzik yalnızca kontrol masasında çalar. Bir dosya eksikse ilgili katman sessiz kalır. Esc sırasında döngüler duraklar, masaya dönünce sürer. Rapor ve final açıldığında kapanırlar. Döngüleri başı ve sonu birbirine uyacak şekilde hazırla. Geçişte tık olmaması için oyun iki uca da 3 ms yumuşatma uygular.
 
-HAVA 50 puana düştüğünde ortam sesinin kazancı %12 artar, müziğinki %12 azalır. 25 puanda bu farklar normal seviyeye göre %24 olur. Filtre toparlandığında geçiş tersine işler. Her değişimin %95’i yaklaşık 1,2 saniyede tamamlanır. Belge, telsiz, Geiger ve damga seviyeleri hava kalitesine bağlı olarak değişmez.
+HAVA azalırken sığınak uğultusuna uygulanan alçak geçiren filtrenin kesim frekansı düşer. Böylece ortam sesi koyulaşır. İki döngünün kazancı da önceki sürümdeki gibi kademeli değişir.
 
-Bu sürümdeki 36 ve 96 saniyelik iki döngü 288 saniyede yeniden aynı noktaya gelir. Chrome’da çözülen verilerle ölçülen ortak arka plan seviyesi üç kademede de −39,8 ile −39,7 LUFS arasındadır. Kâğıt ve telsiz yaklaşık −33 LUFS, damga ise −25 LUFS seviyesindedir. Bunlar oyun içi dijital ölçümlerdir. Hoparlör ve kulaklıkla son dinleme için [yayın kontrol listesini](../steam_store/LAUNCH_CHECKLIST.md) kullan.
+| HAVA | Ortam filtresi | Ortam kazancı | Müzik kazancı |
+| --- | ---: | ---: | ---: |
+| 51–100 | 9.500 Hz | Normal | Normal |
+| 26–50 | 780 Hz | +%12 | −%12 |
+| 1–25 | 390 Hz | +%24 | −%24 |
+
+Hava toparlandığında geçiş tersine işler. Kazanç ve filtre değişiminin %95’i yaklaşık 1,2 saniyede tamamlanır. HAVA kısa efektlerin seviyesini belirlemez.
+
+36 ve 96 saniyelik iki döngü 288 saniyede yeniden aynı noktaya gelir. [Kaynak dosyaların ölçümleri](LICENSES.md) işlenmemiş MP3’lere aittir. Son miksi değerlendirirken aynı çıkış ayarında HAVA 100, 50 ve 25 seviyelerini karşılaştır. Hoparlör ve kulaklıkla dinleme için [yayın kontrol listesini](../steam_store/LAUNCH_CHECKLIST.md) kullan.
 
 ## Lisans ve paylaşım
 
@@ -62,7 +76,7 @@ Bu depo herkese açık. MP3 dosyaları `manifest.js` içinden de çıkarılabili
 
 4. `index.html` dosyasını yeniden aç. Bir vardiyaya gir, tarama yap, onay ve ret damgalarını dene. Ses kapalıyken efektlerin kesildiğini de kontrol et.
 
-Her ekleme, değiştirme veya kaldırmadan sonra aynı komutu çalıştır. Web sürümü için güncel `audio/manifest.js` dosyasını da yayımla. Windows iş akışı manifesti paketleme sırasında çalışma kopyasındaki MP3 dosyalarından yeniden üretir. Kayıtları kaldırıp komutu tekrar çalıştırdığında oyun bütünüyle üretilen seslere döner.
+Her ekleme, değiştirme veya kaldırmadan sonra aynı komutu çalıştır. Beyan tablosunda dosya adı ve son sütundaki 64 haneli SHA-256 değeri ters tırnak içinde olmalı. Yayın denetimi etkin kayıtları beyanla karşılaştırır. Web sürümü için güncel `audio/manifest.js` dosyasını da yayımla. Windows iş akışı manifesti paketleme sırasında çalışma kopyasındaki MP3 dosyalarından yeniden üretir. Kayıtları kaldırıp komutu tekrar çalıştırdığında oyun bütünüyle üretilen seslere döner.
 
 ## Dosyalar nasıl seçilir?
 

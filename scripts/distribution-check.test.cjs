@@ -45,7 +45,16 @@ try {
     "```", "## Gizli", "[Örnek](eksik)", "```", "    [Kod](yok)"
   ].join("\n");
   for (const file of docs) fs.writeFileSync(file, examples);
-  assert.deepEqual(run(), { documents: 4, links: 20, templates: 2 });
+  const audio = path.join(root, "audio");
+  const guide = path.join(audio, "README.md"), sources = path.join(audio, "LICENSES.md");
+  fs.mkdirSync(audio);
+  fs.writeFileSync(guide, "[Kaynak](LICENSES.md)\n[Destek](../steam_store/SUPPORT_FAQ.md)");
+  fs.writeFileSync(sources, "[Ses](README.md)");
+  const expected = { documents: 6, links: 23, templates: 2 };
+  assert.deepEqual(run(), expected);
+  invalid(guide, s => s.replace("LICENSES.md", "licenses.md"));
+  invalid(guide, s => s.replace("../steam_store/", "../missing/"));
+  invalid(sources, s => s.replace("README.md", "README.md#missing"));
   for (const file of docs) invalid(file, s => s + "\n[Silinmiş](yok.md)");
   for (const target of ["yok/", "#gizli", "PRESS_KIT.md#eksik", "eksik.png", "../../escape",
     "press_kit.md", "SteamPipe/app_build.vdf"]) {
@@ -70,7 +79,7 @@ try {
   invalid(depot, s => s.replace("Border Control 2048.exe", "*"));
   invalid(depot, s => s.replace('"0"', '"1"'));
   run();
-  console.log("PASS distribution: 20 local links, 2 templates,", rejected, "rejected examples");
+  console.log("PASS distribution:", expected.links, "local links, 2 templates,", rejected, "rejected examples");
 } finally {
   assert(path.dirname(root) === tmp && path.basename(root).startsWith("distribution-check-"));
   fs.rmSync(root, { recursive: true, force: true });

@@ -1,7 +1,7 @@
 "AppBuild"
 {
     "AppID"       "APP_ID"
-    "Desc"        "Border Control 2048 v1.1.1 - Windows x64"
+    "Desc"        "Border Control 2048 v1.2.0 - Windows x64"
     "Preview"     "1"
     "ContentRoot" "..\content\win64"
     "BuildOutput" "..\output\win64"

@@ -1,6 +1,12 @@
 # Audio provenance · Ses kaynakları
 
-## Sınır Kontrolü 2048 · v1.1.0
+## Sınır Kontrolü 2048 · v1.2.0
+
+The six MP3 files introduced in v1.1.0 retain their original hashes below. Web Audio varies playback of the short effects and generates additional layers and early reflections on the player’s device. The game filters the ambience as air quality drops. These operations require no remote audio service.
+
+v1.1.0 ile gelen altı MP3’ün aşağıdaki özetleri değişmedi. Oyun, kısa efektlerin tonunu ve seviyesini her seferinde biraz değiştirir. Ek ses katmanlarını ve erken yansımaları cihazda üretir. Hava kalitesine göre ortam sesine filtre uygular. İşlemler Web Audio ile çevrimdışı gerçekleşir.
+
+## İlk teslim / Original delivery · v1.1.0
 
 18 December 2026 · Original project sound pack supplied by Teknik Yönetmen (Grok Bot) as `sinir_kontrolu_2048_audio.zip`. The source is a direct delivery for this game. There is no external recording URL or sample library.
 

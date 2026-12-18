@@ -11,7 +11,7 @@ const { chromium } = require("playwright-core");
 const ffmpeg = process.env.FFMPEG_PATH || "ffmpeg";
 const output = path.join(__dirname, "trailer", "gameplay_trailer_1080p.mp4");
 const game = pathToFileURL(path.resolve(__dirname, "../index.html")).href;
-const fps = 30, rate = 24000, seconds = 54;
+const fps = 30, rate = 48000, seconds = 54;
 const ms = frame => Math.round(frame * 1000 / fps);
 
 function run(args) {
@@ -22,81 +22,85 @@ function run(args) {
   assert.equal(r.status, 0, "FFmpeg failed");
 }
 
-// Mirror the local buffers actually started by the game, independent of system
-// audio and capture speed. No microphone, screen capture or existing save.
-function listenToGame() {
-  const start = AudioBufferSourceNode.prototype.start;
-  const stop = AudioBufferSourceNode.prototype.stop;
-  const connect = AudioBufferSourceNode.prototype.connect;
-  const setTarget = AudioParam.prototype.setTargetAtTime;
-  const loops = new Map();
-  const outputs = new WeakMap(), curves = new WeakMap();
-  window.recorded = [];
-  // Match the desk's per-track GainNodes on the capture clock. The actual
-  // AudioContext clock advances at wall speed, even across omitted cases.
-  function levelAt(curve, time) {
-    if (!curve) return 1;
-    if (curve.from === curve.target) return curve.target;
-    const elapsed = Math.max(0,time-curve.time)/curve.tau;
-    return curve.target+(curve.from-curve.target)*Math.exp(-elapsed);
-  }
-  AudioBufferSourceNode.prototype.connect = function (output,...args) {
-    if (this.loop && output instanceof GainNode) outputs.set(this,output.gain);
-    return connect.call(this,output,...args);
+// Drive the game's own Web Audio graph up to each frame before advancing
+// the game clock. A later stop or disconnect cannot erase earlier sound.
+// Only this offline capture page substitutes an AudioContext.
+async function listenToGame({rate,fps,seconds}) {
+  const ctx = new OfflineAudioContext(2, rate*seconds, rate);
+  const resume=ctx.resume.bind(ctx), suspend=ctx.suspend.bind(ctx);
+  const createSource=ctx.createBufferSource.bind(ctx);
+  const loops=new Set(), effects=[];
+  let frame=0, maxLoops=0, mix;
+  // The capture clock owns the transport. User-gesture unlocks during the
+  // filmed route must not let the offline renderer run ahead of a screenshot.
+  ctx.resume=async()=>{};
+  window.AudioContext=class { constructor() { return ctx; } };
+  ctx.createBufferSource=function() {
+    const source=createSource();
+    const start=source.start.bind(source), stop=source.stop.bind(source);
+    source.start=(...args)=>{
+      start(...args);
+      if (source.loop) {
+        loops.add(source);
+        maxLoops=Math.max(maxLoops,loops.size);
+      } else effects.push(frame);
+    };
+    source.stop=(...args)=>{ stop(...args); loops.delete(source); };
+    return source;
   };
-  AudioParam.prototype.setTargetAtTime = function (target,when,constant) {
-    const result = setTarget.call(this,target,when,constant);
-    const curve = curves.get(this);
-    if (curve) {
-      // In-game air transitions always start at context.currentTime.
-      const time = performance.now();
-      Object.assign(curve,{time,from:levelAt(curve,time),target,tau:1000*constant});
+  const initial=suspend(0);
+  const rendered=ctx.startRendering();
+  await initial;
+  window.advanceAudio=async next=>{
+    if (next<=frame || next>=fps*seconds) throw Error("Invalid audio timeline");
+    const paused=suspend(next/fps);
+    await resume();
+    await paused;
+    frame=next;
+  };
+  window.finishAudio=async()=>{
+    await resume();
+    mix=await rendered;
+    return {effects,maxLoops,active:loops.size};
+  };
+  window.readAudio=(from,count)=>{
+    const offset=from*rate/fps, size=count*rate/fps;
+    const left=mix.getChannelData(0), right=mix.getChannelData(1);
+    const pcm=new Float32Array(2*size);
+    for (let i=0;i<size;i++) {
+      pcm[2*i]=left[offset+i];
+      pcm[2*i+1]=right[offset+i];
     }
-    return result;
-  };
-  function encode(pcm) {
-    const data = new Uint8Array(pcm.buffer,pcm.byteOffset,pcm.byteLength);
-    let binary = "";
-    for (let i=0; i<data.length; i+=8192)
-      binary += String.fromCharCode(...data.subarray(i,i+8192));
+    const data=new Uint8Array(pcm.buffer);
+    let binary="";
+    for (let i=0;i<data.length;i+=8192)
+      binary+=String.fromCharCode(...data.subarray(i,i+8192));
     return btoa(binary);
-  }
-  AudioBufferSourceNode.prototype.start = function (...args) {
-    const time = performance.now(), b = this.buffer;
-    if (this.loop) {
-      const gain=outputs.get(this);
-      const curve=gain && {time,from:gain.value,target:gain.value,tau:1};
-      if (gain) curves.set(gain,curve);
-      loops.set(this,{time,b,curve});
-    } else window.recorded.push({time, rate:b.sampleRate, channels:b.numberOfChannels, pcm:encode(b.getChannelData(0))});
-    return start.apply(this, args);
   };
-  AudioBufferSourceNode.prototype.stop = function (...args) {
-    loops.delete(this);
-    return stop.apply(this,args);
-  };
-  // Copy only the background samples in the retained frames, including when
-  // a still image spans many frames. The game clock also advances across cuts.
-  window.takeAudio = ({origin,elapsed,fps,rate,count}) => {
-    const clips = window.recorded.splice(0);
-    if (loops.size) {
-      const mixed = new Float32Array(2*count*rate/fps);
-      for (const {time,b,curve} of loops.values()) {
-        if (b.numberOfChannels>2 || b.sampleRate!==rate) throw Error("Unexpected loop format");
-        const from = (elapsed-Math.round((time-origin)*fps/1000))*rate/fps;
-        const left = b.getChannelData(0);
-        const right = b.numberOfChannels===2 ? b.getChannelData(1) : left;
-        for (let i=0;i<mixed.length/2;i++) {
-          const pos=(from+i)%left.length;
-          const level=levelAt(curve,origin+elapsed*1000/fps+i*1000/rate);
-          mixed[2*i]+=left[pos]*level;
-          mixed[2*i+1]+=right[pos]*level;
-        }
-      }
-      clips.push({loops:loops.size,rate,channels:2,pcm:encode(mixed)});
+}
+
+// Omitted cases still advance the loops, filters and room. Retain exactly
+// the same intervals as the picture, reading at most one second at a time.
+async function readMix(page,spans,expectedLoops) {
+  const {effects,maxLoops,active}=await page.evaluate(()=>window.finishAudio());
+  assert.equal(maxLoops,expectedLoops,"Missing or duplicated background audio");
+  assert.equal(active,0,"Background audio continued into the final screen");
+  const mix=new Float32Array(2*seconds*rate);
+  let offset=0, clipCount=0;
+  for (const {from,length} of spans) {
+    clipCount+=effects.filter(frame=>frame>=from && frame<from+length).length;
+    for (let i=0;i<length;i+=fps) {
+      const count=Math.min(fps,length-i);
+      const encoded=await page.evaluate(([at,n])=>window.readAudio(at,n),[from+i,count]);
+      const data=Buffer.from(encoded,"base64");
+      assert.equal(data.length,count*rate/fps*8);
+      mix.set(new Float32Array(data.buffer,data.byteOffset,data.byteLength/4),offset);
+      offset+=data.byteLength/4;
     }
-    return clips;
-  };
+  }
+  assert.equal(offset,mix.length);
+  assert.equal(clipCount,25,"Expected ten papers, ten stamps, three scans and two broadcasts");
+  return {mix,clipCount,loopCount:maxLoops};
 }
 
 // Screenshots omit the OS cursor. Draw its hotspot at real mouse coordinates.
@@ -132,7 +136,6 @@ async function capture(tmp, browser) {
   page.on("console",m=>{if (["error","warning"].includes(m.type())) errors.push(m.text());});
   await page.clock.install({time:new Date("2048-12-17T00:00:00Z")});
   await page.clock.pauseAt(new Date("2048-12-17T00:01:00Z"));
-  await page.addInitScript(listenToGame);
   await page.goto(game);
   await page.evaluate(trackPointer);
   const read = id => page.locator("#"+id).textContent();
@@ -140,7 +143,7 @@ async function capture(tmp, browser) {
   if (await page.getAttribute("html","lang") !== "en") await tap("title-lang");
   assert.equal(await page.getAttribute("html","lang"), "en");
   const release=(await page.locator("small.build").textContent()).trim();
-  assert.equal(release,process.env.TRAILER_VERSION || "v1.1.1","Wrong game version for this trailer");
+  assert.equal(release,process.env.TRAILER_VERSION || "v1.2.0","Wrong game version for this trailer");
   const award=page.locator("#award-toast");
   assert.equal(await award.count(),1);
   let sawAward=false;
@@ -152,6 +155,8 @@ async function capture(tmp, browser) {
   console.log("Decoded local recordings:",loaded.join(", ") || "none");
   await page.evaluate(()=>document.fonts.ready.then(()=>true));
 
+  // The full route before editing is less than 90 seconds.
+  await page.evaluate(listenToGame,{rate,fps,seconds:90});
   const encoder = spawn(ffmpeg, ["-hide_banner","-loglevel","error","-y",
     "-f","image2pipe","-framerate",String(fps),"-vcodec","mjpeg","-i","pipe:0","-an",
     "-vf","scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
@@ -162,37 +167,19 @@ async function capture(tmp, browser) {
   let failed;
   encoder.stdin.on("error", e=>{ failed=e; });
   let frame=0, elapsed=0, position=[810,765], cases=0;
-  const audio=new Float32Array(2*seconds*rate);
-  let clipCount=0, loopCount=0;
-  const origin=await page.evaluate(()=>performance.now());
-  let cutTime=0;
+  const spans=[];
   const advance = async count => {
     const delta=ms(elapsed+count)-ms(elapsed);
     elapsed+=count;
+    await page.evaluate(next=>window.advanceAudio(next),elapsed);
     await page.clock.runFor(delta);
   };
   const label = s=>console.log((frame/fps).toFixed(2)+" s  "+s);
-  async function collect(count) {
-    const clips=await page.evaluate(settings=>window.takeAudio(settings),{origin,elapsed,fps,rate,count});
-    for(const sound of clips){
-      assert.equal(sound.rate,rate);
-      assert.equal(sound.channels,sound.loops?2:1);
-      const buf=Buffer.from(sound.pcm,"base64");
-      const offset=sound.loops ? frame*rate/fps : Math.round((sound.time-origin-cutTime)*rate/1000);
-      const samples=buf.length/(4*sound.channels);
-      assert(offset>=0 && (offset+samples)*2<=audio.length);
-      for(let i=0;i<samples;i++) {
-        const src=i*4*sound.channels, dst=2*(offset+i);
-        audio[dst]+=buf.readFloatLE(src);
-        audio[dst+1]+=buf.readFloatLE(sound.channels===2 ? src+4 : src);
-      }
-      if (sound.loops) loopCount=Math.max(loopCount,sound.loops);
-      else clipCount++;
-    }
-  }
 
   async function snap(count=1) {
-    await collect(count);
+    const last=spans.at(-1);
+    if (last && last.from+last.length===elapsed) last.length+=count;
+    else spans.push({from:elapsed,length:count});
     await page.evaluate(()=>window.sampleMotion());
     const image=await page.screenshot({type:"jpeg",quality:98,animations:"allow",timeout:20000});
     for(let i=0;i<count;i++) {
@@ -249,21 +236,14 @@ async function capture(tmp, browser) {
     await hold(48,wrong?17:10);
   }
 
-  // Keep the last transition (including the next paper sound) at the cut.
-  async function trim(start) {
-    cutTime+=ms(elapsed)-ms(start);
-    await page.evaluate(()=>{window.recorded=window.recorded.filter(e=>e.time>=performance.now());});
-  }
   // Play omitted cases using the standard keyboard controls.
   async function cut(keys) {
-    const start=elapsed;
     for(const key of keys) {
       await page.keyboard.press(key);
       assert(await page.locator("#decision-stamp").isVisible());
       await advance(48);
       cases++;
     }
-    await trim(start);
   }
   async function bulletin(day) {
     assert.equal(cases,(day-1)*6);
@@ -279,9 +259,7 @@ async function capture(tmp, browser) {
         await hold(60,10);
       } else {
         // Leave these broadcasts and their static outside the edit.
-        const start=elapsed;
         await advance(36);
-        await trim(start);
       }
       await page.keyboard.press("Enter");
     }
@@ -372,12 +350,10 @@ async function capture(tmp, browser) {
     encoder.stdin.end();
     const [code] = await closed;
     assert.equal(code,0);
-    assert.deepEqual(errors,[]);
     assert(sawAward,"Expected a visible achievement banner during the campaign");
     assert.equal(frame,seconds*fps);
-    assert.equal(clipCount,25,"Expected ten papers, ten stamps, three scans and two broadcasts");
-    assert.equal(loopCount,expectedLoops,"Missing or duplicated background audio");
-    const mix=audio.subarray(0,2*frame*rate/fps);
+    const {mix,clipCount,loopCount}=await readMix(page,spans,expectedLoops);
+    assert.deepEqual(errors,[]);
     const peak=mix.reduce((p,s)=>Math.max(p,Math.abs(s)),0);
     assert(peak>.05 && peak<1);
     fs.writeFileSync(pcm,Buffer.from(mix.buffer,0,mix.byteLength));

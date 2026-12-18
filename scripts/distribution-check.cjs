@@ -3,7 +3,11 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const docs = ["PUBLISH_STEPS.md", "PRESS_KIT.md", "STEAM_LISTING.md", "SUPPORT_FAQ.md"];
+const docs = [
+  "steam_store/PUBLISH_STEPS.md", "steam_store/PRESS_KIT.md",
+  "steam_store/STEAM_LISTING.md", "steam_store/SUPPORT_FAQ.md",
+  "audio/README.md", "audio/LICENSES.md"
+];
 
 function read(file) {
   const text = fs.readFileSync(file, "utf8");
@@ -95,7 +99,7 @@ function parseVdf(file) {
 function checkDistribution(root) {
   assert(path.isAbsolute(root), "Mutlak proje yolu gerekli");
   const store = path.join(root, "steam_store");
-  const links = docs.reduce((sum, name) => sum + checkLinks(root, path.join(store, name)), 0);
+  const links = docs.reduce((sum, name) => sum + checkLinks(root, path.join(root, name)), 0);
   const app = parseVdf(path.join(store, "steampipe", "app_build.vdf"));
   const depot = parseVdf(path.join(store, "steampipe", "depot_build_win64.vdf"));
   const desc = app.AppBuild?.Desc;

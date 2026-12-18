@@ -1,6 +1,6 @@
 # Border Control: 2048 · Steamworks inceleme notları
 
-**v1.1.1 · Gönderim öncesi taslak.** [Steamworks içerik anketini](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) doldururken yanıtları gönderilecek Windows paketi, mağaza sayfası ve fragmanla karşılaştır. Genel içerik ve yetişkin içeriği bölümlerinde tüm dosyaları değerlendir. Oyunda kıyamet sonrası bir sığınak, radyasyon riski, sığınak havasının kirlenmesi, geçiş reddi, kıtlık, rüşvet, insani istisnalar ve iflas temaları var. Dördüncü gün kontrol masasındaki ışık 1,3 saniye hafifçe dalgalanır. Hareketi azaltma tercihinde yalnızca sabit bir ton değişimi görülür.
+**v1.2.0 · Gönderim öncesi taslak.** [Steamworks içerik anketini](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) doldururken yanıtları gönderilecek Windows paketi, mağaza sayfası ve fragmanla karşılaştır. Genel içerik ve yetişkin içeriği bölümlerinde tüm dosyaları değerlendir. Oyunda kıyamet sonrası bir sığınak, radyasyon riski, sığınak havasının kirlenmesi, geçiş reddi, kıtlık, rüşvet, insani istisnalar ve iflas temaları var. Dördüncü gün kontrol masasındaki ışık 1,3 saniye hafifçe dalgalanır. Hareketi azaltma tercihinde yalnızca sabit bir ton değişimi görülür.
 
 ## Kayıt ve başarım kapsamı
 
@@ -17,11 +17,11 @@ Arayüz, 30 karakter portresi, sığınak, amblem ve harfler projeye özgü SVG,
 
 İngilizce açıklama taslağı
 
-> We used AI-assisted development tools to write game code, Turkish dialogue, radio bulletins, achievement descriptions and rules, English localization, vector drawing code for the characters and environments, and sound synthesis routines. The store graphics use the same artwork. All scenarios and dialogue are included in the game. No generative AI runs during play.
+> We used AI-assisted development tools to write game code, Turkish dialogue, radio bulletins, achievement descriptions and rules, English localization, vector drawing code for the characters and environments, and sound synthesis routines. The game uses six original audio files and processes them locally with Web Audio. The store graphics use the same artwork. All scenarios and dialogue are included in the game. No generative AI runs during play.
 
 ## Ses ve lisans kayıtları
 
-1.1.0 sürümünde eklenen altı MP3, Teknik Yönetmen (Grok Bot) tarafından proje için oluşturuldu. Bu bakım sürümünde dosyalar aynı kaldı. Oyun, ortam sesi ve müzik seviyelerini HAVA değerine göre ayarlar. Üretim beyanı, kullanılan yazılımlar, dosya özetleri ve ölçümler [ses kaynakları kaydında](../audio/LICENSES.md) bulunur. Önceden üretilmiş içerik beyanına bu efektleri, ortam sesini ve müziği dahil et.
+1.1.0 sürümünde eklenen altı MP3, Teknik Yönetmen (Grok Bot) tarafından proje için oluşturuldu. Özgün dosyalar korundu. Oyun Web Audio ile kısa efektlerin hızını, tonunu ve seviyesini değiştirir, ek sesler ve erken yansımalar üretir. HAVA düştükçe ortam sesini filtreler ve müzikle dengesini değiştirir. Bu işlemler cihazda gerçekleşir. Üretim beyanı, kullanılan yazılımlar, dosya özetleri ve ölçümler [ses kaynakları kaydında](../audio/LICENSES.md) bulunur. Önceden üretilmiş içerik beyanına bu efektleri, ortam sesini ve müziği dahil et.
 
 Oyun ve 54 saniyelik fragman kısa efektler için Web Audio veya ses listesindeki MP3 kayıtlarını kullanır. Masada etkinse ortam sesi ve müzik döngüleri de fragmana girer. Dört kısa efekt ile iki döngünün kaynağını ve dağıtım izinlerini son sürümdeki `audio/manifest.js` ve [sürüm listesi](RELEASE_MANIFEST.json) ile karşılaştır. Eksik kısa efektleri Web Audio üretir.
 

@@ -708,11 +708,49 @@ function save() {
 // The generated manifest embeds optional recordings, also usable over file://.
 const ENABLE_EXTERNAL_AUDIO = Object.keys(window.SINIR_AUDIO || {}).length > 0;
 
+// Four short paths from the desk to the side walls and back. No feedback,
+// impulse file or processing of the stereo beds. Each ear gets a 12% send.
+function createShelterRoom(ctx) {
+  const input = ctx.createBiquadFilter();
+  input.type = "lowpass";
+  input.frequency.value = 3650;
+  input.Q.value = -3;
+  const walls = ctx.createChannelMerger(2);
+  for (const [seconds, weight, ear] of [
+    [.011, .076, 0], [.017, .071, 1], [.032, .049, 1], [.047, .044, 0]
+  ]) {
+    const tap = ctx.createDelay(.05);
+    const send = ctx.createGain();
+    tap.delayTime.value = seconds;
+    send.gain.value = weight;
+    input.connect(tap);
+    tap.connect(send);
+    send.connect(walls, 0, ear);
+  }
+  walls.connect(ctx.destination);
+  return {
+    input,
+    disconnect() {
+      // Discard queued reflections too, even on a rapid off/on toggle.
+      walls.disconnect();
+      input.disconnect();
+    }
+  };
+}
+
 function createFoley() {
   const rate = 24000;
   const tau = 2 * Math.PI;
-  const noise = () => 2 * Math.random() - 1;
-  const cache = new Map();
+  // Keep sound texture independent of the applicant shuffle.
+  let seed = (Math.random() * 4294967296) >>> 0;
+  function noise() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 2147483648 - 1;
+  }
+  const cutoff = { paper: 9300, stamp: 7300, geiger: 7900, radio: 4380 };
+  const headroom = { paper: .15, stamp: .35, geiger: .14, radio: .16 };
+  const airCutoff = [9500, 780, 390];
+  let room = null;
   const clips = new Map();
   const playing = new Set();
   const beds = new Map();
@@ -765,7 +803,6 @@ function createFoley() {
         syncLoops();
       } else {
         clips.set(name, pcm);
-        cache.clear();
       }
     } catch { /* A broken or unsupported recording leaves its synth in place. */ }
   }
@@ -797,8 +834,8 @@ function createFoley() {
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return;
       if (!context || context.state === "closed") {
+        stopAll();
         context = new Audio();
-        cache.clear();
       }
       // A preview may immediately follow an ESC suspend that is still pending.
       if (forPreview || context.state !== "running") context.resume().catch(() => {});
@@ -807,12 +844,13 @@ function createFoley() {
   }
 
   function silence(sources) {
-    for (const { source, level } of sources.values()) {
+    for (const { source, level, filter } of sources.values()) {
       try {
         source.onended = null;
         source.disconnect();
-        source.stop();
         level?.disconnect();
+        filter?.disconnect();
+        source.stop();
       } catch { /* Already silent. */ }
     }
     sources.clear();
@@ -828,11 +866,23 @@ function createFoley() {
     const next = value <= 25 ? 2 : value <= 50 ? 1 : 0;
     if (next === airStage) return;
     airStage = next;
-    for (const [name, { level }] of loops) {
+    for (const [name, { level, filter }] of loops) {
       // Exponential approach, 95% of the change in 1.2 seconds.
-      try { level.gain.setTargetAtTime(bedLevel(name), context.currentTime, .4); }
+      try {
+        const now = context.currentTime;
+        level.gain.setTargetAtTime(bedLevel(name), now, .4);
+        filter?.frequency.setTargetAtTime(airCutoff[airStage], now, .4);
+      }
       catch { /* A closed audio context must not interrupt scoring. */ }
     }
+  }
+
+  function lowpass(hz) {
+    const filter = context.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = Math.min(hz, context.sampleRate * .48);
+    filter.Q.value = -3;
+    return filter;
   }
 
   function syncLoops() {
@@ -847,9 +897,11 @@ function createFoley() {
         source.buffer = buffer;
         source.loop = true;
         source.connect(level);
-        level.connect(context.destination);
+        const filter = name === "ambience" ? lowpass(airCutoff[airStage]) : null;
+        if (filter) level.connect(filter);
+        (filter || level).connect(context.destination);
         source.start();
-        loops.set(name, { source, level });
+        loops.set(name, { source, level, filter });
       } catch { /* Short effects remain available if a background track fails. */ }
     }
   }
@@ -862,6 +914,8 @@ function createFoley() {
   function stopAll() {
     silence(playing);
     silence(loops);
+    room?.disconnect();
+    room = null;
   }
 
   function suspendOutput() {
@@ -889,40 +943,100 @@ function createFoley() {
   function play(key, duration, render) {
     if (!enabled || (paused && key !== "preview") || !context || context.state === "closed") return;
     try {
-      if (!cache.has(key)) {
-        const buffer = context.createBuffer(1, Math.round(duration * rate), rate);
-        const samples = buffer.getChannelData(0);
-        function layer(start, length, sample) {
-          const offset = Math.round(start * rate);
-          const size = Math.min(samples.length - offset, Math.round(length * rate));
-          for (let i = 0; i < size; i++) {
-            // Very short ramps prevent clicks at cut edges.
-            samples[offset + i] += sample(i / rate, i / size) * Math.min(1, i / 8, (size - 1 - i) / 32);
-          }
+      // Reuse decoded clips, but never freeze the noise, contacts or scan
+      // timing in a cached take. Only one short source per gesture.
+      const buffer = context.createBuffer(1, Math.round(duration * rate), rate);
+      const samples = buffer.getChannelData(0);
+      function layer(start, length, sample) {
+        const offset = Math.round(start * rate);
+        const size = Math.min(samples.length - offset, Math.round(length * rate));
+        for (let i = 0; i < size; i++) {
+          samples[offset + i] += sample(i / rate, i / size) * Math.min(1, i / 8, (size - 1 - i) / 32);
         }
-        function place(clip, at = 0) {
-          samples.set(clip, Math.round(at * rate));
+      }
+      function place(clip, at = 0, gain = 1) {
+        const offset = Math.round(at * rate);
+        const size = Math.min(clip.length, samples.length - offset);
+        for (let i = 0; i < size; i++) samples[offset + i] += clip[i] * gain;
+      }
+      render(layer, place);
+      // A replacement MP3 can reinforce a generated transient. Scale the
+      // entire gesture in that case, preserving its attack and decay.
+      if (key !== "preview") {
+        let peak = 0;
+        for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+        if (peak > headroom[key]) {
+          const trim = headroom[key] / peak;
+          for (let i = 0; i < samples.length; i++) samples[i] *= trim;
         }
-        render(layer, place);
-        cache.set(key, buffer);
       }
       const source = context.createBufferSource();
       const effect = { source };
-      source.buffer = cache.get(key);
+      source.buffer = buffer;
+      if (key === "preview") {
+        source.connect(context.destination);
+      } else {
+        source.playbackRate.value = 1 + .04 * noise();
+        const filter = effect.filter = lowpass(cutoff[key] * (1 + .08 * noise()));
+        const level = effect.level = context.createGain();
+        level.gain.value = 10 ** (.8 * noise() / 20);
+        source.connect(filter);
+        filter.connect(level);
+        level.connect(context.destination);
+        if (!room) room = createShelterRoom(context);
+        level.connect(room.input);
+      }
       source.onended = () => {
         playing.delete(effect);
+        source.disconnect();
+        effect.filter?.disconnect();
+        effect.level?.disconnect();
         if (key === "preview" && paused) suspendOutput();
       };
-      source.connect(context.destination);
       source.start();
       playing.add(effect);
     } catch { /* An unavailable output must not interrupt a decision. */ }
   }
 
+  // Fibres sliding past the desk edge, followed by the bent corner
+  // flattening. Vary the spacing as well as the grain of each stroke.
+  function paperEdge(layer) {
+    const settle = .267 + .035 * noise();
+    for (const [at, span, gain] of [
+      [.018, .124, .022], [.112 + .017 * noise(), .133, .015], [settle, .041, .032]
+    ]) {
+      let last = 0, smooth = 0;
+      const pace = 260 + 47 * noise();
+      layer(at, span, (t, u) => {
+        const fibre = noise();
+        smooth += .63 * (fibre - last - smooth);
+        last = fibre;
+        return gain * smooth * Math.sin(Math.PI * u) * (.8 + .2 * Math.sin(pace * t));
+      });
+    }
+    // Short, uneven crease snaps rather than a continuous wash of noise.
+    for (let i = 0; i < 7; i++) {
+      const at = .045 + (i + .35 * noise()) * .038;
+      const width = .009 + .004 * noise();
+      let prev = 0;
+      layer(at, width, (t, u) => {
+        const edge = .69 * prev + .31 * noise();
+        const snap = .15 * (edge - prev) * (1 - u);
+        prev = edge;
+        return snap;
+      });
+    }
+    layer(settle + .014, .067, t => .022 * Math.exp(-66*t) *
+      (noise() + .75 * Math.sin(tau * 288 * t)));
+  }
+
   function paper() {
     const paper = clips.get("paper");
     play("paper", paper ? paper.length / rate : .34, (layer, place) => {
-      if (paper) return place(paper);
+      if (paper) {
+        place(paper);
+        return paperEdge(layer);
+      }
       // Staggered friction strokes, a curling corner, then contact with the desk.
       for (const [at, length, volume] of [[0, .19, .095], [.086, .18, .062], [.208, .095, .086]]) {
         let fast = 0, slow = 0;
@@ -934,6 +1048,7 @@ function createFoley() {
         });
       }
       layer(.236, .1, t => .056 * Math.exp(-49 * t) * Math.sin(tau * (184 - 460 * t) * t));
+      paperEdge(layer);
     });
   }
 
@@ -951,15 +1066,21 @@ function createFoley() {
 
   function scan(danger) {
     // Bake the entire pulse train into one buffer, including the gaps.
-    play(danger ? "hot" : "cold", .68, (layer, place) => {
+    play("geiger", .68, (layer, place) => {
       const tickClip = clips.get("geiger_tick") || clips.get("geiger");
       const pulses = danger ? 22 : 6;
+      // Partition a fixed scan into irregular bursts, with at least 8 ms
+      // of quiet between 18 ms clicks. Never change the dose cue count.
+      const gaps = Array.from({ length: pulses - 1 }, () => (.5 + .5 * noise()) ** 3 + .02);
+      const spare = (.622 - .026 * gaps.length) / gaps.reduce((sum, v) => sum + v, 0);
+      let start = .007;
       for (let i = 0; i < pulses; i++) {
-        // Leave at least 8 ms of silence between 18 ms high-dose samples.
-        const jitter = danger ? .05 : .17;
-        const start = Math.max(0, .007 + (i + jitter * noise()) * .65 / pulses);
+        if (i) start += .026 + gaps[i - 1] * spare;
         if (tickClip) {
-          place(tickClip, start);
+          place(tickClip, start, .94 + .12 * noise());
+          // The small loudspeaker cone settles after each discharge.
+          const pitch = 1180 + 130 * noise();
+          layer(start + .0008, .010, t => .014 * Math.exp(-490*t) * Math.sin(tau*pitch*t));
           continue;
         }
         tick(layer, start, 2160 + 420 * noise(), .116 + .032 * noise());
@@ -972,7 +1093,7 @@ function createFoley() {
     const hit = clips.get(approved ? "stamp_approve" : "stamp_reject") || clips.get("stamp");
     const alarm = !correct && clips.get("alarm_soft");
     const duration = Math.max(hit ? hit.length / rate : 0, alarm ? .241 + alarm.length / rate : .395);
-    play((approved ? "in" : "out") + (correct ? "+" : "-"), duration, (layer, place) => {
+    play("stamp", duration, (layer, place) => {
       if (hit) {
         place(hit);
       } else {
@@ -984,19 +1105,45 @@ function createFoley() {
           + .081 * Math.sin(tau * 214 * t) + .044 * Math.sin(tau * 367 * t)));
         layer(.086, .064, t => Math.exp(-90 * t) * (.064 * noise() + .058 * Math.sin(tau * 927 * t)));
       }
+      // Rubber compresses before the desktop flexes. The guide catches
+      // twice as the handle lifts, with a different release time each hit.
+      const body = (approved ? 121 : 104) + 3 * noise();
+      layer(.002, .157, t => Math.exp(-33*t) * (
+        .089 * Math.sin(tau * body * t) + .046 * Math.sin(tau * 243 * t)
+        + .026 * Math.sin(tau * 391 * t)));
+      const lift = .132 + .023 * noise();
+      for (const [at, force] of [[lift, .044], [lift + .024 + .006 * noise(), .023]]) {
+        layer(at, .044, t => force * Math.exp(-114*t) *
+          (noise() + .55 * Math.sin(tau * 796*t) + .29 * Math.sin(tau * 1928*t)));
+      }
       if (alarm) return place(alarm, .241);
+      // A small metal detent, with a lower, rougher buzz for a fault.
       const pitch = correct ? 493 : 252;
       layer(.241, .148, t => {
-        const angle = tau * (pitch + (correct ? 180 : -300) * t) * t;
-        const envelope = (1 - Math.exp(-260 * t)) * Math.exp(-27 * t);
-        return .059 * envelope * (Math.sin(angle) + .25 * Math.sin(angle * (correct ? 1.5 : 1.08)));
+        const angle = tau * pitch * t;
+        const ring = Math.sin(angle) + .48 * Math.sin(angle * (correct ? 2.42 : 1.08));
+        return .034 * Math.exp(-43*t) * (ring + .53 * noise() * Math.exp(-60*t));
       });
     });
   }
 
   function radio() {
     const clip = clips.get("radio");
-    if (clip) return play("radio", clip.length / rate, (_, place) => place(clip));
+    if (clip) return play("radio", clip.length / rate, (layer, place) => {
+      place(clip);
+      // Opening static and the relay dropping out as the carrier closes.
+      const end = clip.length / rate * (.84 + .04 * noise());
+      let low = 0, high = 0;
+      for (const [at, span] of [[.026, .143], [end - .071, .073]]) {
+        layer(at, span, (t, u) => {
+          high += .68 * (noise() - high);
+          low += .19 * (high - low);
+          return .052 * (high - low) * (1 - u);
+        });
+      }
+      tick(layer, end, 1620, .054);
+      layer(end + .003, .049, t => .037 * Math.exp(-94*t) * Math.sin(tau * 473*t));
+    });
     play("radio", .39, layer => {
       let low = 0;
       layer(0, .39, t => {

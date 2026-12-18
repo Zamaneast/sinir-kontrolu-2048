@@ -23,7 +23,7 @@ Kuzey Sığınağı’nın 07 numaralı kapısında nöbettesin. Her gün altı 
 - **Sıkıyönetimde ayrıntıları yakala.** Üçüncü gün başvuranın söylediği çıkış noktasıyla belgedeki bölge kodunu karşılaştır. Silinmiş ve şüpheli mühürlere dikkat et.
 - **Her sabah telsizi dinle.** Dün içeri aldığın birinin haberi gelebilir. Dördüncü gün erzak azalırken masaya para bırakan biri çıkarsa hangi damgayı kullanacaksın?
 - **Akşama 20 kredi ayır.** Her doğru kararla 10 kredi kazanır, her hatada 15 kredi kaybedersin. Hikâyede elektrik ve su giderleri düşüldükten sonra kasa eksiye inerse nöbetin iflasla biter.
-- **Sığınağın havasını koru.** İki modda da 100 puanla başlarsın. Her hatalı onay 25 puan götürür. Sabahları en fazla 10 puan geri gelir. Hava azalırken sığınağın uğultusu ve müzik de değişir. Gösterge sıfıra düştüğü anda kapı kapanır.
+- **Sığınağın havasını koru.** İki modda da 100 puanla başlarsın. Her hatalı onay 25 puan götürür. Sabahları en fazla 10 puan geri gelir. Hava azaldıkça sığınağın uğultusu koyulaşır, müzik geri çekilir. Gösterge sıfıra düştüğü anda kapı kapanır.
 
 Beşinci gün son belgeyi damgaladığında en uzun doğru karar serini, toplam cezanı ve kalan kredini görürsün. Üç rütbeden hangisini alacağını isabet oranın, cezaların ve disiplin kaydın belirler.
 
@@ -56,7 +56,7 @@ You’re on duty at Gate 07, the entrance to the northern shelter. Six people st
 - **Spot conflicting accounts.** Martial law takes effect on day three. Compare each person’s stated point of departure with the region on their permit. Look out for suspicious or smudged seals.
 - **Tune in each morning.** You might hear what happened to someone you let through yesterday. On day four, rations are running low. Someone slides money across your desk. Which stamp do you reach for?
 - **Set aside 20 credits for tonight.** A correct call earns 10 credits. A mistake costs 15. In story mode, if the power and water bills leave you in the red, your run ends in bankruptcy.
-- **Keep the air clean.** Start with 100 air points in either mode. Each wrong approval costs 25 points. Recover up to 10 each morning. Listen for changes in the music and the hum of the bunker as the air runs low. The gate closes as soon as the air runs out.
+- **Keep the air clean.** Start with 100 air points in either mode. Each wrong approval costs 25 points. Recover up to 10 each morning. As the air runs low, the bunker hum deepens and the music fades into the background. The gate closes as soon as the air runs out.
 
 Make it through all five days to see your longest streak of correct calls, total penalties and remaining credits. Your accuracy, penalties and disciplinary record determine which of three ranks you earn.
 
@@ -68,7 +68,7 @@ In this 2D single-player sim, everything you need fits on one screen. Play with 
 
 ---
 
-## Ekip içi hazırlık notları · v1.1.1
+## Ekip içi hazırlık notları · v1.2.0
 
 Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir. Yüklemeleri ve Windows testlerini [yayın kontrol listesinden](LAUNCH_CHECKLIST.md) takip edin.
 

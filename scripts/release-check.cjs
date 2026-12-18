@@ -57,12 +57,12 @@ function checkVersion() {
     assert(html.includes('"' + url + '?v=' + version + '"'), "index.html içinde " + url + " sürümü " + version + " olmalı");
   }
   // CHANGELOG can include previous releases below the current entry.
-  for (const file of [changelog, publishSteps, support]) {
+  for (const file of [changelog, publishSteps, support, "audio/README.md", provenance]) {
     const firstVersion = text(file).match(/\bv?(\d+\.\d+\.\d+)\b/)?.[1];
     assert.equal(firstVersion, version, file + " içinde ilk sürüm " + tag + " olmalı");
   }
   const history = text(changelog);
-  const headings = [tag, "v1.1.0", "v1.0.2", "v1.0.1", "v1.0.0"].map(v => history.indexOf("## " + v + " "));
+  const headings = [tag, "v1.1.1", "v1.1.0", "v1.0.2", "v1.0.1", "v1.0.0"].map(v => history.indexOf("## " + v + " "));
   assert(headings.every((n, i) => n >= 0 && (!i || n > headings[i - 1])) &&
     history.includes(support) && history.includes(pressKit),
     "CHANGELOG.md içinde güncel ve önceki sürümler, destek ve basın kiti bulunmalı");

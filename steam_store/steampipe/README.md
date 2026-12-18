@@ -1,13 +1,13 @@
 # Border Control 2048 · Windows x64 SteamPipe kılavuzu
 
-**v1.1.1** için bu şablon yalnızca `Border Control 2048.exe` dosyasını kurulum köküne eşler. Alt klasörleri taramaz. Varsayılan `"Preview" "1"` ayarı içerik yüklemeden yerel günlük ve dosya listesi oluşturur. SteamCMD oturumu için internet bağlantısı gerekir.
+**v1.2.0** için bu şablon yalnızca `Border Control 2048.exe` dosyasını kurulum köküne eşler. Alt klasörleri taramaz. Varsayılan `"Preview" "1"` ayarı içerik yüklemeden yerel günlük ve dosya listesi oluşturur. SteamCMD oturumu için internet bağlantısı gerekir.
 
 ## 1. Steamworks ve SDK hazırlığı
 
 1. Steamworks’te oyunun **AppID** değerini ve **Depots** ekranından Windows içeriğine ait **DepotID** değerini al. Deponun ilgili pakete dahil olduğunu doğrula. **General Installation Settings** altında Windows başlatma dosyasını `Border Control 2048.exe` olarak ayarla.
 2. Yükleme hesabının bu oyun için **Edit App Metadata** ve **Publish App Changes To Steam** izinlerini kontrol et. Valve bu iş için ayrı bir hesap öneriyor.
 3. [Steamworks SDK](https://partner.steamgames.com/doc/sdk) arşivini proje klasörünün dışında aç. İki VDF dosyasını SDK içindeki `tools\ContentBuilder\scripts` klasörüne kopyala. Aşağıdaki değişiklikleri yalnızca SDK’daki kopyalarda yap.
-4. [GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.1) `Border-Control-2048-1.1.1-Windows-x64.zip` arşivini aç. Test ettiğin taşınabilir EXE’yi `content\win64` klasörüne koy. Eksik klasörleri oluştur.
+4. [GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.0) `Border-Control-2048-1.2.0-Windows-x64.zip` arşivini aç. Test ettiğin taşınabilir EXE’yi `content\win64` klasörüne koy. Eksik klasörleri oluştur.
 
 ```text
 tools\ContentBuilder\

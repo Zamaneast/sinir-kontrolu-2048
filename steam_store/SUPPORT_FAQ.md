@@ -1,6 +1,6 @@
 # Sınır Kontrolü: 2048 / Border Control: 2048
 
-**Destek / Support · v1.1.1** · [Oyna / Play](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Windows x64](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.1)
+**Destek / Support · v1.2.0** · [Oyna / Play](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Windows x64](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.0)
 
 ## Türkçe
 
@@ -10,11 +10,11 @@ Tarayıcı oyunu ilerlemeni bu site için kullandığın profilde (`localStorage
 
 **2. Eski vardiyama devam edebilir miyim?**
 
-Evet. v0.2–v1.1.0 kayıtları desteklenir. Aynı tarayıcı profiliyle aynı adresi aç veya aynı Windows hesabıyla uygulamayı çalıştır. **Devam Et** hikâyeyi, **Sonsuz Nöbet · Devam** ayrı nöbet kaydını açar. Eski kayıtta hava değeri yoksa 100 puanla devam edersin.
+Evet. v0.2–v1.1.1 kayıtları desteklenir. Aynı tarayıcı profiliyle aynı adresi aç veya aynı Windows hesabıyla uygulamayı çalıştır. **Devam Et** hikâyeyi, **Sonsuz Nöbet · Devam** ayrı nöbet kaydını açar. Eski kayıtta hava değeri yoksa 100 puanla devam edersin.
 
 **3. Windows neden uyarı gösteriyor?**
 
-Uygulama imzasız olduğu için [SmartScreen](https://learn.microsoft.com/tr-tr/windows/apps/package-and-deploy/smartscreen-reputation) dosyayı tanımayabilir. Korumayı açık tut. ZIP ve EXE dosyalarının SHA-256 değerlerini [sürümdeki listeyle](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.1.1/SHA256SUMS.txt) karşılaştır. Değerler farklıysa dosyayı çalıştırma. Windows engellerse [tarayıcıda oyna](https://zamaneast.github.io/sinir-kontrolu-2048/).
+Uygulama imzasız olduğu için [SmartScreen](https://learn.microsoft.com/tr-tr/windows/apps/package-and-deploy/smartscreen-reputation) dosyayı tanımayabilir. Korumayı açık tut. ZIP ve EXE dosyalarının SHA-256 değerlerini [sürümdeki listeyle](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.2.0/SHA256SUMS.txt) karşılaştır. Değerler farklıysa dosyayı çalıştırma. Windows engellerse [tarayıcıda oyna](https://zamaneast.github.io/sinir-kontrolu-2048/).
 
 **4. Bir oyun ne kadar sürer? Yeniden oynarsam ne değişir?**
 
@@ -26,13 +26,17 @@ Başlık ekranında veya **Esc** menüsünde Türkçe ile İngilizce arasında g
 
 **6. Hava neden azalıyor?**
 
-Hatalı her onay 25 puan götürür. İki modda da her sabah 10 puan geri gelir ve 100’de durur. Gösterge 50 ve altında kehribar rengine, 25 ve altında yüksek kontrastlı kırmızıya döner. Bu eşiklerde müzik ve ortam sesindeki hafif değişiklik normaldir. Sıfırda **Sığınak Kirlendi** sonucu sicile işlenir. Nöbet hemen biter.
+Hatalı her onay 25 puan götürür. İki modda da her sabah 10 puan geri gelir ve 100’de durur. Gösterge 50 ve altında kehribar rengine, 25 ve altında yüksek kontrastlı kırmızıya döner. İki eşikte de sığınağın uğultusu koyulaşır ve müzik geri çekilir. Sıfırda **Sığınak Kirlendi** sonucu sicile işlenir. Nöbet hemen biter.
 
 **7. Tek bir modu sıfırlayabilir miyim?**
 
 Evet. O moddayken Esc menüsünden sıfırla. Diğer modun kaydı, geçmiş, başarımlar ve rekorlar kalır. Sicilde **Tüm Verileri ve Başarımları Sil** seçeneğini onaylarsan yalnız dil ve ses tercihlerin korunur.
 
-**8. Hatayı nereye bildirebilirim?**
+**8. Peş peşe bastığım damgalar neden farklı duyuluyor?**
+
+Kâğıt, damga, telsiz ve Geiger seslerinin hızı, tonu ve seviyesi her seferinde biraz değişir. Cihazın kısa yansımaları ve ek sesleri Web Audio ile üretir. Harici bir ses hizmeti gerekmez.
+
+**9. Hatayı nereye bildirebilirim?**
 
 [GitHub Issues](https://github.com/Zamaneast/sinir-kontrolu-2048/issues) sayfasında aynı sorunu ara. Bulamazsan sürümü, işletim sistemini, tarayıcıyı veya Windows uygulamasını, adımları ve beklediğin sonucu yaz. Ekran görüntülerinden kişisel bilgileri çıkar.
 
@@ -44,11 +48,11 @@ The web game uses this site’s `localStorage` in your browser profile. The Wind
 
 **2. Can I continue an older shift?**
 
-Yes. Saves from v0.2 through v1.1.0 are supported. Use the same address and browser profile or the same Windows account. **Continue** opens the story. **Endless Shift · Resume** opens your separate endless save. Older saves without an air value resume at 100.
+Yes. Saves from v0.2 through v1.1.1 are supported. Use the same address and browser profile or the same Windows account. **Continue** opens the story. **Endless Shift · Resume** opens your separate endless save. Older saves without an air value resume at 100.
 
 **3. Why does Windows show a warning?**
 
-[SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) may not recognize this unsigned app. Keep protection on. Compare the ZIP and EXE hashes with the [release checksums](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.1.1/SHA256SUMS.txt). If either differs, do not run the file. If Windows blocks the app, [play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/).
+[SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) may not recognize this unsigned app. Keep protection on. Compare the ZIP and EXE hashes with the [release checksums](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.2.0/SHA256SUMS.txt). If either differs, do not run the file. If Windows blocks the app, [play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/).
 
 **4. How long is a run? What changes if I play again?**
 
@@ -60,12 +64,16 @@ Switch between English and Turkish on the title screen or in the **Esc** menu. *
 
 **6. Why is my air level falling?**
 
-Each wrong approval costs 25 points in either mode. Recover 10 each morning, up to 100. The meter turns amber at 50 or less and high-contrast red at 25 or less. A slight change in the mix of music and ambience at each threshold is intentional. At zero, **Bunker Contaminated** ends your run immediately and goes on your record.
+Each wrong approval costs 25 points in either mode. Recover 10 each morning, up to 100. The meter turns amber at 50 or less and high-contrast red at 25 or less. At each threshold the hum darkens and the music recedes. At zero, **Bunker Contaminated** ends your run immediately and goes on your record.
 
 **7. Can I reset just one mode?**
 
 Yes. Reset it from the pause menu. The other save, your personal bests, history and achievements stay intact. Confirming **Erase all data and achievements** in the officer file keeps only your language and sound preferences.
 
-**8. Where can I report a bug?**
+**8. Why do consecutive stamps sound different?**
+
+The speed, tone and level of paper, stamp, radio and Geiger sounds vary slightly each time. Web Audio adds details and short reflections locally on your device. No external audio service is needed.
+
+**9. Where can I report a bug?**
 
 Search [GitHub Issues](https://github.com/Zamaneast/sinir-kontrolu-2048/issues) first. For a new report, include the game version, operating system, browser or Windows app, steps to reproduce and what you expected. Remove personal information from screenshots.
