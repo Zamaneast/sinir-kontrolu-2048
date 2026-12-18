@@ -15,6 +15,7 @@ const COPY = {
   resume: ["DEVAM ET","CONTINUE"],
   menu: ["ANA MENÜ","MAIN MENU"],
   air: ["HAVA","AIR"],
+  airTomorrow: ["SABAH HAVASI","AIR AT DAWN"],
   airHelp: ["Hatalı onay −25 puan. Yeni günde +10. Sıfırda sığınak kapanır.","Wrong approvals cost 25 points. Recover 10 each morning. Zero ends the shift."],
   endless: ["SONSUZ NÖBET","ENDLESS SHIFT"],
   endlessResume: ["SONSUZ NÖBET · DEVAM","ENDLESS SHIFT · RESUME"],
@@ -26,7 +27,7 @@ const COPY = {
   bestCorrect: ["EN ÇOK DOĞRU","MOST CORRECT"],
   endlessIntro: ["Altı kişi yolda. Yanlış kabul havadan 25 puan götürür. Kasa eksiye düşerse kapıyı kapat.","Six arrivals. A wrong approval costs 25 air points. Shut the gate if the till goes negative."],
   endlessOrder: ["Filtreler yıpranıyor. Bugün {0} mSv ve üzerini geri çevir. Çıkış kodlarını karşılaştır.","Filters are wearing out. Reject readings of {0} mSv and above. Cross-check departure codes."],
-  endlessNext: ["Sabaha hava +{0} puan. Yeni genelgeyi oku.","Air recovers {0} points by morning. Read the new order."],
+  endlessNext: ["Filtreler gece yenilenecek. Yeni genelgeyi oku.","Filters will be serviced tonight. Read the new order."],
   fullAir: ["Filtre temiz. Yarın altı kişi daha bekleniyor.","Filter clear. Six more arrivals expected tomorrow."],
   endlessRules: ["Filtre denetimi","Filter check"],
   tradeLine: ["Erzak listesi bende.","I have the ration list."],
@@ -50,7 +51,7 @@ const COPY = {
   off: ["Kapalı","Off"],
   pause: ["Duraklat (Esc)","Pause (Esc)"],
   paused: ["Vardiya Duraklatıldı","Shift Paused"],
-  back: ["OYUNA DÖN","RESUME"],
+  back: ["DEVAM ET","RESUME"],
   fullscreen: ["Tam ekran","Full screen"],
   fsError: ["Tam ekrana geçilemedi.","Full screen is unavailable."],
   unavailable: ["Desteklenmiyor","Unavailable"],
@@ -182,7 +183,6 @@ const COPY = {
   lost: ["Kaybedilen kredi","Credits lost"],
   expenses: ["Sığınak gideri · Elektrik ve su","Shelter costs · Power and water"],
   change: ["Günlük değişim","Net change"],
-  net: ["KALAN BAKİYE","CLOSING BALANCE"],
   overdrawn: ["Kasa açık verdi. Nöbeti devret.","The till is short. Hand over your post."],
   tomorrow: ["Sabah radyasyon kontrolü başlıyor. Yeni genelgeyi oku.","Radiation checks start at dawn. Read the new order."],
   curfew: ["Sıkıyönetim ilan edildi. Yarın çıkış beyanlarını da denetle.","Martial law. Check departure zones tomorrow."],
@@ -197,7 +197,6 @@ const COPY = {
   best: ["En uzun doğru serisi","Best streak"],
   penalties: ["Toplam ceza","Total penalties"],
   threshold: ["İhlal eşiği","Breach threshold"],
-  credits: ["KALAN KREDİ","CREDITS LEFT"],
   ledger: ["5. gün / Devir {0} / Kararlar {1} / Gider {2}","Day 5 / Opening {0} / Decisions {1} / Costs {2}"],
   partial: ["* Eski kayıtta karar sırası yok. Yalnızca bilinen seri gösterilir.","* Older save. Only the confirmed streak is shown."],
   exemplary: ["Örnek Memur","Model Officer"],
@@ -471,10 +470,12 @@ function applicant(s, i) {
     region, medical: fault !== 5 && (region === "C-03" || seed % 2 === 1) };
 }
 
+const morningAir = air => Math.min(100, air + 10);
+
 function newShift(day = 1, carry = 0, sound = true, previous = null) {
   const endless = previous?.endless === true;
   return { day, carry, sound, correct: 0, wrong: 0, scanned: false, credits: carry,
-    airQuality: Math.min(100, (previous?.airQuality ?? 100) + 10),
+    airQuality: morningAir(previous?.airQuality ?? 100),
     bestEndlessDay: Math.max(previous?.bestEndlessDay ?? 0, endless ? day : 0),
     bestEndlessCorrect: previous?.bestEndlessCorrect ?? 0,
     ...(endless ? { endless: true, deck: (day - 1) % DAYS.length ? previous.deck : newDeck(previous.deck),
@@ -1684,6 +1685,7 @@ function meter() {
 function scan() {
   if (dialog || phase !== "review" || state.scanned) return;
   phase = "scanning";
+  if (document.activeElement === $("scan")) focusOn("console");
   meter();
   after(680, () => {
     state.scanned = true;
@@ -1805,6 +1807,7 @@ function decide(approved) {
   phase = "stamping";
   const correct = inspect(state.day, displayed, state.endless).valid === approved;
   decision = { approved, correct, scanned: state.scanned };
+  focusOn("console");
   $("approve").disabled = $("reject").disabled = true;
   audio.unlock();
   audio.stamp(approved, correct);
@@ -1842,6 +1845,7 @@ function showFinal() {
   $("discipline").hidden = !bribe;
   text("total-wrong", result.wrong);
   text("total-credits", money(state.credits));
+  text("total-air", state.airQuality + "%");
   text("best-streak", String(state.longest) + (state.partial ? "*" : ""));
   $("partial-note").hidden = !state.partial;
   text("accuracy", t("percent", result.percent));
@@ -1875,8 +1879,13 @@ function showReport() {
   text("report-cost", money(settled(state) ? -COST : 0));
   text("report-change", money(netChange(state), true));
   text("report-net", money(state.credits));
+  const air = state.airQuality;
+  const tomorrow = morningAir(air);
+  text("report-air", air + "%");
+  $("air-recovery").hidden = failed || tomorrow === air;
+  text("air-forecast", $("air-recovery").hidden ? "" : air + "% → " + tomorrow + "% (+" + (tomorrow - air) + "%)");
   const note = toxic ? t("airLost") : failed ? t("overdrawn")
-    : state.endless ? t(state.airQuality === 100 ? "fullAir" : "endlessNext", Math.min(10, 100 - state.airQuality))
+    : state.endless ? t(air === 100 ? "fullAir" : "endlessNext")
     : t(["tomorrow","curfew","shortage","shutdown"][state.day-1]);
   text("report-note", state.endless && failed && !toxic
     ? t("endlessResult", totals(state).correct) : note);
@@ -1970,7 +1979,7 @@ function resume() {
   $("console").classList.remove("frozen");
   runTimer();
   audio.resume();
-  if (pausedFocus && $("console").contains(pausedFocus) && !pausedFocus.disabled)
+  if (pausedFocus && pausedFocus !== $("pause") && $("console").contains(pausedFocus) && !pausedFocus.disabled)
     pausedFocus.focus({ preventScroll: true });
   else focusOn("console");
 }
@@ -2040,16 +2049,16 @@ $("confirm-reset").onclick = () => {
 };
 
 document.addEventListener("keydown", event => {
-  if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+  if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
   const key = event.key.toLowerCase();
-  if (event.repeat && ["escape", "enter", " ", "a", "r", "d", "t", "arrowleft", "arrowright"].includes(key)) {
+  if (event.repeat && ["escape", "enter", " ", "a", "r", "d", "t", "backspace", "arrowleft", "arrowright"].includes(key)) {
     event.preventDefault();
     return;
   }
   if (key === "tab") {
     const panel = {title: "title-screen", radio: "radio-bulletin", report: "day-report", reset: "reset-dialog",
       final: "final-screen", pause: "pause-dialog", archive: "archive-dialog", erase: "erase-dialog"}[dialog || phase] || "console";
-    const controls = [...$(panel).querySelectorAll("button:enabled")].filter(b => b.tabIndex >= 0);
+    const controls = [...$(panel).querySelectorAll("button:enabled")].filter(b => b.tabIndex >= 0 && b.getClientRects().length);
     const edge = event.shiftKey ? 0 : controls.length - 1;
     if (controls.length && (document.activeElement === controls[edge] || !controls.includes(document.activeElement))) {
       event.preventDefault();
@@ -2071,25 +2080,19 @@ document.addEventListener("keydown", event => {
     selectArchiveTab(key === "end" || (key !== "home" && $("history-page").hidden));
     return;
   }
-  if (dialog || phase === "title") return;
-  if (phase === "radio") {
-    if (key === "enter" || key === " ") {
-      event.preventDefault();
-      enterDesk();
-    }
-    return;
-  }
-  if (phase === "report" || phase === "final") {
-    if (key === "enter" || key === " ") {
-      if (["reportMenu", "finalEndlessButton"].includes(event.target.id)) return;
-      event.preventDefault();
-      nextDay();
-    }
+  // A focused control owns its native Enter/Space activation, even at the desk.
+  const activate = key === "enter" || key === " ";
+  if (dialog || phase === "title" || (activate && event.target instanceof HTMLButtonElement)) return;
+  if (phase === "radio" || phase === "report" || phase === "final") {
+    if (!activate) return;
+    event.preventDefault();
+    if (phase === "radio") enterDesk();
+    else nextDay();
     return;
   }
   if (key === "t") scan();
-  else if (key === "a" || key === "arrowleft") decide(true);
-  else if (key === "d" || key === "r" || key === "arrowright") decide(false);
+  else if (key === "a" || key === "arrowleft" || key === "enter") decide(true);
+  else if (key === "d" || key === "r" || key === "arrowright" || key === "backspace") decide(false);
   else return;
   event.preventDefault();
 });

@@ -1,6 +1,10 @@
 # Audio provenance · Ses kaynakları
 
-## Sınır Kontrolü 2048 · v1.2.0
+## Sınır Kontrolü 2048 · v1.2.1
+
+The original six tracks and playback settings are unchanged from v1.2.0. The [24-second comparison](../steam_store/Ses-Karsilastirmasi.mp3) plays v1.1.1 for 12 seconds and v1.2.0 for 12 seconds. It is a listening reference outside the game package.
+
+Altı özgün kayıt ve oynatma ayarları v1.2.0’dan bu yana değişmedi. Karşılaştırma kaydı oyuna dahil edilmez. `Ses-Karsilastirmasi.mp3` dosyasının SHA-256 değeri `05d9a41243b0eaa3089fa6266ff5121ee27427b441c62856ef205c2fc8752a84` olarak ölçüldü.
 
 The six MP3 files introduced in v1.1.0 retain their original hashes below. Web Audio varies playback of the short effects and generates additional layers and early reflections on the player’s device. The game filters the ambience as air quality drops. These operations require no remote audio service.
 

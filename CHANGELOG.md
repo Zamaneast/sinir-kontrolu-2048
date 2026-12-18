@@ -1,5 +1,21 @@
 # Sınır Kontrolü: 2048 · Border Control: 2048
 
+## v1.2.1 · Klavye ve vardiya özeti / Keyboard controls and shift summaries
+
+**TR**
+
+- Tab ve Shift+Tab ile seçilen düğme iki dilde de daha belirgin. Esc odağı **Devam Et** düğmesine taşır. Masaya dönünce önceki seçimine dönersin.
+- Masada Enter veya A ile onayla, R, Backspace veya D ile reddet. T ile tara. Bir düğme seçiliyse Enter veya Boşluk o düğmeyi çalıştırır. Tek basışın iki karar vermesi engellendi.
+- Rapor ve finalde kasa, HAVA ve doğru/yanlış sayılarını birlikte gör. Sabah kazanacağın hava miktarı %100 sınırını hesaba katar.
+- Oyun kuralları ve sesler aynı kaldı. v0.2–v1.2.0 kayıtları destekleniyor.
+
+**EN**
+
+- Tab and Shift+Tab give the selected button a clearer outline in both languages. Esc focuses **Resume**. Returning to the desk restores your earlier focus.
+- At the desk, press Enter or A to approve, R, Backspace or D to reject, and T to scan. Enter or Space activates a focused button. A single keypress can no longer trigger two decisions.
+- Reports and final results show credits, AIR, correct calls and mistakes together. The overnight air gain accounts for the 100% cap.
+- The rules and audio are unchanged. Saves from v0.2 through v1.2.0 are supported.
+
 ## v1.2.0 · Sığınağın sesleri / Sounds of the shelter
 
 **TR**

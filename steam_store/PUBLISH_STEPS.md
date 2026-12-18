@@ -1,16 +1,26 @@
-# Border Control 2048 · v1.2.0 · Steam yayın adımları
+# Border Control 2048 · v1.2.1 · Steam yayın adımları
+
+## Yayın Öncesi Son 5 Kontrol
+
+- [ ] [Ses-Karsilastirmasi.mp3](Ses-Karsilastirmasi.mp3) kaydını 24 saniye dinle. İlk 12 saniye v1.1.1, son 12 saniye v1.2.0.
+- [ ] İmzasız EXE’nin SHA-256 değerini doğrula. Düşük donanımlı fiziksel Windows 10/11 x64 cihazlarda açılışı ve sesi dene.
+- [ ] İki dilde ve iki modda klavyeyi, Tab odağını, Esc dönüşünü ve 960 × 540 ile 1280 × 720’deki raporları kontrol et.
+- [ ] Steamworks’te hesap, ücret, mağaza metinleri, görseller, içerik beyanı ve destek bilgilerini doğrula. Mağaza sayfasını incelemeye gönder.
+- [ ] SteamPipe önizlemesini kontrol et. Paketi yükleyip Steam’de dene, ardından derlemeyi incelemeye gönder.
 
 ## 1. İmzasız Windows EXE’sini fiziksel cihazda dene
 
-Önce proje kökünde sırayla `node scripts/shift.test.cjs`, `node scripts/release-check.cjs` ve `node scripts/distribution-check.test.cjs` çalıştır. [Destek sayfasını](SUPPORT_FAQ.md) ve bağlantılarını kontrol et. GitHub Actions tamamlandıktan sonra aşağıdaki iki testi ayrıca yap. Sonuçlar kaydedilene kadar kutuları açık bırak.
+Önce proje kökünde sırayla `node scripts/shift.test.cjs`, `node scripts/release-check.cjs` ve `node scripts/distribution-check.test.cjs` çalıştır. [Destek sayfasını](SUPPORT_FAQ.md) ve bağlantılarını kontrol et. GitHub Actions tamamlandıktan sonra fiziksel cihaz ve dinleme testlerini ayrıca yap. Sonuçlar kaydedilene kadar kutuları açık bırak.
 
-[GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.0) Windows x64 ZIP’ini ve `SHA256SUMS.txt` dosyasını indir. PowerShell’de `Get-FileHash .\Border-Control-2048-1.2.0-Windows-x64.zip` sonucunu listedeki ZIP özetiyle karşılaştır. Eşleşirse arşivi çıkar ve EXE’yi de aynı şekilde doğrula.
+[GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.1) Windows x64 ZIP’ini ve `SHA256SUMS.txt` dosyasını indir. PowerShell’de `Get-FileHash .\Border-Control-2048-1.2.1-Windows-x64.zip` sonucunu listedeki ZIP özetiyle karşılaştır. Eşleşirse arşivi çıkar ve EXE’yi de aynı şekilde doğrula.
 
 - [ ] **Düşük donanım testi.** Düşük donanımlı fiziksel Windows 10 ve 11 x64 cihazlarda ilk beş dakikayı aşağıdaki sırayla dene. Cihaz özelliklerini, Windows sürümünü, EXE özetini, soğuk açılış süresini, en yüksek bellek ve disk kullanımını kaydet. 1280 × 720 ve 1920 × 1080’de kritik HAVA yüzdesini, gün geçişlerini ve tarama tepkisini kontrol et.
 
   - **0–1 dk** · Windows 10/11’de imzasız `Border Control 2048.exe` dosyasını aç. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) engellerse uyarıyı kaydet ve testi durdur. Korumayı kapatma.
   - **1–3 dk** · Ayrı test profilinde dili değiştir, telsizi Enter ile geç. Geiger’i, sesi ve iki damgayı dene. İlk günü `A D A D D A` ile bitirince 40 kredi ve 100 hava puanı kalmalı.
   - **3–5 dk** · İkinci güne geç, Esc ile sicili aç, tam ekranı dene. Ana menüden Sonsuz Nöbet’e gir. Uygulamayı kapatıp aç. Dil, iki modun ilerlemesi ve ilk başarımı kontrol et. [Donanım denetimlerini](LAUNCH_CHECKLIST.md) ayrıca tamamla.
+
+**Steam Input** ile deneme için A → Enter, B → Backspace, X → T, Menü → Esc, RB → Tab ve LB → Shift+Tab eşlemesini kullanabilirsin. Bu düzen klavye girdileri gönderir. Oyun Gamepad API kullanmaz. Mağazada kontrolcü desteğini yalnızca doğrulanmış özelliklere göre bildir.
 
 ## 2. Son miksi kulakla kontrol et
 

@@ -1,28 +1,28 @@
 ## Sınır Kontrolü: 2048
 
-**Kapı 07’de sesler değişti.** Arka arkaya iki belgeyi damgala. Vuruşların tonunda, şiddetinde ve masadan gelen seste küçük farklar duyabilirsin.
+**Klavye ile kontrol** · Tab ve Shift+Tab ile seçtiğin düğme daha belirgin. Enter veya Boşluk seçili düğmeyi çalıştırır. Esc ile duraklattığında odak **Devam Et** düğmesine, masaya dönünce önceki seçimine geçer.
 
-[Tarayıcıda oyna](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Sürüm geçmişi](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.0/CHANGELOG.md)
+[Tarayıcıda oyna](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Sürüm geçmişi](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.1/CHANGELOG.md)
 
-Kâğıt, telsiz ve Geiger sesleri de her seferinde biraz değişiyor. Kısa yansımaları Web Audio cihazında üretiyor. HAVA 50’ye ve 25’e indiğinde sığınak uğultusu koyulaşıyor, müzik yavaşça geri çekiliyor.
+Masada Enter, A veya sol okla onayla. R, Backspace, D veya sağ okla reddet. T ile tara. Bir tuşa basılı tutmak yeni bir karar vermez.
 
-[Destek ve hata bildirimi](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.0/steam_store/SUPPORT_FAQ.md) · [Basın kiti](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.0/steam_store/PRESS_KIT.md)
+[Destek ve hata bildirimi](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.1/steam_store/SUPPORT_FAQ.md) · [Basın kiti](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.1/steam_store/PRESS_KIT.md)
 
-Altı özgün MP3 aynı kaldı. Yeni sesler çevrimdışı çalışır. Hikâye ve Sonsuz Nöbet kayıtların, rekorların ve sekiz yerel başarımın korunur.
+Hikâye ve Sonsuz Nöbet raporlarında kasa, HAVA ve doğru/yanlış sayıları birlikte görünür. HAVA %95 iken sabah yalnızca 5 puan kazanırsın. Kurallar, sesler, kayıtların ve başarımların korunur.
 
-**Windows x64** · Taşınabilir uygulama imzasızdır. ZIP’i ve çıkardığın EXE’yi `SHA256SUMS.txt` ile doğrula. [Açılış kontrolü](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.0/steam_store/LAUNCH_CHECKLIST.md). Windows ve tarayıcı kayıtları ayrıdır.
+**Windows x64** · Taşınabilir uygulama imzasızdır. ZIP’i ve çıkardığın EXE’yi `SHA256SUMS.txt` ile doğrula. [Açılış kontrolü](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.1/steam_store/LAUNCH_CHECKLIST.md). Windows ve tarayıcı kayıtları ayrıdır.
 
 ## Border Control 2048
 
-**Listen closely at Gate 07.** Stamp two permits in a row. You’ll hear small differences in the tone and weight of the impact and the sound of the desk underneath.
+**Keyboard controls** · Tab and Shift+Tab make the selected button easier to see. Enter or Space activates it. Esc focuses **Resume**. Returning to the desk restores your earlier focus.
 
-[Play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Changelog](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.0/CHANGELOG.md)
+[Play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Changelog](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.1/CHANGELOG.md)
 
-Paper rustles, radio static and Geiger clicks vary each time, too. Web Audio adds short room reflections on your device. When AIR drops to 50 and 25, the shelter’s hum darkens and the music recedes gradually.
+At the desk, approve with Enter, A or the left arrow. Reject with R, Backspace, D or the right arrow. Press T to scan. Holding a key can no longer cause a second decision.
 
-[Support and bug reports](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.0/steam_store/SUPPORT_FAQ.md) · [Press kit](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.0/steam_store/PRESS_KIT.md)
+[Support and bug reports](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.1/steam_store/SUPPORT_FAQ.md) · [Press kit](https://github.com/Zamaneast/sinir-kontrolu-2048/blob/v1.2.1/steam_store/PRESS_KIT.md)
 
-The six original MP3s are unchanged. The new sounds work offline. Your story and Endless Shift saves, personal bests and eight local achievements carry over.
+Story and Endless Shift reports show credits, AIR, correct calls and mistakes together. At 95% AIR, you recover 5 percentage points in the morning. Your saves, achievements, audio and game rules carry over.
 
 **Windows x64** · The portable executable is unsigned. Check the ZIP and extracted EXE against `SHA256SUMS.txt`. Leave Windows protection enabled. Browser and Windows saves are separate.
 

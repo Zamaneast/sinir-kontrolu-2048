@@ -1,16 +1,28 @@
 # Sınır Kontrolü: 2048 · Yayın kontrol listesi
 
-**v1.2.0 · Windows x64**
+**v1.2.1 · Windows x64**
 
-Bu sürümde kısa efektleri, sığınak içindeki yansımaları ve HAVA azaldıkça değişen ortam sesini kontrol et. [Oyuncu desteğini](SUPPORT_FAQ.md) son paketle karşılaştır. Steam mağaza yayını henüz yapılmadı. Her kutuyu yalnız ilgili işlem bitince işaretle.
+Kontrol listesini son paketle karşılaştır. Her kutuyu yalnız ilgili işlem tamamlandığında işaretle. Steam mağaza yayını henüz yapılmadı. [Oyuncu desteğini](SUPPORT_FAQ.md) iki dilde gözden geçir.
+
+## Yayın Öncesi Son 5 Kontrol
+
+- [ ] [Ses-Karsilastirmasi.mp3](Ses-Karsilastirmasi.mp3) kaydını 24 saniye dinle. İlk 12 saniye v1.1.1, son 12 saniye v1.2.0.
+- [ ] İmzasız EXE’nin SHA-256 değerini doğrula. Düşük donanımlı fiziksel Windows 10/11 x64 cihazlarda açılışı ve sesi dene.
+- [ ] İki dilde ve iki modda klavyeyi, Tab odağını, Esc dönüşünü ve 960 × 540 ile 1280 × 720’deki raporları kontrol et.
+- [ ] Steamworks’te hesap, ücret, mağaza metinleri, görseller, içerik beyanı ve destek bilgilerini doğrula. Mağaza sayfasını incelemeye gönder.
+- [ ] SteamPipe önizlemesini kontrol et. Paketi yükleyip Steam’de dene, ardından derlemeyi incelemeye gönder.
+
+### Yerel doğrulama
 
 Kaynak klasöründe Node.js 24 ile sırayla `node scripts/shift.test.cjs`, `node scripts/release-check.cjs` ve `node scripts/distribution-check.test.cjs` çalıştır. Üç komut da 0 koduyla bitmeli. Windows, fragman ve GitHub yayın iş akışları aynı kontrolleri yapar. Fiziksel cihaz testi ve kulakla son miks kontrolü için ayrı sonuç kaydı gerekir.
 
 - [ ] **Sesi dene.** Başlıkta, masada ve Esc menüsünde Tab ile ses düğmesine gel. Enter ve Boşluk tuşlarını iki dilde de dene. Sesi açarken tek bir tık duyulmalı. Düğmenin adı ve basılı durumu değişmeli. Duraklatılmış vardiya beklemeye devam etmeli.
+- [ ] **Fareyi bırakıp klavyeyi dene.** Tab ve Shift+Tab ile menülerde dolaş. Enter ve Boşluk yalnız seçili düğmeyi çalıştırmalı. Masada T ile tara, Enter veya A ile onayla, R, Backspace veya D ile reddet. Sol ve sağ okları da dene. Basılı tutulan tuş veya damga sırasındaki ikinci basış yeni karar vermemeli. Esc odağı **Devam Et** düğmesine taşımalı. Dönünce önceki odak görünmeli.
+- [ ] **Denetleyici beyanını doğrula.** [Steam Input eşlemesi](../README.md#steam-input-ile-örnek-tuş-eşlemesi) klavye komutlarını kullanır. Yerel Gamepad API desteği yok. Yalnız bu eşlemeye dayanarak Steamworks’te tam veya kısmi kontrolcü desteği işaretleme.
 
 ## 1. İmzasız Windows EXE’sini fiziksel, düşük donanımlı cihazda dene
 
-- [ ] **Dosyayı doğrula.** [GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.0) `Border-Control-2048-1.2.0-Windows-x64.zip` ve `SHA256SUMS.txt` dosyalarını indir. PowerShell’de `Get-FileHash` ile önce arşivi, sonra çıkarılan EXE’yi ve manifesti listedeki SHA-256 değerleriyle karşılaştır. Eşleşmezse dur.
+- [ ] **Dosyayı doğrula.** [GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.1) `Border-Control-2048-1.2.1-Windows-x64.zip` ve `SHA256SUMS.txt` dosyalarını indir. PowerShell’de `Get-FileHash` ile önce arşivi, sonra çıkarılan EXE’yi ve manifesti listedeki SHA-256 değerleriyle karşılaştır. Eşleşmezse dur.
 - [ ] **İlk açılışı dene.** Düşük donanımlı fiziksel Windows 10 ve 11 x64 cihazlarda imzasız `Border Control 2048.exe` dosyasını ayrı test profiliyle aç. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) uyarısı çıkarsa metni ve sürümü kaydet. Uyarıyı atlama veya korumayı kapatma. Engellenen cihazda testi durdur ve imzalı paketle yeniden dene.
 - [ ] **Performansı ölç.** Test tarihini, EXE’nin SHA-256 değerini, Windows sürümünü, işlemciyi, grafik birimini ve RAM’i kaydet. 1280 × 720 ve 1920 × 1080'de soğuk açılış süresini, en yüksek bellek ve disk kullanımını ölç. Vardiya geçişlerinde takılma, ses kesilmesi veya gecikme varsa adımlarını yaz. [Gereksinim tahminlerini](STEAM_LISTING.md) gerçek sonuçlarla güncelle.
 - [ ] **Bir vardiyayı tamamla.** Beş günde 30 başvuruyu incele. Her sabah telsiz bültenini Enter ile veya tek tıkla geç. Kısa paraziti, taramayı, iki damgayı ve günlük 20 kredi giderini doğrula. [Hatasız karar dizileriyle](../README.md#hızlı-doğrulama) 40, 80, 120, 160 ve 200 kredi ile Örnek Memur rütbesini bekle. Türkçe ve İngilizce ipuçlarını, sesi, Esc ve tam ekranı dene. Dördüncü gün ışık 1,3 saniye hafifçe dalgalanmalı. Azaltılmış harekette yalnız sabit ton değişimini görmelisin.
@@ -19,6 +31,7 @@ Kaynak klasöründe Node.js 24 ile sırayla `node scripts/shift.test.cjs`, `node
 ### Hava ve Sonsuz Nöbet
 
 - [ ] İki modda da 100 hava puanıyla başla. Hatalı onayda 25 puan düşmeli, hatalı rette hava aynı kalmalı. Her sabah 10 puan eklenmeli. Üst sınır 100. Gösterge 50 ve altında kehribar rengine, 25 ve altında kırmızıya dönmeli. Her iki çözünürlükte kritik uyarının rakamlarını ve etiketini oku. Renk dışında yüzde değeri de görünmeli.
+- [ ] Her iki dilde ve iki modda 960 × 540 ve 1280 × 720’de günlük raporları ve sonuç ekranlarını aç. KR, HAVA, doğru ve yanlış sayıları kesilmeden okunmalı. Hikâyede ilk gün yalnız ikinci başvuruyu yanlış onayla. Sonraki günleri hatasız geçir. Raporlarda sırayla `75% → 85% (+10%)`, `85% → 95% (+10%)` ve `95% → 100% (+5%)` görünmeli. HAVA %100 iken artış satırı gizlenmeli.
 - [ ] Hikâyede ilk günü hatasız geçir. İkinci gün altı başvuruyu da onayla. Üçüncü güne 35 hava puanıyla başla ve ilk iki başvuruyu onayla. **Sığınak Kirlendi / Bunker Contaminated** sonucu hemen açılmalı ve sicile bir kez eklenmeli.
 - [ ] Ana menüden ve beş günlük finalden **Sonsuz Nöbet**’e gir. Günde altı kişiyi incele. 30 kişi bitmeden sıra tekrarlanmamalı. Kademeli kuralları ve 20 kredilik günlük gideri kontrol et. Dördüncü gün sınır 2,9 mSv olmalı. Her gün 0,1 mSv düşüp 2,0 mSv’de sabitlenmeli. Kasa eksiye veya hava sıfıra indiği anda nöbet bitmeli. Bu modda başarım açılmamalı.
 - [ ] Sabah bültenindeki **Doz Sınırı** ile kitapçığı karşılaştır. İlk gün **Yok**, ikinci ve üçüncü gün 3,0 mSv olmalı. Gün sonunda **Yarın Sınır** değerinin ertesi sabah doğru devredildiğini doğrula. İflas veya kirlenme raporunda son günün sınırını bekle. **En İyi Gün** ve **En Çok Doğru** iki ekranda da doğru görünmeli. Türkçe ve İngilizceyi kontrol et.
@@ -28,7 +41,7 @@ Kaynak klasöründe Node.js 24 ile sırayla `node scripts/shift.test.cjs`, `node
 
 - [ ] **Paneli dene.** Başlık ve Esc menülerinden **Başarımlar (X/8)** panelini aç. [Sekiz tanımı](ACHIEVEMENTS.json) iki dilde karşılaştır. Enter ve Boşluk ile düğmeleri etkinleştir. Bildirimler alt durum şeridinde sırayla üçer saniye görünmeli. Kitapçık, karar gerekçesi ve düğmeler okunur kalmalı. Hareketi azaltma ayarını da dene.
 - [ ] **Arşivi doğrula.** Altı vardiya bitir. **Son 5 Vardiya** sekmesinde yalnızca son beş kaydın tarih, gün, kasa, doğru ve yanlış sayıları, rüşvet durumu ve rütbesini kontrol et. Normal sıfırlama ve uygulamayı yeniden açma arşivi korumalı.
-- [ ] **Kayıt aktarımını ve silmeyi sına.** Ayrı bir test profilinde v0.2–1.1.1 kayıtlarının aktarımını dene. Hava alanı eksikse ilk değer 100 olmalı. Mevcut hava değeri ve iki modun kayıtları korunmalı. Eski kayıtta tarama kanıtı yoksa **Geiger Gözcüsü** açılmamalı. Yeni oyunda yüksek dozu ölçüp reddederek başarımı doğrula. Panelde **Tüm Verileri ve Başarımları Sil** seçeneğinden önce vazgeç, ardından yeniden açıp onayla. İki kayıt ve rekorlar silinmeli. Yalnız dil ve ses tercihleri kalmalı.
+- [ ] **Kayıt aktarımını ve silmeyi sına.** Ayrı bir test profilinde v0.2–1.2.0 kayıtlarının aktarımını dene. Hava alanı eksikse ilk değer 100 olmalı. Mevcut hava değeri ve iki modun kayıtları korunmalı. Eski kayıtta tarama kanıtı yoksa **Geiger Gözcüsü** açılmamalı. Yeni oyunda yüksek dozu ölçüp reddederek başarımı doğrula. Panelde **Tüm Verileri ve Başarımları Sil** seçeneğinden önce vazgeç, ardından yeniden açıp onayla. İki kayıt ve rekorlar silinmeli. Yalnız dil ve ses tercihleri kalmalı.
 
 **Ek senaryolar** · İnsani istisnayı onaylayınca 15 kredi ceza alıp ertesi sabah olumlu haber aldığını doğrula. Rüşveti kabul edince kasa 10 kredi artmalı, yanlış sayısı yükselmeli ve disiplin notu düşmeli. Vardiya notunu kontrol et. Hava tükenmeden 30 kararda üç yanlış ve rüşvet yoksa Örnek Memur, rüşvet varsa Şüpheli Nöbetçi, dört yanlışta Sınır İhlali bekle.
 

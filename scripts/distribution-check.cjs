@@ -5,10 +5,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const docs = [
   "steam_store/PUBLISH_STEPS.md", "steam_store/PRESS_KIT.md",
-  "steam_store/STEAM_LISTING.md", "steam_store/SUPPORT_FAQ.md",
+  "steam_store/LAUNCH_CHECKLIST.md", "steam_store/STEAM_LISTING.md", "steam_store/SUPPORT_FAQ.md",
   "audio/README.md", "audio/LICENSES.md"
 ];
-
+const comparisonOrder = "İlk 12 saniye v1.1.1, son 12 saniye v1.2.0.";
 function read(file) {
   const text = fs.readFileSync(file, "utf8");
   assert(text.trim(), file + " boş");
@@ -96,10 +96,30 @@ function parseVdf(file) {
   return data;
 }
 
+function finalChecks(file) {
+  const heading = "## Yayın Öncesi Son 5 Kontrol";
+  const lines = prose(file).split("\n");
+  const i = lines.indexOf(heading);
+  const name = path.basename(file);
+  assert(i >= 0 && i === lines.lastIndexOf(heading), name + " içinde tek bir " + heading + " bölümü gerekli");
+  const body = lines.slice(i + 1);
+  const end = body.findIndex(line => /^#{1,6} /.test(line));
+  const block = body.slice(0, end < 0 ? undefined : end).join("\n").trim();
+  const items = block.split("\n");
+  assert(items.length === 5 && items.every(line => /^- \[[ xX]\] .+/.test(line)), name + " içinde beş kontrol gerekli");
+  for (const part of ["](Ses-Karsilastirmasi.mp3)", comparisonOrder, "Windows 10/11", "Steamworks", "SteamPipe"]) {
+    assert(block.includes(part), name + " içinde son kontroller eksik — " + part);
+  }
+  return block;
+}
+
 function checkDistribution(root) {
   assert(path.isAbsolute(root), "Mutlak proje yolu gerekli");
   const store = path.join(root, "steam_store");
   const links = docs.reduce((sum, name) => sum + checkLinks(root, path.join(root, name)), 0);
+  const launch = finalChecks(path.join(store, "LAUNCH_CHECKLIST.md"));
+  const publish = finalChecks(path.join(store, "PUBLISH_STEPS.md"));
+  assert.equal(launch, publish, "LAUNCH_CHECKLIST.md ve PUBLISH_STEPS.md son beş kontrolü aynı olmalı");
   const app = parseVdf(path.join(store, "steampipe", "app_build.vdf"));
   const depot = parseVdf(path.join(store, "steampipe", "depot_build_win64.vdf"));
   const desc = app.AppBuild?.Desc;
@@ -116,4 +136,4 @@ function checkDistribution(root) {
   return { documents: docs.length, links, templates: 2 };
 }
 
-module.exports = { checkDistribution };
+module.exports = { checkDistribution, comparisonOrder };

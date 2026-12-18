@@ -1,10 +1,12 @@
 # Border Control: 2048 · Steamworks inceleme notları
 
-**v1.2.0 · Gönderim öncesi taslak.** [Steamworks içerik anketini](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) doldururken yanıtları gönderilecek Windows paketi, mağaza sayfası ve fragmanla karşılaştır. Genel içerik ve yetişkin içeriği bölümlerinde tüm dosyaları değerlendir. Oyunda kıyamet sonrası bir sığınak, radyasyon riski, sığınak havasının kirlenmesi, geçiş reddi, kıtlık, rüşvet, insani istisnalar ve iflas temaları var. Dördüncü gün kontrol masasındaki ışık 1,3 saniye hafifçe dalgalanır. Hareketi azaltma tercihinde yalnızca sabit bir ton değişimi görülür.
+**v1.2.1 · Gönderim öncesi taslak.** [Steamworks içerik anketini](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) doldururken yanıtları gönderilecek Windows paketi, mağaza sayfası ve fragmanla karşılaştır. Genel içerik ve yetişkin içeriği bölümlerinde tüm dosyaları değerlendir. Oyunda kıyamet sonrası bir sığınak, radyasyon riski, sığınak havasının kirlenmesi, geçiş reddi, kıtlık, rüşvet, insani istisnalar ve iflas temaları var. Dördüncü gün kontrol masasındaki ışık 1,3 saniye hafifçe dalgalanır. Hareketi azaltma tercihinde yalnızca sabit bir ton değişimi görülür.
 
 ## Kayıt ve başarım kapsamı
 
 Beş günlük hikâyede 30 başvuru ve [sekiz yerel başarım](ACHIEVEMENTS.json) var. Sonsuz Nöbet aynı 30 kişiden günde altısını sıraya alır. İki modun kayıtları, son beş vardiyanın özeti ve Sonsuz Nöbet rekorları yerel profilde tutulur. Bu sürümde Steam Başarımları veya Steam Cloud bağlantısı yoktur. Normal sıfırlama yalnız seçili modu başa alır. Sicildeki ayrı silme işlemi onaylandığında yalnız dil ve ses tercihleri kalır.
+
+Oyun klavye ve fare girdilerini kullanır. Oyun Gamepad API kullanmaz. Steam Input örneği klavye komutlarını eşler. Mağazada yalnız bu örneğe dayanarak kontrolcü desteği beyan etme. Mağaza özelliklerini gönderim öncesinde gerçek paketle karşılaştır.
 
 ## Görseller ve geliştirme yöntemi
 

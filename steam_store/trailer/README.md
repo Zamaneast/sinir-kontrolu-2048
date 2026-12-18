@@ -1,8 +1,8 @@
 # Border Control: 2048 · İngilizce oynanış fragmanı
 
-**v1.2.0** · 54 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
+**v1.2.1** · 54 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
 
-[MP4 dosyasını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.2.0/Border-Control-2048-1.2.0-1080p.mp4). İndirdiğin dosyayı [sürümdeki](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.0) SHA256SUMS.txt ile karşılaştırabilirsin. [Yayın iş akışındaki](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) geçici arşivin adı **Border-Control-2048-Trailer-1080p**. MP4 tarayıcı oyununa veya Windows uygulamasına eklenmez.
+[MP4 dosyasını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.2.1/Border-Control-2048-1.2.1-1080p.mp4). İndirdiğin dosyayı [sürümdeki](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.2.1) SHA256SUMS.txt ile karşılaştırabilirsin. [Yayın iş akışındaki](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) geçici arşivin adı **Border-Control-2048-Trailer-1080p**. MP4 tarayıcı oyununa veya Windows uygulamasına eklenmez.
 
 ## Yeniden kaydetme
 
@@ -10,7 +10,7 @@
 
 **Yerelde.** Yalnızca fragman üretimi için Node.js 24, kurulu Google Chrome, Playwright Core ve `libx264` ile AAC destekli FFmpeg gerekir. FFmpeg sistem yolunda yoksa `FFMPEG_PATH` ile çalıştırılabilir dosyayı belirt. Oyunu çalıştırmak için bunlar gerekmez.
 
-PowerShell'de temiz v1.2.0 kaynak klasöründen aşağıdaki komutları çalıştır. Buluttaki kayıt iş akışında olduğu gibi önce oyun kurallarını test et, ardından yayın denetimini çalıştır. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
+PowerShell'de temiz v1.2.1 kaynak klasöründen aşağıdaki komutları çalıştır. Buluttaki kayıt iş akışında olduğu gibi önce oyun kurallarını test et, ardından yayın denetimini çalıştır. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
 
 ```powershell
 node scripts/shift.test.cjs

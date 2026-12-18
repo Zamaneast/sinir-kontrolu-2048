@@ -5,7 +5,7 @@ const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { checkPng, checkJpeg } = require("./check-image.cjs");
-const { checkDistribution } = require("./distribution-check.cjs");
+const { checkDistribution, comparisonOrder } = require("./distribution-check.cjs");
 const { version: releaseVersion, manifestFile, awardIds, buildManifest } = require("./build-release-bundle.cjs");
 
 const root = path.resolve(__dirname, "..");
@@ -22,6 +22,7 @@ const pressKit = "steam_store/PRESS_KIT.md";
 const listing = "steam_store/STEAM_LISTING.md";
 const support = "steam_store/SUPPORT_FAQ.md";
 const provenance = "audio/LICENSES.md";
+const comparison = "steam_store/Ses-Karsilastirmasi.mp3";
 const distributionTests = "node scripts/distribution-check.test.cjs";
 const versionedDocs = [
   pressKit, listing, "steam_store/COMPLIANCE_NOTES.md",
@@ -29,7 +30,7 @@ const versionedDocs = [
 ];
 const required = [
   "index.html", "style.css", "game.js", "README.md", workflow, checklist,
-  support, provenance, "scripts/shift.test.cjs", "audio/README.md", "scripts/distribution-check.cjs", "scripts/distribution-check.test.cjs",
+  support, provenance, comparison, "scripts/shift.test.cjs", "audio/README.md", "scripts/distribution-check.cjs", "scripts/distribution-check.test.cjs",
   changelog, publishSteps, manifestFile, "scripts/build-release-bundle.cjs",
   trailerWorkflow, trailerGuide, "steam_store/record_trailer.cjs",
   "audio/manifest.js", "audio/prepare.cjs", "desktop/icon.ico", "desktop/icon.svg",
@@ -62,7 +63,7 @@ function checkVersion() {
     assert.equal(firstVersion, version, file + " içinde ilk sürüm " + tag + " olmalı");
   }
   const history = text(changelog);
-  const headings = [tag, "v1.1.1", "v1.1.0", "v1.0.2", "v1.0.1", "v1.0.0"].map(v => history.indexOf("## " + v + " "));
+  const headings = [tag, "v1.2.0", "v1.1.1", "v1.1.0", "v1.0.2", "v1.0.1", "v1.0.0"].map(v => history.indexOf("## " + v + " "));
   assert(headings.every((n, i) => n >= 0 && (!i || n > headings[i - 1])) &&
     history.includes(support) && history.includes(pressKit),
     "CHANGELOG.md içinde güncel ve önceki sürümler, destek ve basın kiti bulunmalı");
@@ -71,8 +72,12 @@ function checkVersion() {
   for (let minor = 1; minor <= 9; minor++) {
     assert(history.includes("| v0." + minor + ".0 |"), "CHANGELOG.md eski sürüm özeti eksik");
   }
+  // The comparison clip carries two historical version labels. Allow only that
+  // exact sentence in the two release guides. Check all links and build IDs.
+  const currentText = file => [publishSteps, checklist].includes(file)
+    ? text(file).replace(comparisonOrder, "") : text(file);
   for (const file of [...versionedDocs, publishSteps, "steam_store/record_trailer.cjs"]) {
-    const versions = text(file).match(/\bv\d+\.\d+\.\d+\b/g);
+    const versions = currentText(file).match(/\bv\d+\.\d+\.\d+\b/g);
     assert(versions?.every(v => v === tag), file + " sürümü " + tag + " olmalı");
   }
   const pipeline = text(publisher);
@@ -83,7 +88,7 @@ function checkVersion() {
     pipeline.includes("dist/" + artifact + ".zip") && pipeline.includes("dist/Border-Control-2048-" + version + "-1080p.mp4"),
     "Yayın iş akışının etiketi veya paket adı hatalı");
   for (const file of ["README.md", checklist, trailerGuide]) {
-    const doc = text(file);
+    const doc = currentText(file);
     const archive = file === trailerGuide ? "Border-Control-2048-Trailer-1080p" : artifact;
     assert(doc.includes("**" + tag) && doc.includes(archive) &&
       doc.match(/\bv\d+\.\d+\.\d+\b/g)?.every(item => item === tag),
@@ -168,12 +173,14 @@ function checkCampaignUI() {
   const ids = Array.from(text("index.html").matchAll(/\sid\s*=\s*["']([^"']+)["']/g), match => match[1]);
   for (const id of ["title-play", "radio-bulletin", "radio-text", "begin-shift", "shift-note",
     "discipline", "day-report", "final-screen", "final-count", "total-correct", "total-wrong",
+    "report-net", "report-air", "report-correct", "report-wrong", "air-recovery", "air-forecast",
+    "total-credits", "total-air",
     "title-awards", "pause-awards", "archive-dialog", "archive-close", "achievement-list", "history-list", "award-toast",
     "airMeter", "airValue", "airFill", "endlessButton", "endlessLabel", "endlessBest",
     "radioEndless", "radioLimit", "radioBestDay", "radioBestCorrect",
     "reportEndless", "reportLimitLabel", "reportLimit", "reportBestDay", "reportBestCorrect",
     "finalEndlessButton", "pauseMenu", "reportMenu", "chapter-day",
-    "sound", "title-sound", "pause-sound"]) {
+    "resume", "scan", "approve", "reject", "sound", "title-sound", "pause-sound"]) {
     assert(ids.filter(value => value === id).length === 1, "index.html içinde bir adet #" + id + " olmalı");
   }
 }
@@ -285,6 +292,9 @@ function main() {
   console.log("OK", achievements, "·", awardIds.length, "benzersiz kimlik · TR/EN ad ve açıklama · arşiv");
   const sounds = checkManifest();
   console.log("OK audio/manifest.js ·", sounds.count, "MP3 ·", sounds.checked, "SHA-256 · Web Audio yedeği");
+  const digest = createHash("sha256").update(read(comparison)).digest("hex");
+  assert(text(provenance).includes("`" + digest + "`"), comparison + " için SHA-256 değeri " + provenance + " ile eşleşmiyor");
+  console.log("OK", comparison, "· SHA-256 · iki rehberde aynı beş kontrol");
   checkPng(read("desktop/icon.png"), 256, 256, true);
   console.log("OK desktop/icon.png · 256×256");
   const manifest = checkReleaseManifest();

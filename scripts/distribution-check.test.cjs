@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { checkDistribution } = require("./distribution-check.cjs");
+const { checkDistribution, comparisonOrder } = require("./distribution-check.cjs");
 
 const tmp = path.resolve(os.tmpdir());
 const root = fs.mkdtempSync(path.join(tmp, "distribution-check-"));
@@ -45,17 +45,33 @@ try {
     "```", "## Gizli", "[Örnek](eksik)", "```", "    [Kod](yok)"
   ].join("\n");
   for (const file of docs) fs.writeFileSync(file, examples);
+  const checklist = path.join(store, "LAUNCH_CHECKLIST.md");
+  const block = [
+    "## Yayın Öncesi Son 5 Kontrol", "",
+    "- [ ] [Ses](Ses-Karsilastirmasi.mp3) " + comparisonOrder,
+    "- [ ] Windows 10/11", "- [ ] Girişler", "- [ ] Steamworks", "- [ ] SteamPipe"
+  ].join("\n");
+  fs.writeFileSync(path.join(store, "Ses-Karsilastirmasi.mp3"), "fixture");
+  fs.writeFileSync(checklist, block + "\n\n## Diğer adımlar\n");
+  fs.appendFileSync(docs[0], "\n" + block);
   const audio = path.join(root, "audio");
   const guide = path.join(audio, "README.md"), sources = path.join(audio, "LICENSES.md");
   fs.mkdirSync(audio);
   fs.writeFileSync(guide, "[Kaynak](LICENSES.md)\n[Destek](../steam_store/SUPPORT_FAQ.md)");
   fs.writeFileSync(sources, "[Ses](README.md)");
-  const expected = { documents: 6, links: 23, templates: 2 };
+  const expected = { documents: 7, links: 25, templates: 2 };
   assert.deepEqual(run(), expected);
+  invalid(checklist, s => s.replace("## Yayın", "## Eksik"));
+  invalid(checklist, s => s + "\n" + block);
+  invalid(checklist, s => s.replace("- [ ] Girişler\n", ""));
+  invalid(checklist, s => s.replace("v1.1.1", "v1.2.0"));
+  invalid(checklist, s => s.replace("SteamPipe", "Diğer"));
+  invalid(docs[0], s => s.replace("Girişler", "Farklı kontrol"));
+  invalid(docs[0], s => s.replace("Ses-Karsilastirmasi.mp3", "eksik.mp3"));
   invalid(guide, s => s.replace("LICENSES.md", "licenses.md"));
   invalid(guide, s => s.replace("../steam_store/", "../missing/"));
   invalid(sources, s => s.replace("README.md", "README.md#missing"));
-  for (const file of docs) invalid(file, s => s + "\n[Silinmiş](yok.md)");
+  for (const file of docs) invalid(file, s => "[Silinmiş](yok.md)\n" + s);
   for (const target of ["yok/", "#gizli", "PRESS_KIT.md#eksik", "eksik.png", "../../escape",
     "press_kit.md", "SteamPipe/app_build.vdf"]) {
     invalid(docs[0], s => s + "\n![Eksik](" + target + ")");

@@ -44,7 +44,7 @@ jobs:
           "FFMPEG_PATH=$ffmpegPath" >> $env:GITHUB_ENV
       - name: Play five shifts, verify achievements and decode the 54-second movie
         env:
-          TRAILER_VERSION: 'v1.2.0'
+          TRAILER_VERSION: 'v1.2.1'
         run: node steam_store/record_trailer.cjs
       - name: Upload gameplay preview
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

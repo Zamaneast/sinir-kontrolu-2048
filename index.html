@@ -7,9 +7,9 @@
   <meta name="description" content="Kuzey Sığınağı'nda beş gün, otuz kişi. Telsizi dinle, belgeleri incele, radyasyonu ölç ve kapıdan kimin geçeceğine karar ver.">
   <title>Sınır Kontrolü: 2048</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23212625' d='M0 0H60V60H0Z'/%3E%3Cpath fill='%23eab36e' d='M5 48L30 6 55 48H39V32H21V48Z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1.2.0">
-  <script src="audio/manifest.js?v=1.2.0" defer></script>
-  <script src="game.js?v=1.2.0" defer></script>
+  <link rel="stylesheet" href="style.css?v=1.2.1">
+  <script src="audio/manifest.js?v=1.2.1" defer></script>
+  <script src="game.js?v=1.2.1" defer></script>
 </head>
 <body data-air="normal">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -244,7 +244,7 @@
         <span id="menu-sound-label"></span>
       </button>
     </div>
-    <small class="build">v1.2.0</small>
+    <small class="build">v1.2.1</small>
   </section>
   <div id="console" tabindex="-1" hidden>
     <header class="topbar steel">
@@ -373,8 +373,8 @@
         </div>
         <button id="scan" type="button" aria-keyshortcuts="T"><span data-i18n="scan"></span> <kbd>T</kbd></button>
       </section>
-      <button type="button" id="approve" class="stamp-button" aria-keyshortcuts="A ArrowLeft"><svg aria-hidden="true"><use href="#check"/></svg><span data-i18n="approve"></span> <kbd>← A</kbd></button>
-      <button type="button" id="reject" class="stamp-button" aria-keyshortcuts="D ArrowRight R"><svg aria-hidden="true"><use href="#cross"/></svg><span data-i18n="reject"></span> <kbd>D →</kbd></button>
+      <button type="button" id="approve" class="stamp-button" aria-keyshortcuts="A ArrowLeft Enter"><svg aria-hidden="true"><use href="#check"/></svg><span data-i18n="approve"></span> <kbd>← A · ↵</kbd></button>
+      <button type="button" id="reject" class="stamp-button" aria-keyshortcuts="D ArrowRight R Backspace"><svg aria-hidden="true"><use href="#cross"/></svg><span data-i18n="reject"></span> <kbd>R · D →</kbd></button>
     </footer>
     <div class="air-edge" aria-hidden="true"></div>
   </div>
@@ -408,7 +408,13 @@
     <div class="sheet paper">
       <div class="sheet-top"><svg aria-hidden="true"><use href="#emblem"/></svg><div><span data-i18n="station"></span> / <span data-i18n="gate"></span><small id="report-subtitle"></small></div></div>
       <h2 id="report-title"></h2>
-      <div class="tally"><span><i data-i18n="right"></i> <b id="report-correct"></b></span><span><i data-i18n="wrong"></i> <b id="report-wrong"></b></span></div>
+      <dl class="readings">
+        <div><dt data-i18n="balance"></dt><dd id="report-net"></dd></div>
+        <div><dt data-i18n="air"></dt><dd id="report-air"></dd></div>
+        <div><dt data-i18n="right"></dt><dd id="report-correct"></dd></div>
+        <div><dt data-i18n="wrong"></dt><dd id="report-wrong"></dd></div>
+      </dl>
+      <div id="air-recovery" hidden><span data-i18n="airTomorrow"></span><b id="air-forecast"></b></div>
       <dl class="ledger">
         <div><dt><span data-i18n="carry"></span></dt><dd id="report-start"></dd></div>
         <div><dt><span data-i18n="earned"></span></dt><dd id="report-earned"></dd></div>
@@ -416,7 +422,6 @@
         <div id="bribe-entry" hidden><dt data-i18n="illicit"></dt><dd id="report-bribe"></dd></div>
         <div><dt><span data-i18n="expenses"></span></dt><dd id="report-cost"></dd></div>
         <div><dt><span data-i18n="change"></span></dt><dd id="report-change"></dd></div>
-        <div><dt><span data-i18n="net"></span></dt><dd id="report-net"></dd></div>
       </dl>
       <dl id="reportEndless" class="shift-stats" hidden>
         <div><dt id="reportLimitLabel" data-i18n="limitTomorrow"></dt><dd id="reportLimit"></dd></div>
@@ -438,13 +443,14 @@
         <div><h2 id="rank"></h2><p id="rank-note"></p></div>
         <div class="grade"><strong id="accuracy"></strong><small><span data-i18n="accuracy"></span></small></div>
       </div>
-      <dl class="record">
-        <div><dt><span data-i18n="right"></span></dt><dd id="total-correct"></dd></div>
-        <div><dt><span data-i18n="wrong"></span></dt><dd id="total-wrong"></dd></div>
-        <div><dt><span data-i18n="best"></span></dt><dd id="best-streak"></dd></div>
+      <dl class="readings">
+        <div><dt data-i18n="balance"></dt><dd id="total-credits"></dd></div>
+        <div><dt data-i18n="air"></dt><dd id="total-air"></dd></div>
+        <div><dt data-i18n="right"></dt><dd id="total-correct"></dd></div>
+        <div><dt data-i18n="wrong"></dt><dd id="total-wrong"></dd></div>
       </dl>
+      <div class="settlement"><span data-i18n="best"></span><b id="best-streak"></b></div>
       <div class="record-notes"><span><span data-i18n="penalties"></span> <b id="penalties"></b></span><span><span data-i18n="threshold"></span> <b id="penalty-limit"></b></span></div>
-      <div class="settlement"><span><span data-i18n="credits"></span></span><b id="total-credits"></b></div>
       <small class="closing" id="final-ledger"></small>
       <div id="shift-note" hidden><b data-i18n="shiftNote"></b> · <span id="choice-summary"></span>
         <span id="discipline" data-i18n="discipline" hidden></span></div>
