@@ -1,6 +1,6 @@
 # Sınır Kontrolü: 2048 / Border Control: 2048
 
-**Destek / Support · v1.0.2** · [Oyna / Play](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Windows x64](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.0.2)
+**Destek / Support · v1.1.0** · [Oyna / Play](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Windows x64](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.0)
 
 ## Türkçe
 
@@ -10,21 +10,29 @@ Tarayıcı oyunu ilerlemeni bu site için kullandığın profilde (`localStorage
 
 **2. Eski vardiyama devam edebilir miyim?**
 
-Evet. v0.2–v1.0.1 kayıtları desteklenir. Aynı tarayıcı profiliyle aynı adresi aç veya aynı Windows hesabıyla uygulamayı çalıştır. Başlık ekranında **Devam Et**’i seç. Yeni vardiyaya başlamak, açtığın başarımları ve geçmişini korur.
+Evet. v0.2–v1.0.2 kayıtları desteklenir. Aynı tarayıcı profiliyle aynı adresi aç veya aynı Windows hesabıyla uygulamayı çalıştır. **Devam Et** hikâyeyi, **Sonsuz Nöbet · Devam** ayrı nöbet kaydını açar. Eski kayıtta hava değeri yoksa 100 puanla devam edersin.
 
 **3. Windows neden uyarı gösteriyor?**
 
-Uygulama imzasız olduğu için [SmartScreen](https://learn.microsoft.com/tr-tr/windows/apps/package-and-deploy/smartscreen-reputation) dosyayı tanımayabilir. Korumayı açık tut. ZIP ve EXE dosyalarının SHA-256 değerlerini [sürümdeki listeyle](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.0.2/SHA256SUMS.txt) karşılaştır. Değerler farklıysa dosyayı çalıştırma. Windows engellerse [tarayıcıda oyna](https://zamaneast.github.io/sinir-kontrolu-2048/).
+Uygulama imzasız olduğu için [SmartScreen](https://learn.microsoft.com/tr-tr/windows/apps/package-and-deploy/smartscreen-reputation) dosyayı tanımayabilir. Korumayı açık tut. ZIP ve EXE dosyalarının SHA-256 değerlerini [sürümdeki listeyle](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.1.0/SHA256SUMS.txt) karşılaştır. Değerler farklıysa dosyayı çalıştırma. Windows engellerse [tarayıcıda oyna](https://zamaneast.github.io/sinir-kontrolu-2048/).
 
 **4. Bir oyun ne kadar sürer? Yeniden oynarsam ne değişir?**
 
-Beş günde 30 başvuru için okuma hızına göre yaklaşık 10–15 dakika ayır. Farklı kararlar telsiz haberlerini, kasayı ve final rütbeni etkileyebilir. Nöbetçi Sicili’nde sekiz başarımı ve son beş vardiyanı görebilirsin.
+Hikâyede beş günde 30 başvuru için okuma hızına göre yaklaşık 10–15 dakika ayır. Farklı kararlar telsiz haberlerini, kasayı ve final rütbeni etkileyebilir. Nöbetçi Sicili’nde sekiz başarımı ve son beş vardiyanı görebilirsin. Sonsuz Nöbet’te her gün altı kişi gelir. Dördüncü günden itibaren doz sınırı düşer. Kasa eksiye düştüğünde nöbet hemen biter. Başarımlar yalnız hikâyede açılır.
 
 **5. Dili, sesi ve hareketleri nasıl ayarlarım?**
 
 Başlık ekranında veya **Esc** menüsünde Türkçe ile İngilizce arasında geçiş yap. **Tab** ile ses düğmesine gel, **Enter** veya **Boşluk** ile değiştir. Sesi açınca kısa bir tık duyarsın. Hareketleri azaltmak için sisteminin hareket azaltma ayarını aç (`prefers-reduced-motion`).
 
-**6. Hatayı nereye bildirebilirim?**
+**6. Hava neden azalıyor?**
+
+Hatalı her onay 25 puan götürür. İki modda da her sabah 10 puan geri gelir ve 100’de durur. 50’nin altı kehribar rengi, 25 ve altı kırmızıdır. Sıfırda **Sığınak Kirlendi** sonucu sicile işlenir. Nöbet hemen biter.
+
+**7. Tek bir modu sıfırlayabilir miyim?**
+
+Evet. O moddayken Esc menüsünden sıfırla. Diğer modun kaydı, geçmiş, başarımlar ve rekorlar kalır. Sicilde **Tüm Verileri ve Başarımları Sil** seçeneğini onaylarsan yalnız dil ve ses tercihlerin korunur.
+
+**8. Hatayı nereye bildirebilirim?**
 
 [GitHub Issues](https://github.com/Zamaneast/sinir-kontrolu-2048/issues) sayfasında aynı sorunu ara. Bulamazsan sürümü, işletim sistemini, tarayıcıyı veya Windows uygulamasını, adımları ve beklediğin sonucu yaz. Ekran görüntülerinden kişisel bilgileri çıkar.
 
@@ -36,20 +44,28 @@ The web game uses this site’s `localStorage` in your browser profile. The Wind
 
 **2. Can I continue an older shift?**
 
-Yes. Saves from v0.2–v1.0.1 are supported. Open the same address in the same browser profile or launch the app under the same Windows account. Select **Continue** on the title screen. Starting a new shift keeps your achievements and history.
+Yes. Saves from v0.2 through v1.0.2 are supported. Use the same address and browser profile or the same Windows account. **Continue** opens the story. **Endless Shift · Resume** opens your separate endless save. Older saves without an air value resume at 100.
 
 **3. Why does Windows show a warning?**
 
-[SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) may not recognize this unsigned app. Keep protection on. Compare the ZIP and EXE hashes with the [release checksums](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.0.2/SHA256SUMS.txt). If either differs, do not run the file. If Windows blocks the app, [play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/).
+[SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) may not recognize this unsigned app. Keep protection on. Compare the ZIP and EXE hashes with the [release checksums](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.1.0/SHA256SUMS.txt). If either differs, do not run the file. If Windows blocks the app, [play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/).
 
 **4. How long is a run? What changes if I play again?**
 
-Allow about 10–15 minutes for five days and 30 applicants, depending on your reading pace. Different choices can change the radio news, your balance and your final rank. Check your eight achievements and compare your last five runs in the officer file.
+Allow about 10–15 minutes for the story’s five days and 30 applicants, depending on your reading pace. Different choices can change the radio news, your balance and your final rank. Check your eight achievements and compare your last five runs in the officer file. Endless Shift brings six people a day and a tighter radiation limit from day four. A negative balance ends it immediately. Only the story unlocks achievements.
 
 **5. How do I change language, sound or motion?**
 
 Switch between English and Turkish on the title screen or in the **Esc** menu. **Tab** to the sound button, then press **Enter** or **Space**. A short click plays when you turn sound on. Enable reduced motion in your system settings to limit animation (`prefers-reduced-motion`).
 
-**6. Where can I report a bug?**
+**6. Why is my air level falling?**
+
+Each wrong approval costs 25 points in either mode. Recover 10 each morning, up to 100. The meter turns amber below 50 and red at 25 or less. At zero, **Bunker Contaminated** ends your run immediately and goes on your record.
+
+**7. Can I reset just one mode?**
+
+Yes. Reset it from the pause menu. The other save, your personal bests, history and achievements stay intact. Confirming **Erase all data and achievements** in the officer file keeps only your language and sound preferences.
+
+**8. Where can I report a bug?**
 
 Search [GitHub Issues](https://github.com/Zamaneast/sinir-kontrolu-2048/issues) first. For a new report, include the game version, operating system, browser or Windows app, steps to reproduce and what you expected. Remove personal information from screenshots.

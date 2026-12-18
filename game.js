@@ -13,6 +13,24 @@ const COPY = {
   terminal: ["Vardiya Terminali","Shift Terminal"],
   start: ["BAŞLA","START"],
   resume: ["DEVAM ET","CONTINUE"],
+  menu: ["ANA MENÜ","MAIN MENU"],
+  air: ["HAVA","AIR"],
+  airHelp: ["Hatalı onay −25 puan. Yeni günde +10. Sıfırda sığınak kapanır.","Wrong approvals cost 25 points. Recover 10 each morning. Zero ends the shift."],
+  endless: ["SONSUZ NÖBET","ENDLESS SHIFT"],
+  endlessResume: ["SONSUZ NÖBET · DEVAM","ENDLESS SHIFT · RESUME"],
+  endlessBest: ["Rekor · Gün {0} / {1} doğru","Best · Day {0} / {1} correct"],
+  endlessIntro: ["Altı kişi yolda. Yanlış kabul havadan 25 puan götürür. Kasa eksiye düşerse kapıyı kapat.","Six arrivals. A wrong approval costs 25 air points. Shut the gate if the till goes negative."],
+  endlessOrder: ["Filtreler yıpranıyor. Bugün {0} mSv ve üzerini geri çevir. Çıkış kodlarını karşılaştır.","Filters are wearing out. Reject readings of {0} mSv and above. Cross-check departure codes."],
+  endlessNext: ["Sabaha hava +{0} puan. Yeni genelgeyi oku.","Air recovers {0} points by morning. Read the new order."],
+  fullAir: ["Filtre temiz. Yarın altı kişi daha bekleniyor.","Filter clear. Six more arrivals expected tomorrow."],
+  endlessRules: ["Filtre denetimi","Filter check"],
+  tradeLine: ["Erzak listesi bende.","I have the ration list."],
+  endlessHint: ["Sınır {0} mSv. Çıkış kodunu ve tıbbi onayı karşılaştır.","Limit {0} mSv. Check departure codes and medical clearance."],
+  endlessResult: ["{0} doğru · Rekor {1}. gün / {2} doğru","{0} correct · Best day {1} / {2} correct"],
+  contaminated: ["Kirlenme","Pollution"],
+  airFail: ["Sığınak Kirlendi","Bunker Contaminated"],
+  airLost: ["Filtre tükendi. Zehirli hava koğuşlara ulaştı.","The filter failed. Toxic air reached the dormitories."],
+  resetEndless: ["Sonsuz Nöbet kaydın silinecek. Hikâye ve rekorların korunacak.","Your Endless Shift will reset. Story progress and records will be kept."],
   reset: ["SIFIRLA","RESET"],
   resetTitle: ["Oyunu sıfırla?","Reset progress?"],
   resetMessage: ["Vardiya kaydın ve kredilerin silinecek. İlk güne döneceksin.","You'll lose your saved shift and credits and return to day one."],
@@ -39,7 +57,7 @@ const COPY = {
   unlocked: ["Açık","Unlocked"],
   records: ["Son 5 vardiya","Last 5 shifts"],
   noHistory: ["Henüz kapanmış vardiya yok.","No completed shifts on file."],
-  fileHelp: ["Beşinci günün sonunda veya iflas ettiğinde sonuç burada görünür.","Finish day five or go bankrupt to log a shift here."],
+  fileHelp: ["Final, iflas ve kirlenme kaydedilir. ∞ Sonsuz Nöbet’i gösterir.","Finals, bankruptcy and contamination are logged. ∞ marks Endless Shift."],
   filedOn: ["Tarih","Date"],
   conduct: ["Disiplin","Conduct"],
   clearRecord: ["Temiz","Clear"],
@@ -47,7 +65,7 @@ const COPY = {
   close: ["Kapat","Close"],
   erase: ["Tüm verileri ve başarımları sil","Erase all data and achievements"],
   eraseTitle: ["Sicili tamamen sil?","Erase the entire file?"],
-  eraseMessage: ["Vardiyan, geçmişin ve tüm başarımların kalıcı olarak silinecek. Dil ve ses tercihlerin korunacak.","Your shift, history and achievements will be permanently erased. Language and sound settings will be kept."],
+  eraseMessage: ["İki modun kaydı, rekorlar, sicil ve başarımlar silinecek. Dil ve ses ayarların korunacak.","Both saves, records, history and achievements will be erased. Language and sound settings will be kept."],
   eraseYes: ["Tümünü sil","Erase all"],
   storageShort: ["Kayıt kapalı","Saving disabled"],
   storageLong: ["Kayıt kapalı. Bu oturum saklanmayacak.","Saving is disabled. Progress will be lost."],
@@ -104,7 +122,7 @@ const COPY = {
   missing: ["C-03 için tıbbi onay eksik.","No medical clearance for C-03."],
   mismatch: ["Çıkış {0}, belgede {1} yazıyor.","They said {0}. The permit says {1}."],
   valid: ["Tüm giriş koşulları sağlanıyor.","All entry requirements are met."],
-  hint1: ["Belgeyi kontrol et. Tek ihlal varsa reddet.","Check the permit. Reject on any violation."],
+  hint1: ["Tek ihlalde reddet. Her hatalı onay havayı 25 puan düşürür.","Reject any violation. Each wrong approval costs 25 air points."],
   hint2: ["Dozu kontrol et. C-03 için tıbbi onay ara.","Check the dose. Look for medical clearance on C-03 permits."],
   hint3: ["Beyan edilen çıkış noktasını bölge koduyla karşılaştır.","Compare the stated departure zone with the code on the permit."],
   hint4: ["Dünün belgesi bugün geçmez. Mühre de bak.","Yesterday’s permits have expired. Check the seal, too."],
@@ -317,12 +335,15 @@ const CASES = [
 
 const pad = value => String(value).padStart(2, "0");
 const doseLabel = value => (value / 10).toFixed(1);
-const dateLabel = day => t("date", DAYS[day - 1].date.slice(-2));
+const dayDate = day => DAYS[day - 1]?.date ?? new Date(Date.UTC(2048, 11, 16 + day)).toISOString().slice(0, 10);
+const dateLabel = day => day <= DAYS.length ? t("date", dayDate(day).slice(-2)) : dayDate(day);
+const doseLimit = (day, endless) => endless ? Math.max(20, LIMIT - Math.max(0, day - 3)) : LIMIT;
 const money = (n, plus = false) => (n < 0 ? "−" : n > 0 && plus ? "+" : "") + Math.abs(n) + " " + t("unit");
 
 // Book text and verification use the same cutoffs. Optional scans never alter the result.
-function rulesFor(day) {
-  const date = DAYS[day - 1].date;
+function rulesFor(day, endless = false) {
+  const date = dayDate(day);
+  const limit = doseLimit(day, endless);
   return [
     { title: t("dateRule"), text: t("validFrom", date),
       failure: p => p.expiry < date && t("expired") },
@@ -331,8 +352,8 @@ function rulesFor(day) {
     { title: t("sealRule"), text: t(day < 3 ? "validSeal" : "unclearSeal"),
       fresh: day === 3, failure: p => p.seal !== PASS && t("sealFailure", t(p.seal).toLocaleLowerCase(lang)) },
     ...(day > 1 ? [
-      { title: t("radiation"), text: t("doseRule", doseLabel(LIMIT)), fresh: day === 2,
-        failure: p => p.dose >= LIMIT && t("unsafe", doseLabel(p.dose), doseLabel(LIMIT)) },
+      { title: t("radiation"), text: t("doseRule", doseLabel(limit)), fresh: day === 2 || (endless && day > 3 && limit !== doseLimit(day - 1, true)),
+        failure: p => p.dose >= limit && t("unsafe", doseLabel(p.dose), doseLabel(limit)) },
       { title: t("medRule"), text: t("zoneC"), fresh: day === 2,
         failure: p => p.region === "C-03" && !p.medical && t("missing") }
     ] : []),
@@ -343,8 +364,8 @@ function rulesFor(day) {
   ];
 }
 
-function inspect(day, person) {
-  for (const rule of rulesFor(day)) {
+function inspect(day, person, endless = false) {
+  for (const rule of rulesFor(day, endless)) {
     const reason = rule.failure(person);
     if (reason) return { valid: false, reason };
   }
@@ -398,8 +419,61 @@ const ACHIEVEMENTS = [
 const awardById = new Map(ACHIEVEMENTS.map(a => [a.id, a]));
 
 // Storing the settled counts makes both charging and restoring a report idempotent.
+// Shuffle identities separately from permit faults. Store the order and six
+// case seeds so a reload never changes the visitor or the result of a scan.
+const PEOPLE = CASES.flat();
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+function newDeck(previous) {
+  const deck = shuffle(PEOPLE.map((_, i) => i));
+  if (previous) {
+    // Don't bring anyone from yesterday straight back on a cycle boundary.
+    const last = previous.slice(-PER_DAY);
+    for (let i = 0; i < PER_DAY; i++) if (last.includes(deck[i])) {
+      const j = deck.findIndex((id, n) => n >= PER_DAY && !last.includes(id));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+  }
+  return deck;
+}
+function dailyPermits(day) {
+  const faults = shuffle([1, 2, 3, ...(day > 1 ? [4, 5] : []), ...(day > 2 ? [6] : [])]);
+  const count = Math.min(faults.length, 2 + Math.floor(Math.random() * 3));
+  return shuffle(Array.from({length:PER_DAY}, (_, i) =>
+    (i < count ? faults[i] : 0) + 10 * Math.floor(Math.random() * 10000)));
+}
+function caseId(s, i) {
+  const index = (s.day - 1) * PER_DAY + i;
+  return s.endless ? s.deck[index % PEOPLE.length] : index;
+}
+function applicant(s, i) {
+  const person = PEOPLE[caseId(s, i)];
+  if (!s.endless) return person;
+  const fault = s.permits[i] % 10;
+  const seed = Math.floor(s.permits[i] / 10);
+  const limit = doseLimit(s.day, true);
+  const region = fault === 2 ? "D-04" : fault === 5 ? "C-03" : REGIONS[seed % 3];
+  return { ...person, event: null, line: person.event === "bribe" ? "tradeLine" : person.line,
+    expiry: dayDate(s.day + (fault === 1 ? -1 : seed % 7)),
+    seal: fault !== 3 ? PASS : s.day < 3 ? "GEÇERSİZ" : seed % 2 ? "ŞÜPHELİ" : "SİLİNMİŞ",
+    dose: fault === 4 ? limit + seed % 10 : 1 + Math.floor(seed / 3) % (limit - 1),
+    origin: fault === 6 ? REGIONS[(seed + 1) % 3] : region,
+    region, medical: fault !== 5 && (region === "C-03" || seed % 2 === 1) };
+}
+
 function newShift(day = 1, carry = 0, sound = true, previous = null) {
+  const endless = previous?.endless === true;
   return { day, carry, sound, correct: 0, wrong: 0, scanned: false, credits: carry,
+    airQuality: Math.min(100, (previous?.airQuality ?? 100) + 10),
+    bestEndlessDay: Math.max(previous?.bestEndlessDay ?? 0, endless ? day : 0),
+    bestEndlessCorrect: previous?.bestEndlessCorrect ?? 0,
+    ...(endless ? { endless: true, deck: (day - 1) % DAYS.length ? previous.deck : newDeck(previous.deck),
+      permits: dailyPermits(day) } : { endlessShift: previous?.endlessShift ?? null }),
     active: true, streak: previous?.streak ?? 0, longest: previous?.longest ?? 0,
     partial: previous?.partial ?? false, briefed: false, surgeSeen: false,
     choices: { ...previous?.choices }, filed: false,
@@ -435,16 +509,35 @@ function assessment(s) {
   return { rank: t(id), note: t(id + "Note"), id, correct, wrong, severe, percent: Math.round(accuracy * 100) };
 }
 function score(s, correct, approved) {
-  const { event } = CASES[s.day - 1][processed(s)];
+  const { event } = applicant(s, processed(s));
   if (event) s.choices[event] = approved;
+  if (approved && !correct) s.airQuality = Math.max(0, s.airQuality - 25);
   s[correct ? "correct" : "wrong"]++;
   s.streak = correct ? s.streak + 1 : 0;
   s.longest = Math.max(s.longest, s.streak);
   s.scanned = false;
   s.credits = s.carry + netChange(s);
+  if (s.endless) s.bestEndlessCorrect = Math.max(s.bestEndlessCorrect, totals(s).correct);
 }
 function emptySlot(sound = true) {
   return { ...newShift(1, 0, sound), active: false };
+}
+const validAir = n => Number.isInteger(n) && n >= 0 && n <= 100;
+function validEndless(s) {
+  if (!s || s.endless !== true || s.active !== true ||
+      ![s.day, s.correct, s.wrong, s.carry, s.credits, s.streak, s.longest].every(Number.isSafeInteger) ||
+      s.day < 1 || s.day > 2900000 || !validAir(s.airQuality) ||
+      !Array.isArray(s.deck) || s.deck.length !== PEOPLE.length || new Set(s.deck).size !== PEOPLE.length ||
+      !s.deck.every(id => Number.isInteger(id) && id >= 0 && id < PEOPLE.length) ||
+      !Array.isArray(s.permits) || s.permits.length !== PER_DAY ||
+      !s.permits.every(n => Number.isInteger(n) && n >= 0 && n < 100000 && n % 10 <= (s.day === 1 ? 3 : s.day === 2 ? 5 : 6)) ||
+      typeof s.scanned !== "boolean" || typeof s.briefed !== "boolean" ||
+      (!s.briefed && (processed(s) || s.scanned)) || (s.scanned && finished(s)) ||
+      !s.choices || Object.keys(s.choices).length || s.correct < 0 || s.wrong < 0 ||
+      processed(s) > PER_DAY || (s.scanned && settled(s)) || s.carry < 0 ||
+      s.carry > (s.day - 1) * (PER_DAY * AWARD - COST) || s.credits !== s.carry + netChange(s)) return false;
+  const {wrong, correct} = totals(s);
+  return Number.isInteger(wrong) && wrong >= s.wrong && s.streak >= 0 && s.streak <= s.longest && s.longest <= correct;
 }
 function readShift() {
   try {
@@ -453,6 +546,16 @@ function readShift() {
     const legacy = raw === null;
     const s = JSON.parse(raw ?? localStorage.getItem(PREVIOUS_SAVE));
     if (!s || typeof s !== "object") return emptySlot();
+    if (s.endless) return emptySlot();
+    if (!validAir(s.airQuality)) s.airQuality = 100;
+    if (!validEndless(s.endlessShift)) s.endlessShift = null;
+    for (const key of ["bestEndlessDay", "bestEndlessCorrect"]) {
+      if (!Number.isSafeInteger(s[key]) || s[key] < 0) s[key] = 0;
+    }
+    if (s.endlessShift) {
+      s.bestEndlessDay = Math.max(s.bestEndlessDay, s.endlessShift.day);
+      s.bestEndlessCorrect = Math.max(s.bestEndlessCorrect, totals(s.endlessShift).correct);
+    }
     if (current === null) {
       if (s.day > 3) return emptySlot();
       // Legacy saves contain totals only. Leave past events unknown rather than
@@ -489,30 +592,49 @@ function readShift() {
   } catch { /* Unsupported storage or an interrupted write. */ }
   return emptySlot();
 }
-const finished = s => settled(s) && (s.credits < 0 || s.day === DAYS.length);
+const finished = s => s.airQuality <= 0 || (s.endless ? s.credits < 0 :
+  settled(s) && (s.credits < 0 || s.day === DAYS.length));
 function validSummary(row) {
   return row && Number.isSafeInteger(row.date) && row.date > 0 && row.date < 8640000000000000
-    && Number.isInteger(row.day) && row.day >= 1 && row.day <= DAYS.length
+    && Number.isInteger(row.day) && row.day >= 1 && row.day <= (row.endless === true ? 2900000 : DAYS.length)
     && Number.isInteger(row.correct) && Number.isInteger(row.wrong)
-    && row.correct >= 0 && row.wrong >= 0 && row.correct + row.wrong === row.day * PER_DAY
+    && row.correct >= 0 && row.wrong >= 0 && processed(row) <= row.day * PER_DAY
+    && (row.endless || row.rank === "contaminated" ? processed(row) > (row.day - 1) * PER_DAY : processed(row) === row.day * PER_DAY)
     && Number.isSafeInteger(row.credits) && typeof row.bribe === "boolean"
-    && ["failed","exemplary","watch","breach"].includes(row.rank);
+    && ["failed","contaminated","exemplary","watch","breach"].includes(row.rank);
+}
+
+function fileResult(s, rank) {
+  if (s.filed) return;
+  const { correct, wrong } = totals(s);
+  s.history.unshift({ date: Date.now(), day: s.day, credits: s.credits, correct, wrong,
+    bribe: !!s.choices.bribe, rank, ...(s.endless ? { endless: true } : {}) });
+  s.history.length = Math.min(s.history.length, 5);
+  s.filed = true;
 }
 
 // Only infer awards backed by a decision or by a settled shift. In particular,
 // a stored scan at the desk does not prove how the player used its result.
 function recordProgress(s, scannedRejection = false) {
   const earned = [];
+  if (s.endless) {
+    if (finished(s)) fileResult(s, s.airQuality <= 0 ? "contaminated" : "failed");
+    return earned;
+  }
   const add = id => {
     if (!s.achievements.includes(id)) {
       s.achievements.push(id);
       earned.push(id);
     }
   };
-  if (s.day > 1 || (settled(s) && s.credits >= 0)) add("FIRST_SHIFT");
+  if (s.day > 1 || (settled(s) && s.credits >= 0 && s.airQuality > 0)) add("FIRST_SHIFT");
   if (s.choices.antenna || s.choices.insulin) add("MERCIFUL_GUARD");
   if (s.choices.bribe) add("BRIBE_TAKER");
   if (scannedRejection) add("RADIATION_HAWK");
+  if (s.airQuality <= 0) {
+    fileResult(s, "contaminated");
+    return earned;
+  }
   if (finished(s)) {
     const failed = s.credits < 0;
     const { id, correct, wrong } = assessment(s);
@@ -522,12 +644,7 @@ function recordProgress(s, scannedRejection = false) {
       if (s.choices.bribe === false) add("CLEAN_HANDS");
       if (correct === 30 && s.credits === 200 && id === "exemplary") add("PERFECT_RUN");
     }
-    if (!s.filed) {
-      s.history.unshift({ date: Date.now(), day: s.day, credits: s.credits, correct, wrong,
-        bribe: !!s.choices.bribe, rank: failed ? "failed" : id });
-      s.history.length = Math.min(s.history.length, 5);
-      s.filed = true;
-    }
+    fileResult(s, failed ? "failed" : id);
   }
   return earned;
 }
@@ -540,16 +657,29 @@ function loadShift() {
   recordProgress(s);
   return s;
 }
+function profile(s) {
+  const { sound, achievements, history, bestEndlessDay, bestEndlessCorrect } = s;
+  return { sound, achievements, history, bestEndlessDay, bestEndlessCorrect };
+}
 function resetProgress(s, active = false) {
+  if (s.endless) return newShift(1, 0, s.sound, { ...profile(s), endless:true });
   const clean = active ? newShift(1, 0, s.sound) : emptySlot(s.sound);
-  clean.achievements = s.achievements;
-  clean.history = s.history;
-  return clean;
+  return Object.assign(clean, profile(s), { endlessShift: s.endlessShift });
+}
+// Keep the v5 story at the root. Both slots share a single atomic save and
+// profile, including the last five endings, irrespective of the active mode.
+let parkedStory;
+function snapshot(story, run) {
+  if (!run.endless) return run;
+  const endlessShift = { ...run };
+  const shared = profile(run);
+  for (const key of Object.keys(shared)) delete endlessShift[key];
+  return { ...story, ...shared, endlessShift };
 }
 function save() {
   try {
     // One synchronous write commits the decision, credits, awards and history together.
-    localStorage.setItem(SAVE, JSON.stringify(state));
+    localStorage.setItem(SAVE, JSON.stringify(snapshot(parkedStory, state)));
     $("storage-warning").hidden = true;
     $("menu-warning").hidden = true;
   } catch {
@@ -568,48 +698,78 @@ function createFoley() {
   const cache = new Map();
   const clips = new Map();
   const playing = new Set();
+  const beds = new Map();
+  const loops = new Map();
+  let atDesk = false;
+  let ready = Promise.resolve([]);
   let enabled = false;
   let paused = false;
   let context = null;
 
   // Decode off the playback path. Until a sample is ready its own synth stays active.
-  async function loadClip(decoder, name, seconds, peak) {
+  async function loadClip(decoder, name, seconds, peak, minimum = 0) {
     try {
       const uri = window.SINIR_AUDIO[name];
       const prefix = "data:audio/mpeg;base64,";
-      if (typeof uri !== "string" || !uri.startsWith(prefix) || uri.length > 350000) return;
-      const bytes = Uint8Array.from(atob(uri.slice(prefix.length)), ch => ch.charCodeAt(0));
+      const limit = minimum ? (name === "music" ? 5 : 2) * 1024 * 1024 : 256 * 1024;
+      if (typeof uri !== "string" || !uri.startsWith(prefix) ||
+          uri.length > prefix.length + 4 * Math.ceil(limit / 3)) return;
+      const raw = atob(uri.slice(prefix.length));
+      const bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
       const decoded = await decoder.decodeAudioData(bytes.buffer);
-      if (decoded.sampleRate !== rate || decoded.duration > 4 || !decoded.length) return;
+      if (decoded.sampleRate !== rate || !decoded.length || decoded.duration < minimum - .05 ||
+          decoded.duration > (minimum ? seconds + .15 : 4)) return;
       const left = decoded.getChannelData(0);
       const right = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : left;
       let start = 0;
-      while (start < left.length && Math.abs(left[start] + right[start]) < .002) start++;
+      if (!minimum) while (start < left.length && Math.abs(left[start] + right[start]) < .002) start++;
       const length = Math.min(left.length - start, Math.round(seconds * rate));
       if (length < 48) return;
-      const pcm = new Float32Array(length);
+      const buffer = minimum && decoder.createBuffer(Math.min(2, decoded.numberOfChannels), length, rate);
+      const pcm = buffer ? buffer.getChannelData(0) : new Float32Array(length);
+      const other = buffer && buffer.numberOfChannels === 2 ? buffer.getChannelData(1) : null;
       let max = 0;
       for (let i = 0; i < length; i++) {
-        pcm[i] = (left[start + i] + right[start + i]) * .5;
-        max = Math.max(max, Math.abs(pcm[i]));
+        pcm[i] = buffer ? left[i] : (left[start + i] + right[start + i]) * .5;
+        if (other) other[i] = right[i];
+        max = Math.max(max, Math.abs(pcm[i]), other ? Math.abs(other[i]) : 0);
       }
       if (!Number.isFinite(max) || max < .003) return;
+      const fade = Math.min(minimum ? .003 * rate : 240, length / 5);
       for (let i = 0; i < length; i++) {
-        pcm[i] *= (peak / max) * Math.min(1, (length - 1 - i) / Math.min(240, length / 5));
+        const gain = (peak / max) * Math.min(1, (length - 1 - i) / fade, minimum ? i / fade : 1);
+        pcm[i] *= gain;
+        if (other) other[i] *= gain;
       }
-      clips.set(name, pcm);
-      cache.clear();
+      if (buffer) {
+        beds.set(name, buffer);
+        syncLoops();
+      } else {
+        clips.set(name, pcm);
+        cache.clear();
+      }
     } catch { /* A broken or unsupported recording leaves its synth in place. */ }
   }
 
   if (ENABLE_EXTERNAL_AUDIO) {
     try {
       const decoder = new window.OfflineAudioContext(1, 1, rate);
-      loadClip(decoder, "paper", .8, .105);
-      loadClip(decoder, "stamp_approve", .24, .32);
-      loadClip(decoder, "stamp_reject", .24, .32);
-      loadClip(decoder, "geiger_tick", .018, .13);
-      loadClip(decoder, "alarm_soft", .5, .074);
+      ready = Promise.all([
+        loadClip(decoder, "paper", .8, .105),
+        loadClip(decoder, "stamp", .60, .32),
+        loadClip(decoder, "stamp_approve", .24, .32),
+        loadClip(decoder, "stamp_reject", .24, .32),
+        loadClip(decoder, "geiger", .018, .13),
+        loadClip(decoder, "geiger_tick", .018, .13),
+        loadClip(decoder, "alarm_soft", .5, .074),
+        loadClip(decoder, "radio", 1.5, .12)
+      ]).then(async () => {
+        // Keep only one long stereo decode in memory at a time.
+        await loadClip(decoder, "ambience", 45, .032, 20);
+        await loadClip(decoder, "music", 120, .045, 60);
+        return [...clips.keys(), ...beds.keys()];
+      });
     } catch { /* Playback still works in browsers without offline decoding. */ }
   }
 
@@ -624,24 +784,51 @@ function createFoley() {
       }
       // A preview may immediately follow an ESC suspend that is still pending.
       if (forPreview || context.state !== "running") context.resume().catch(() => {});
+      syncLoops();
     } catch { /* The desk also works without audio hardware. */ }
   }
 
-  function stop() {
-    for (const source of playing) {
+  function silence(sources) {
+    for (const source of sources.values()) {
       try {
         source.onended = null;
         source.disconnect();
         source.stop();
       } catch { /* Already silent. */ }
     }
-    playing.clear();
+    sources.clear();
+  }
+
+  function syncLoops() {
+    if (!atDesk || !enabled || !context || context.state === "closed") return silence(loops);
+    if (paused) return;
+    for (const [name, buffer] of beds) {
+      if (loops.has(name)) continue;
+      try {
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.connect(context.destination);
+        source.start();
+        loops.set(name, source);
+      } catch { /* Short effects remain available if a background track fails. */ }
+    }
+  }
+
+  function desk(active) {
+    atDesk = active;
+    syncLoops();
+  }
+
+  function stopAll() {
+    silence(playing);
+    silence(loops);
   }
 
   function suspendOutput() {
     if (!context) return;
-    try { context.suspend().catch(() => { if (paused) stop(); }); }
-    catch { stop(); }
+    try { context.suspend().catch(() => { if (paused) stopAll(); }); }
+    catch { stopAll(); }
   }
 
   function pause() {
@@ -657,6 +844,7 @@ function createFoley() {
     // Queue a resume even if a previous suspend has not settled yet.
     try { context.resume().catch(() => {}); }
     catch { /* A later user gesture can unlock playback. */ }
+    syncLoops();
   }
 
   function play(key, duration, render) {
@@ -724,10 +912,12 @@ function createFoley() {
   function scan(danger) {
     // Bake the entire pulse train into one buffer, including the gaps.
     play(danger ? "hot" : "cold", .68, (layer, place) => {
-      const tickClip = clips.get("geiger_tick");
+      const tickClip = clips.get("geiger_tick") || clips.get("geiger");
       const pulses = danger ? 22 : 6;
       for (let i = 0; i < pulses; i++) {
-        const start = Math.max(0, .007 + (i + .17 * noise()) * .65 / pulses);
+        // Leave at least 8 ms of silence between 18 ms high-dose samples.
+        const jitter = danger ? .05 : .17;
+        const start = Math.max(0, .007 + (i + jitter * noise()) * .65 / pulses);
         if (tickClip) {
           place(tickClip, start);
           continue;
@@ -738,10 +928,10 @@ function createFoley() {
   }
 
   function stamp(approved, correct) {
-    stop();
-    const hit = clips.get(approved ? "stamp_approve" : "stamp_reject");
+    silence(playing);
+    const hit = clips.get(approved ? "stamp_approve" : "stamp_reject") || clips.get("stamp");
     const alarm = !correct && clips.get("alarm_soft");
-    const duration = alarm ? .241 + alarm.length / rate : .395;
+    const duration = Math.max(hit ? hit.length / rate : 0, alarm ? .241 + alarm.length / rate : .395);
     play((approved ? "in" : "out") + (correct ? "+" : "-"), duration, (layer, place) => {
       if (hit) {
         place(hit);
@@ -765,6 +955,8 @@ function createFoley() {
   }
 
   function radio() {
+    const clip = clips.get("radio");
+    if (clip) return play("radio", clip.length / rate, (_, place) => place(clip));
     play("radio", .39, layer => {
       let low = 0;
       layer(0, .39, t => {
@@ -778,11 +970,12 @@ function createFoley() {
     enable(value) {
       enabled = Boolean(value);
       if (!enabled) {
-        stop();
+        stopAll();
         if (paused) suspendOutput();
       }
     },
-    unlock, preview, paper, scan, stamp, radio, stop, pause, resume
+    ready, unlock, preview, paper, scan, stamp, radio, desk, pause, resume,
+    stop() { atDesk = false; stopAll(); }
   };
 }
 
@@ -1109,12 +1302,12 @@ function renderArchive() {
     const tr = document.createElement("tr");
     const date = new Date(row.date);
     const label = [pad(date.getDate()),pad(date.getMonth()+1),date.getFullYear()].join(".");
-    const cells = [label,pad(row.day),money(row.credits),row.correct+" / "+row.wrong,
+    const cells = [label,(row.endless ? "∞ " : "") + pad(row.day),money(row.credits),row.correct+" / "+row.wrong,
       t(row.bribe ? "illicit" : "clearRecord"),t(row.rank)];
     for (const value of cells) tr.insertCell().textContent = value;
     tr.cells[0].title = date.toLocaleString(lang);
     tr.classList.toggle("misconduct",row.bribe);
-    tr.classList.toggle("insolvent",row.rank === "failed");
+    tr.classList.toggle("insolvent",row.rank === "failed" || row.rank === "contaminated");
     return tr;
   }));
   $("empty-history").hidden = state.history.length > 0;
@@ -1168,6 +1361,7 @@ function eraseArchive() {
   $("erase-dialog").hidden = true;
   $("console").classList.remove("frozen");
   state = emptySlot(state.sound);
+  parkedStory = null;
   // Preserve sound and locale. Never clear unrelated storage on the Pages origin.
   showTitle();
   try {
@@ -1207,18 +1401,24 @@ function drawBook() {
   const label = pad(day);
   text("day", label);
   text("station-date", dateLabel(day));
-  text("temp", DAYS[day - 1].temperature);
+  text("temp", DAYS[(day - 1) % DAYS.length].temperature);
   text("revision", "07-" + label);
-  text("chapter-day", t("dayNumber", day));
-  text("chapter-name", t("chapter" + day));
-  $("rules").innerHTML = rulesFor(day).map((rule, i) =>
+  text("chapter-day", (state.endless ? "∞ " : "") + t("dayNumber", day));
+  text("chapter-name", t(state.endless && day > 3 ? "endlessRules" : "chapter" + day));
+  $("rules").innerHTML = rulesFor(day, state.endless).map((rule, i) =>
     '<li><span>' + pad(i + 1) + '</span><div><h3>' + rule.title +
     (rule.fresh ? '<mark>' + t("new") + '</mark>' : '') + '</h3><p>' + rule.text + '</p></div></li>'
   ).join("");
-  $("rules").className = "day-" + day;
+  $("rules").className = "day-" + Math.min(day, DAYS.length);
+  $("airMeter").title = t("airHelp");
 }
 
 function drawCounters() {
+  const air = state.airQuality;
+  document.body.dataset.air = air <= 25 ? "critical" : air < 50 ? "warning" : "normal";
+  $("airMeter").setAttribute("aria-valuenow", air);
+  text("airValue", air + "%");
+  $("airFill").style.width = air + "%";
   text("credits", state.credits + (phase === "stamping" && settled(state) ? COST : 0));
   text("correct", state.correct);
   text("wrong", state.wrong);
@@ -1235,13 +1435,20 @@ function soundSetting() {
   text("pause-sound-state", t(state.sound ? "on" : "off"));
 }
 function drawTitle() {
+  document.body.dataset.air = "normal";
+  text("endlessLabel", t(state.endlessShift && !finished(state.endlessShift) ? "endlessResume" : "endless"));
+  text("endlessBest", t("endlessBest", state.bestEndlessDay, state.bestEndlessCorrect));
   $("title-reset").disabled = !state.active;
   text("play-label", t(state.active ? "resume" : "start"));
-  const destination = !settled(state) ? t("file") + " " + pad(processed(state)+1) + " / 06"
+  const destination = state.airQuality <= 0 ? t("airFail") : !settled(state) ? t("file") + " " + pad(processed(state)+1) + " / 06"
     : t(state.credits < 0 ? "failed" : state.day === DAYS.length ? "finalShort" : "reportShort");
   text("checkpoint", state.active ? t("day") + " " + pad(state.day) + "  /  " + destination + "  /  " + money(state.credits) : "");
 }
 function showTitle() {
+  if (state.endless) {
+    state = snapshot(parkedStory, state);
+    parkedStory = null;
+  }
   phase = "title";
   $("title-screen").hidden = false;
   $("title-screen").inert = false;
@@ -1250,10 +1457,35 @@ function showTitle() {
   save();
   focusOn("title-play");
 }
+function returnToMenu() {
+  if (dialog !== "pause" && phase !== "report") return;
+  cancelTimer();
+  resetLamp();
+  audio.stop();
+  audio.resume();
+  dialog = null;
+  clearTimeout(noticeTimer);
+  awardQueue.length = 0;
+  $("award-toast").hidden = $("pause-dialog").hidden = $("day-report").hidden = true;
+  $("console").classList.remove("frozen");
+  showTitle();
+}
+function startEndless() {
+  if (dialog || (phase !== "title" && phase !== "final")) return;
+  // A queued campaign award must not appear to have been earned in this mode.
+  clearTimeout(noticeTimer);
+  awardQueue.length = 0;
+  $("award-toast").hidden = true;
+  parkedStory = state;
+  const slot = state.endlessShift;
+  const run = slot && !finished(slot) ? { ...slot, ...profile(state) }
+    : newShift(1, 0, state.sound, { ...profile(state), endless: true });
+  startShift(run);
+}
 
 function meter() {
   const showing = decision ? decision.scanned : state.scanned;
-  const hot = showing && displayed.dose >= LIMIT;
+  const hot = showing && displayed.dose >= doseLimit(state.day, state.endless);
   const scanning = phase === "scanning";
   $("meter").className = "display" + (hot ? " danger" : scanning ? " scanning" : "");
   text("dose", showing ? doseLabel(displayed.dose) : "---");
@@ -1272,7 +1504,7 @@ function scan() {
     save();
   });
   audio.unlock();
-  audio.scan(displayed.dose >= LIMIT);
+  audio.scan(displayed.dose >= doseLimit(state.day, state.endless));
 }
 
 function drawApplicantText() {
@@ -1287,10 +1519,11 @@ function drawApplicantText() {
     text("decision-stamp", t(approved ? "approved" : "rejected"));
     const income = approved && p.event === "bribe" ? BRIBE : 0;
     text("status-label", t(correct ? "ok" : "error") + "  " + money(correct ? AWARD : income - PENALTY, true));
-    text("feedback", p.event ? t(p.event + (approved ? "Accepted" : "Denied")) : inspect(state.day, p).reason);
+    text("feedback", p.event ? t(p.event + (approved ? "Accepted" : "Denied")) : inspect(state.day, p, state.endless).reason);
   } else {
     text("status-label", t("file") + " " + pad(Math.min(processed(state)+1, PER_DAY)) + " / 06");
-    text("feedback", t(p.event ? p.event + "Offer" : "hint" + state.day));
+    text("feedback", state.endless && state.day > 3 ? t("endlessHint", doseLabel(doseLimit(state.day, true)))
+      : t(p.event ? p.event + "Offer" : "hint" + state.day));
   }
   meter();
 }
@@ -1307,17 +1540,22 @@ function enterDesk() {
     state.briefed = true;
     save();
   }
-  if (state.day === 4 && processed(state) === 3 && !state.surgeSeen) {
+  if (!state.endless && state.day === 4 && processed(state) === 3 && !state.surgeSeen) {
     state.surgeSeen = true;
     save();
     $("console").classList.add("surge");
     lampTimer = setTimeout(resetLamp, 1300);
   }
+  audio.desk(true);
   audio.paper();
   if (document.activeElement === document.body || !$("console").contains(document.activeElement))
     focusOn("console");
 }
 function bulletin(s) {
+  if (s.endless) {
+    if (s.day === 1) return t("endlessIntro");
+    if (s.day > 2) return t("endlessOrder", doseLabel(doseLimit(s.day, true)));
+  }
   const { antenna, insulin, bribe } = s.choices;
   if (s.day === 3 && antenna !== undefined) return t(antenna ? "antennaYes" : "antennaNo");
   if (s.day === 4 && insulin !== undefined) return t(insulin ? "insulinYes" : "insulinNo");
@@ -1327,7 +1565,7 @@ function bulletin(s) {
 function showBulletin() {
   phase = "radio";
   $("console").inert = true;
-  text("radio-date", t("dayNumber", state.day) + "  /  " + dateLabel(state.day));
+  text("radio-date", (state.endless ? "∞ " : "") + t("dayNumber", state.day) + "  /  " + dateLabel(state.day));
   text("radio-text", bulletin(state));
   $("radio-bulletin").hidden = false;
   focusOn("begin-shift");
@@ -1338,8 +1576,8 @@ function showApplicant() {
   decision = null;
   $("console").classList.remove("fault");
   const index = Math.min(processed(state), PER_DAY - 1);
-  const id = (state.day - 1) * PER_DAY + index;
-  const p = displayed = CASES[state.day - 1][index];
+  const id = caseId(state, index);
+  const p = displayed = applicant(state, index);
   text("applicant-name", p.name);
   text("origin", p.origin);
   $("portrait").innerHTML = portrait(id);
@@ -1355,7 +1593,7 @@ function showApplicant() {
   $("status-label").parentElement.dataset.result = "waiting";
   drawApplicantText();
   drawCounters();
-  if (settled(state)) showReport();
+  if (settled(state) || finished(state)) showReport();
   else if (!state.briefed) showBulletin();
   else enterDesk();
 }
@@ -1364,7 +1602,7 @@ function decide(approved) {
   if (dialog || !["review", "scanning"].includes(phase)) return;
   cancelTimer();
   phase = "stamping";
-  const correct = inspect(state.day, displayed).valid === approved;
+  const correct = inspect(state.day, displayed, state.endless).valid === approved;
   decision = { approved, correct, scanned: state.scanned };
   $("approve").disabled = $("reject").disabled = true;
   audio.unlock();
@@ -1381,7 +1619,7 @@ function decide(approved) {
   stamp.className = approved ? "approved" : "rejected";
   stamp.hidden = false;
   $("status-label").parentElement.dataset.result = correct ? "good" : "bad";
-  after(1600, () => settled(state) ? showReport() : showApplicant());
+  after(1600, () => settled(state) || finished(state) ? showReport() : showApplicant());
 }
 
 function showFinal() {
@@ -1414,15 +1652,17 @@ function showFinal() {
 
 function showReport() {
   phase = "report";
+  audio.desk(false);
   drawCounters();
   $("console").classList.remove("fault");
   $("console").inert = true;
-  const failed = state.credits < 0;
-  if (!failed && state.day === DAYS.length) return showFinal();
+  const toxic = state.airQuality <= 0;
+  const failed = toxic || state.credits < 0;
+  if (!state.endless && !failed && state.day === DAYS.length) return showFinal();
   $("day-report").hidden = false;
   $("day-report").classList.toggle("failed", failed);
-  text("report-title", t(failed ? "reportFail" : "report"));
-  text("report-subtitle", t("dayNumber", state.day) + "   /   " + dateLabel(state.day));
+  text("report-title", t(toxic ? "airFail" : failed ? "reportFail" : "report"));
+  text("report-subtitle", (state.endless ? "∞ " : "") + t("dayNumber", state.day) + "   /   " + dateLabel(state.day));
   text("report-correct", state.correct);
   text("report-wrong", state.wrong);
   text("report-start", money(state.carry));
@@ -1430,10 +1670,14 @@ function showReport() {
   text("report-lost", money(-state.wrong * PENALTY));
   $("bribe-entry").hidden = !bribeIncome(state);
   text("report-bribe", money(bribeIncome(state), true));
-  text("report-cost", money(-COST));
+  text("report-cost", money(settled(state) ? -COST : 0));
   text("report-change", money(netChange(state), true));
   text("report-net", money(state.credits));
-  text("report-note", t(failed ? "overdrawn" : ["tomorrow","curfew","shortage","shutdown"][state.day-1]));
+  const note = toxic ? t("airLost") : failed ? t("overdrawn")
+    : state.endless ? t(state.airQuality === 100 ? "fullAir" : "endlessNext", Math.min(10, 100 - state.airQuality))
+    : t(["tomorrow","curfew","shortage","shutdown"][state.day-1]);
+  text("report-note", state.endless && failed && !toxic
+    ? t("endlessResult", totals(state).correct, state.bestEndlessDay, state.bestEndlessCorrect) : note);
   text("restart-label", t(failed ? "restart" : "next"));
   focusOn("restart");
 }
@@ -1458,7 +1702,7 @@ function startShift(next) {
 }
 function nextDay() {
   if (phase !== "report" && phase !== "final") return;
-  startShift(state.credits < 0 || state.day === DAYS.length
+  startShift(finished(state)
     ? resetProgress(state, true) : newShift(state.day + 1, state.credits, state.sound, state));
 }
 
@@ -1530,6 +1774,7 @@ function resume() {
 }
 function askReset() {
   if (!state.active || (phase !== "title" && dialog !== "pause")) return;
+  $("reset-dialog").querySelector("[data-i18n=resetMessage]").textContent = t(state.endless ? "resetEndless" : "resetMessage");
   dialog = "reset";
   $("title-screen").inert = true;
   $("pause-dialog").hidden = true;
@@ -1552,6 +1797,8 @@ function cancelReset() {
 $("title-play").onclick = () => {
   if (phase === "title" && !dialog) startShift(state.active ? state : resetProgress(state, true));
 };
+$("endlessButton").onclick = $("finalEndlessButton").onclick = startEndless;
+$("pauseMenu").onclick = $("reportMenu").onclick = returnToMenu;
 $("title-awards").onclick = $("pause-awards").onclick = openArchive;
 $("archive-close").onclick = closeArchive;
 $("achievements-tab").onclick = () => selectArchiveTab(false);
@@ -1632,6 +1879,7 @@ document.addEventListener("keydown", event => {
   }
   if (phase === "report" || phase === "final") {
     if (key === "enter" || key === " ") {
+      if (["reportMenu", "finalEndlessButton"].includes(event.target.id)) return;
       event.preventDefault();
       nextDay();
     }

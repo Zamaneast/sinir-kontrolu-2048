@@ -9,7 +9,7 @@ const { checkPng, checkJpeg } = require("./check-image.cjs");
 const { generateManifest } = require("../audio/prepare.cjs");
 
 const root = path.resolve(__dirname, "..");
-const version = "1.0.2";
+const version = "1.1.0";
 const manifestFile = "steam_store/RELEASE_MANIFEST.json";
 const awardIds = [
   "FIRST_SHIFT", "CLEAN_HANDS", "BRIBE_TAKER", "MERCIFUL_GUARD",
@@ -48,10 +48,10 @@ function buildManifest(commit) {
   const records = JSON.parse(fs.readFileSync(path.join(root, "steam_store/ACHIEVEMENTS.json"), "utf8"));
   const achievements = records.map(record => record.id);
   assert.deepEqual([...achievements].sort(), [...awardIds].sort(), "ACHIEVEMENTS.json kimlikleri eksik veya farklı");
-  const externalMp3 = fs.readdirSync(path.join(root, "audio"))
+  const mp3Files = fs.readdirSync(path.join(root, "audio"))
     .filter(name => /\.mp3$/i.test(name)).sort().map(name => "audio/" + name);
-  const { count } = generateManifest(message => { throw Error(message); });
-  assert.equal(count, externalMp3.length, "audio/ içinde desteklenmeyen MP3 dosyası var");
+  const { files: externalMp3 } = generateManifest(message => { throw Error(message); });
+  assert.deepEqual(externalMp3, mp3Files, "audio/ içinde desteklenmeyen MP3 dosyası var");
   return {
     version, git,
     steamImages: images.map(describeImage),

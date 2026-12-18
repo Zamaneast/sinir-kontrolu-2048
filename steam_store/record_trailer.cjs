@@ -22,20 +22,50 @@ function run(args) {
   assert.equal(r.status, 0, "FFmpeg failed");
 }
 
-// Mirror the mono buffers actually started by the game, independent of system
+// Mirror the local buffers actually started by the game, independent of system
 // audio and capture speed. No microphone, screen capture or existing save.
 function listenToGame() {
   const start = AudioBufferSourceNode.prototype.start;
+  const stop = AudioBufferSourceNode.prototype.stop;
+  const loops = new Map();
   window.recorded = [];
-  AudioBufferSourceNode.prototype.start = function (...args) {
-    const time = performance.now();
-    const b = this.buffer;
-    const data = new Uint8Array(b.getChannelData(0).buffer);
+  function encode(pcm) {
+    const data = new Uint8Array(pcm.buffer,pcm.byteOffset,pcm.byteLength);
     let binary = "";
     for (let i=0; i<data.length; i+=8192)
       binary += String.fromCharCode(...data.subarray(i,i+8192));
-    window.recorded.push({time, rate:b.sampleRate, channels:b.numberOfChannels, pcm:btoa(binary)});
+    return btoa(binary);
+  }
+  AudioBufferSourceNode.prototype.start = function (...args) {
+    const time = performance.now(), b = this.buffer;
+    if (this.loop) loops.set(this,{time,b});
+    else window.recorded.push({time, rate:b.sampleRate, channels:b.numberOfChannels, pcm:encode(b.getChannelData(0))});
     return start.apply(this, args);
+  };
+  AudioBufferSourceNode.prototype.stop = function (...args) {
+    loops.delete(this);
+    return stop.apply(this,args);
+  };
+  // Copy only the background samples in the retained frames, including when
+  // a still image spans many frames. The game clock also advances across cuts.
+  window.takeAudio = ({origin,elapsed,fps,rate,count}) => {
+    const clips = window.recorded.splice(0);
+    if (loops.size) {
+      const mixed = new Float32Array(2*count*rate/fps);
+      for (const {time,b} of loops.values()) {
+        if (b.numberOfChannels>2 || b.sampleRate!==rate) throw Error("Unexpected loop format");
+        const from = (elapsed-Math.round((time-origin)*fps/1000))*rate/fps;
+        const left = b.getChannelData(0);
+        const right = b.numberOfChannels===2 ? b.getChannelData(1) : left;
+        for (let i=0;i<mixed.length/2;i++) {
+          const pos=(from+i)%left.length;
+          mixed[2*i]+=left[pos];
+          mixed[2*i+1]+=right[pos];
+        }
+      }
+      clips.push({loops:loops.size,rate,channels:2,pcm:encode(mixed)});
+    }
+    return clips;
   };
 }
 
@@ -80,13 +110,16 @@ async function capture(tmp, browser) {
   if (await page.getAttribute("html","lang") !== "en") await tap("title-lang");
   assert.equal(await page.getAttribute("html","lang"), "en");
   const release=(await page.locator("small.build").textContent()).trim();
-  assert.equal(release,process.env.TRAILER_VERSION || "v1.0.2","Wrong game version for this trailer");
+  assert.equal(release,process.env.TRAILER_VERSION || "v1.1.0","Wrong game version for this trailer");
   const award=page.locator("#award-toast");
   assert.equal(await award.count(),1);
   let sawAward=false;
   assert.equal(await page.getAttribute("#title-sound","aria-pressed"),"true");
-  assert.equal(await page.evaluate(()=>Object.keys(window.SINIR_AUDIO).length),0,
-    "Use a clean release copy with the original empty manifest for this Web Audio trailer.");
+  const loaded=await page.evaluate(()=>audio.ready);
+  assert.deepEqual([...loaded].sort(), await page.evaluate(()=>Object.keys(window.SINIR_AUDIO).sort()),
+    "A bundled recording failed to decode");
+  const expectedLoops=loaded.filter(name=>name==="music" || name==="ambience").length;
+  console.log("Decoded local recordings:",loaded.join(", ") || "none");
   await page.evaluate(()=>document.fonts.ready.then(()=>true));
 
   const encoder = spawn(ffmpeg, ["-hide_banner","-loglevel","error","-y",
@@ -99,8 +132,8 @@ async function capture(tmp, browser) {
   let failed;
   encoder.stdin.on("error", e=>{ failed=e; });
   let frame=0, elapsed=0, position=[810,765], cases=0;
-  const audio=new Float32Array(seconds*rate);
-  let clipCount=0;
+  const audio=new Float32Array(2*seconds*rate);
+  let clipCount=0, loopCount=0;
   const origin=await page.evaluate(()=>performance.now());
   let cutTime=0;
   const advance = async count => {
@@ -109,21 +142,27 @@ async function capture(tmp, browser) {
     await page.clock.runFor(delta);
   };
   const label = s=>console.log((frame/fps).toFixed(2)+" s  "+s);
-  async function collect() {
-    const clips=await page.evaluate(()=>window.recorded.splice(0));
+  async function collect(count) {
+    const clips=await page.evaluate(settings=>window.takeAudio(settings),{origin,elapsed,fps,rate,count});
     for(const sound of clips){
       assert.equal(sound.rate,rate);
-      assert.equal(sound.channels,1);
+      assert.equal(sound.channels,sound.loops?2:1);
       const buf=Buffer.from(sound.pcm,"base64");
-      const offset=Math.round((sound.time-origin-cutTime)*rate/1000);
-      assert(offset>=0 && offset+buf.length/4<=audio.length);
-      for(let i=0;i<buf.length;i+=4) audio[offset+i/4]+=buf.readFloatLE(i);
-      clipCount++;
+      const offset=sound.loops ? frame*rate/fps : Math.round((sound.time-origin-cutTime)*rate/1000);
+      const samples=buf.length/(4*sound.channels);
+      assert(offset>=0 && (offset+samples)*2<=audio.length);
+      for(let i=0;i<samples;i++) {
+        const src=i*4*sound.channels, dst=2*(offset+i);
+        audio[dst]+=buf.readFloatLE(src);
+        audio[dst+1]+=buf.readFloatLE(sound.channels===2 ? src+4 : src);
+      }
+      if (sound.loops) loopCount=Math.max(loopCount,sound.loops);
+      else clipCount++;
     }
   }
 
   async function snap(count=1) {
-    await collect();
+    await collect(count);
     await page.evaluate(()=>window.sampleMotion());
     const image=await page.screenshot({type:"jpeg",quality:98,animations:"allow",timeout:20000});
     for(let i=0;i<count;i++) {
@@ -307,15 +346,16 @@ async function capture(tmp, browser) {
     assert(sawAward,"Expected a visible achievement banner during the campaign");
     assert.equal(frame,seconds*fps);
     assert.equal(clipCount,25,"Expected ten papers, ten stamps, three scans and two broadcasts");
-    const mix=audio.subarray(0,frame*rate/fps);
+    assert.equal(loopCount,expectedLoops,"Missing or duplicated background audio");
+    const mix=audio.subarray(0,2*frame*rate/fps);
     const peak=mix.reduce((p,s)=>Math.max(p,Math.abs(s)),0);
     assert(peak>.05 && peak<1);
     fs.writeFileSync(pcm,Buffer.from(mix.buffer,0,mix.byteLength));
-    console.log(frame+" frames, "+frame/fps+" seconds, "+clipCount+" Web Audio sources");
+    console.log(frame+" frames, "+frame/fps+" seconds, "+clipCount+" effects, "+loopCount+" background tracks");
     const movie=path.join(tmp,"gameplay.mp4");
-    run(["-y","-i",video,"-f","f32le","-ar",String(rate),"-ac","1","-i",pcm,
+    run(["-y","-i",video,"-f","f32le","-ar",String(rate),"-ac","2","-i",pcm,
       "-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-ar","48000",
-      "-af","volume="+(.76/peak)+",pan=stereo|c0=c0|c1=c0","-b:a","192k",
+      "-af","volume="+(.76/peak),"-b:a","192k",
       "-metadata","title=Border Control: 2048 - Gameplay "+release,"-movflags","+faststart",movie]);
     run(["-xerror","-i",movie,"-map","0:v","-map","0:a","-f","null","-"]);
     fs.mkdirSync(path.dirname(output),{recursive:true});

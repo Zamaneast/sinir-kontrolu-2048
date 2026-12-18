@@ -28,16 +28,16 @@ svg{display:block}
 .steel::before,.paper::before,.workspace::before,.stamp-button::before,#scan::before{
   content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);opacity:.35;mix-blend-mode:overlay;border-radius:inherit
 }
-.topbar{z-index:2;display:flex;align-items:center;padding:0 24px;gap:23px;box-shadow:inset 0 2px #51564c,inset 0 -3px #141815,0 5px 11px #08070570;border-bottom:1px solid #84664b}
+.topbar{z-index:2;display:flex;align-items:center;padding:0 19px;gap:15px;box-shadow:inset 0 2px #51564c,inset 0 -3px #141815,0 5px 11px #08070570;border-bottom:1px solid #84664b}
 .brand{display:flex;align-items:center;gap:12px}
 .brand svg{width:50px;height:53px;color:#d79855;filter:drop-shadow(0 2px #171912)}
 h1,.doc-header h2,.rulebook h2,.stamp-button,#scan,.sheet h2{font-family:var(--bold);font-weight:900}
 .brand h1{font-size:23px;letter-spacing:.1px;text-shadow:0 2px #171912}
 .brand h1 span{color:#e0a560}
 .brand p{font:700 11.5px var(--type);letter-spacing:1.55px;margin-top:4px;color:#b8b7a8}
-.metrics{flex:1;display:grid;grid-template-columns:1.1fr .83fr 1fr 1.05fr}
-.metrics>div{border-left:1px solid #121614;box-shadow:inset 1px 0 #ffffff20;padding-left:22px}
-.metrics small{display:block;color:#bebfac;margin-bottom:5px}
+.metrics{flex:1;display:grid;grid-template-columns:1.23fr .88fr 1.08fr 1.05fr 1.04fr}
+.metrics>div{border-left:1px solid #121614;box-shadow:inset 1px 0 #ffffff20;padding:0 7px 0 13px;white-space:nowrap}
+.metrics small{display:block;color:#c7c6b8;margin-bottom:5px;letter-spacing:.6px}
 .metrics strong{display:block;font:700 25px/1 var(--type);letter-spacing:1px;text-shadow:0 2px #151716}
 .metrics b{font-weight:700}
 .metrics i,.metrics em{font:700 18px var(--type);opacity:.73}
@@ -211,19 +211,19 @@ button:disabled{filter:saturate(.46) brightness(.75)}
   radial-gradient(ellipse at 62% 46%,transparent 36%,#040b0a55 81%,#050907b3);
   z-index:-2}
 #title-screen::after{background:var(--grain);opacity:.48;mix-blend-mode:overlay}
-.terminal{position:absolute;top:57px;bottom:50px;left:80px;width:530px}
+.terminal{position:absolute;top:49px;bottom:43px;left:80px;width:530px}
 .station{display:flex;align-items:center;gap:15px;font:700 15px var(--type);letter-spacing:2.45px;color:#e7d8bc}
 .station svg{width:41px;height:43px;color:#e3ac61}
 .station b{width:21px;height:1px;background:#cda769}
-#masthead{width:520px;margin:57px 0 19px;position:relative;isolation:isolate;
+#masthead{width:520px;margin:39px 0 15px;position:relative;isolation:isolate;
   filter:drop-shadow(0 4px 0 #070f1099)}
 .caption{font:17px/1.4 var(--type);letter-spacing:.7px;color:#e7dfca;text-shadow:0 2px 2px #101413}
 .caption span{margin-inline:4px;color:#cd8e48}
-.terminal nav{margin-top:45px;width:337px;display:grid;gap:14px}
+.terminal nav{margin-top:26px;width:416px;display:grid;grid-template-columns:1fr 133px;gap:12px}
 .terminal button,#new-shift{display:flex;align-items:center;gap:17px;font:900 20px var(--bold);height:54px;letter-spacing:1.4px;border-radius:2px;padding:0 19px;position:relative}
 .terminal nav button::before,#new-shift::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);opacity:.42;mix-blend-mode:multiply}
 .terminal button svg{width:23px;height:23px}
-#title-play{height:60px;color:#251f17;background:linear-gradient(110deg,#f4c278,#d89950);border:1px solid #f9cb86;
+#title-play{grid-column:1/-1;height:60px;color:#251f17;background:linear-gradient(110deg,#f4c278,#d89950);border:1px solid #f9cb86;
   box-shadow:inset 0 -3px #9a5e2d,0 4px 0 #0c1110}
 #title-play kbd{margin-left:auto;font-size:13px}
 #title-play:focus-visible{outline:1.5px solid #f6d095;outline-offset:3px}
@@ -281,8 +281,8 @@ button:disabled{filter:saturate(.46) brightness(.75)}
 .settlement{border-top:1px dashed #776649;font:700 22px var(--type);padding-bottom:6px}
 .closing,#partial-note{display:block;font:14px/1.5 var(--type);letter-spacing:0}
 #partial-note{color:#833b27;font-size:13px}
-#new-shift{width:100%;margin-top:23px;justify-content:center;background:linear-gradient(#527960,#305542);
-  color:#fff2d9;font-size:17px;box-shadow:0 0 0 2px #2a352b,0 4px #192923,inset 0 1px #fff4}
+#new-shift{width:100%;justify-content:center;background:linear-gradient(#527960,#305542);
+  color:#fff2d9;font-size:16px;letter-spacing:.6px;gap:11px;padding:0 10px;box-shadow:0 0 0 2px #2a352b,0 4px #192923,inset 0 1px #fff4}
 .sheet button:focus-visible{outline:3px solid #694421;outline-offset:5px}
 .failed h2{font-size:25px}
 
@@ -293,12 +293,10 @@ html:lang(tr) .word-en,html:lang(en) .word-tr{display:none}
 .language{white-space:nowrap}
 html:lang(tr) .language span:first-child,html:lang(en) .language span:last-child{color:#f3bc74;text-decoration:underline;text-underline-offset:4px}
 .brand h1 span:first-child{color:var(--chalk)}
-.brand h1{white-space:nowrap;font-size:22px}
-.brand{gap:10px;width:338px}
-.brand svg{width:45px}
-.brand p{letter-spacing:1.4px}
-.metrics>div{padding-left:18px}
-.metrics{grid-template-columns:1.18fr .85fr 1.08fr 1fr}
+.brand h1{white-space:nowrap;font-size:20px}
+.brand{gap:9px;width:309px}
+.brand svg{width:41px}
+.brand p{letter-spacing:1.15px}
 .settings{gap:9px}
 #pause{width:42px}
 #lang{width:79px;color:#c5c8bb;gap:7px;font-size:14px}
@@ -368,12 +366,12 @@ html:lang(tr) .language span:first-child,html:lang(en) .language span:last-child
 
 /* Gate 07 personnel file. All controls remain inside the scaled desk. */
 .medal{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
-.terminal nav{margin-top:30px;gap:11px}
-.terminal #title-awards{font-size:17px;background:#252f2bf2;border:1px solid #9a9983;height:51px;
+.terminal #title-awards{font-size:16px;background:#252f2bf2;border:1px solid #9a9983;height:49px;
   color:#f4e6c9;text-transform:uppercase}
 #title-awards .medal{color:#e9b667;width:24px;height:27px}
 #title-awards b{margin-left:auto;color:#ffce89;font:700 15px var(--type);letter-spacing:.5px}
-.terminal #title-reset{height:46px}
+.terminal #title-reset{height:49px;font-size:16px}
+.terminal :is(#title-awards,#title-reset){gap:10px;letter-spacing:.8px;padding:0 14px}
 #checkpoint{margin-top:13px}
 #checkpoint:not(:empty)+#menu-warning{position:absolute;bottom:-28px;margin:0}
 .options #pause-awards b{color:#ffd18f}
@@ -440,3 +438,38 @@ html:lang(tr) .language span:first-child,html:lang(en) .language span:last-child
 .bunker:has(#console[inert]) #award-toast small{display:none}
 .bunker:has(#archive-dialog:not([hidden])) #award-toast{visibility:hidden}
 @keyframes award-in{from{opacity:0;translate:5px 0}to{opacity:1;translate:0 0}}
+
+/* Filter gauge and steady edge light. Leave the decision rail and paper unobscured. */
+#console{--air-color:#abdec1}
+body[data-air="warning"] #console{--air-color:#ffc077;--air-halo:#ef95252b}
+body[data-air="critical"] #console{--air-color:#ff957b;--air-halo:#ef492a47}
+#airMeter{display:grid;grid-template-columns:1fr auto;align-content:space-between;align-items:center;padding-right:3px;color:var(--air-color)}
+#airMeter small{display:flex;align-items:center;gap:4px;margin:0;color:inherit;font-size:13px}
+#airMeter svg{width:18px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+#airValue{font-size:18px;letter-spacing:0}
+.air-track{grid-column:1/-1;position:relative;height:14px;margin:5px 0 3px;background:#141b18;
+  box-shadow:0 1px #596257,0 -1px #101412,inset 0 1px 3px #090b0b}
+#airFill{display:block;width:100%;height:100%;background:linear-gradient(#fff2,#10181326),currentColor}
+.air-track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#19221e calc(10% - 2px) 10%)}
+.air-edge{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 42px var(--air-halo,transparent),inset 0 0 8px var(--air-halo,transparent)}
+@media(prefers-reduced-motion:no-preference){
+  .air-edge{transition:box-shadow .4s ease}
+  #airFill{transition:width .3s ease}
+}
+
+/* Endless duty shares the gate terminal and the end-of-shift paperwork. */
+#endlessButton,#finalEndlessButton{display:flex;align-items:center;color:#ecf0db;background:linear-gradient(112deg,#344740,#22332f);
+  border:1px solid #9ead90;box-shadow:inset 0 1px #fff1,inset 0 -2px #132720,0 3px #071812}
+#endlessButton{grid-column:1/-1;height:68px;padding:0 17px;gap:14px;text-align:left}
+#endlessButton svg,#finalEndlessButton svg{width:30px;height:24px;color:#a9d6b4;flex:none}
+#endlessLabel{display:block;font:900 18px/1.1 var(--bold);letter-spacing:1px;white-space:nowrap}
+#endlessBest{display:block;font-size:14px;margin-top:5px;color:#c3d4b9;letter-spacing:.3px}
+#endlessBest:empty{display:none}
+.final-actions,.report-actions,.pause-actions{display:grid;gap:16px;align-items:center}
+.final-actions{grid-template-columns:1.44fr 1fr;margin-top:23px;white-space:nowrap}
+#finalEndlessButton{height:54px;justify-content:center;gap:10px;font:900 16px var(--bold);letter-spacing:.6px;border-color:#263d31}
+.report-actions{grid-template-columns:1fr 127px}
+.report-actions #restart{font-size:16px;letter-spacing:.5px;gap:10px}
+.pause-actions{grid-template-columns:1fr 151px;margin-top:15px}
+#pauseMenu,#reportMenu{height:49px;justify-content:center;color:#f6ecd4;background:linear-gradient(#585843,#3c3e32);
+  font:700 15px var(--type);letter-spacing:.65px;box-shadow:0 0 0 1px #2e3026,0 3px #20251c,inset 0 1px #fff3}

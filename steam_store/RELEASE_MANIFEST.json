@@ -1,7 +1,7 @@
 {
-  "version": "1.0.2",
+  "version": "1.1.0",
   "git": {
-    "ref": "refs/tags/v1.0.2"
+    "ref": "refs/tags/v1.1.0"
   },
   "steamImages": [
     {
@@ -67,12 +67,19 @@
   ],
   "audio": {
     "webAudio": true,
-    "externalMp3": []
+    "externalMp3": [
+      "audio/ambience.mp3",
+      "audio/geiger.mp3",
+      "audio/music.mp3",
+      "audio/paper.mp3",
+      "audio/radio.mp3",
+      "audio/stamp.mp3"
+    ]
   },
   "windows": {
     "productName": "Border Control 2048",
     "architecture": "x64",
     "file": "Border Control 2048.exe",
-    "version": "1.0.2"
+    "version": "1.1.0"
   }
 }

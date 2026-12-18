@@ -20,6 +20,8 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
+      - name: Test story and Endless Shift
+        run: node scripts/shift.test.cjs
       - name: Run mandatory release checks
         shell: pwsh
         run: node scripts/release-check.cjs
@@ -42,7 +44,7 @@ jobs:
           "FFMPEG_PATH=$ffmpegPath" >> $env:GITHUB_ENV
       - name: Play five shifts, verify achievements and decode the 54-second movie
         env:
-          TRAILER_VERSION: 'v1.0.2'
+          TRAILER_VERSION: 'v1.1.0'
         run: node steam_store/record_trailer.cjs
       - name: Upload gameplay preview
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

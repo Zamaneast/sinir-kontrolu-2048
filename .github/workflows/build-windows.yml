@@ -20,6 +20,8 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
+      - name: Test story and Endless Shift
+        run: node scripts/shift.test.cjs
       - name: Run mandatory release checks
         shell: pwsh
         run: node scripts/release-check.cjs
@@ -39,7 +41,7 @@ jobs:
           {
             "name": "sinir-kontrolu-2048",
             "productName": "Border Control 2048",
-            "version": "1.0.2",
+            "version": "1.1.0",
             "description": "Border Control 2048",
             "author": "Zamaneast",
             "private": true,
@@ -109,7 +111,7 @@ jobs:
             if (!check) return game.show();
 
             // Exercise the packaged renderer on the Windows runner before uploading.
-            if (app.getName() !== "Border Control 2048" || app.getVersion() !== "1.0.2" ||
+            if (app.getName() !== "Border Control 2048" || app.getVersion() !== "1.1.0" ||
                 app.getPath("sessionData") !== profile) throw new Error("Unexpected packaged app identity or save path.");
             const ok = await game.webContents.executeJavaScript(`(async () => {
               localStorage.setItem("sk2048-check", "ok");
@@ -117,6 +119,8 @@ jobs:
               localStorage.removeItem("sk2048-check");
               const start = document.getElementById("title-play");
               if (!start || start.getBoundingClientRect().width < 1 || !window.SINIR_AUDIO) return false;
+              const decoded = await audio.ready;
+              if (Object.keys(window.SINIR_AUDIO).some(key => !decoded.includes(key))) return false;
               document.getElementById("title-lang").click();
               if (document.documentElement.lang !== "en") return false;
               const sound = document.getElementById("title-sound");
@@ -142,6 +146,12 @@ jobs:
                 return panel.hidden && open.getBoundingClientRect().width > 0;
               };
               if (!checkArchive("title-awards")) return false;
+              const endless = document.getElementById("endlessButton");
+              const air = document.getElementById("airMeter");
+              const fullAir = () => air?.getAttribute("aria-valuenow") === "100" &&
+                document.getElementById("airValue")?.textContent.trim() === "100%";
+              if (!endless || endless.getBoundingClientRect().width < 1 ||
+                  !document.getElementById("endlessBest")?.textContent.trim()) return false;
               start.click();
               const radio = document.getElementById("radio-bulletin");
               const begin = document.getElementById("begin-shift");
@@ -156,7 +166,21 @@ jobs:
               if (!document.fullscreenElement) return false;
               await document.exitFullscreen();
               esc();
-              return saved && document.styleSheets.length > 0 &&
+              if (!fullAir() || !document.getElementById("pause-dialog").hidden) return false;
+
+              // Enter Endless Shift, then resume the untouched story at Mira's desk.
+              const menu = document.getElementById("pauseMenu");
+              esc();
+              menu.click();
+              endless.click();
+              if (radio.hidden || begin.getBoundingClientRect().width < 1) return false;
+              begin.click();
+              if (!radio.hidden || !fullAir() || !document.getElementById("chapter-day")?.textContent.includes("∞")) return false;
+              esc();
+              menu.click();
+              start.click();
+              return saved && document.styleSheets.length > 0 && radio.hidden && fullAir() &&
+                !document.getElementById("chapter-day")?.textContent.includes("∞") &&
                 document.getElementById("pause-dialog").hidden &&
                 document.getElementById("applicant-name")?.textContent.trim() === "Mira Voss";
             })()`, true);
@@ -208,8 +232,8 @@ jobs:
             $info = (Get-Item -LiteralPath $file).VersionInfo
             $info | Format-List FileName, ProductName, ProductVersion, FileVersion
             if ($info.ProductName -cne 'Border Control 2048' -or
-                $info.ProductVersion -notmatch '^1\.0\.2(?:\.\d+)?$' -or
-                $info.FileVersion -notmatch '^1\.0\.2(?:\.\d+)?$') {
+                $info.ProductVersion -notmatch '^1\.1\.0(?:\.\d+)?$' -or
+                $info.FileVersion -notmatch '^1\.1\.0(?:\.\d+)?$') {
               throw "Unexpected product or version in $file"
             }
             if ((Get-IconFingerprint $file) -ne $expectedIcon) { throw "Wrong icon in $file" }
@@ -226,7 +250,7 @@ jobs:
       - name: Upload the portable game
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Border-Control-2048-1.0.2-Windows-x64
+          name: Border-Control-2048-1.1.0-Windows-x64
           path: desktop/dist/Border Control 2048.exe
           if-no-files-found: error
           compression-level: 0

@@ -8,7 +8,7 @@ Sınır Kontrolü: 2048
 
 ### Kısa açıklama
 
-Kuzey Sığınağı’nda ilk nöbetin. Dışarısı −18 °C. Bu kısa belge kontrol simülasyonunda beş günde 30 kişi kapına gelecek. Evrakları incele, Geiger sayacıyla radyasyonu ölç ve kimin içeri gireceğine karar ver. Her akşam elektrik ve su parasını da sen ödeyeceksin.
+Sadece kâğıtları değil, insanları da tara — aldığın her yanlış kişi sığınağı içeriden zehirler. Kapı 07’de Geiger sayacını dinle, mühürleri incele ve içeri kimi alacağına karar ver. Beş günlük hikâyede 30 başvuruyu değerlendir ya da Sonsuz Nöbet’te rekorunu kır.
 
 ### Bu oyun hakkında
 
@@ -19,14 +19,17 @@ Aras Demir belgesini masaya bırakıyor. Mühür geçerli. Bölge kodu kitapçı
 Kuzey Sığınağı’nın 07 numaralı kapısında nöbettesin. Her gün altı kişiyle yüz yüze geleceksin. Bir sağlık görevlisi nöbetine yetişmeye çalışıyor. Bir kurye, elindeki zarfı içeri ulaştırmanın peşinde. Senin önünde iki damga var. Hangisini basacaksın?
 
 - **Her sabah kitapçığı aç.** İlk gün tarih, bölge kodu ve resmî mührü kontrol et. Ertesi sabah C-03’ten gelenlerin belgelerinde tıbbi onay da ara.
-- **Geiger sayacına kulak ver.** Tıkırtılar sıklaştıkça göstergeyi izle. İkinci günden itibaren 3,0 mSv ve üzeri ölçüm ret sebebi. Taramayı atlasan da sınır geçerli.
+- **Geiger sayacına kulak ver.** Tıkırtılar sıklaştıkça göstergeyi izle. Hikâyede ikinci günden itibaren 3,0 mSv ve üzeri ölçüm ret sebebi. Taramayı atlasan da sınır geçerli.
 - **Sıkıyönetimde ayrıntıları yakala.** Üçüncü gün başvuranın söylediği çıkış noktasıyla belgedeki bölge kodunu karşılaştır. Silinmiş ve şüpheli mühürlere dikkat et.
 - **Her sabah telsizi dinle.** Dün içeri aldığın birinin haberi gelebilir. Dördüncü gün erzak azalırken masaya para bırakan biri çıkarsa hangi damgayı kullanacaksın?
-- **Akşama 20 kredi ayır.** Her doğru kararla 10 kredi kazanır, her hatada 15 kredi kaybedersin. Elektrik ve su giderleri düşüldükten sonra kasa eksiye inerse nöbetin iflasla biter.
+- **Akşama 20 kredi ayır.** Her doğru kararla 10 kredi kazanır, her hatada 15 kredi kaybedersin. Hikâyede elektrik ve su giderleri düşüldükten sonra kasa eksiye inerse nöbetin iflasla biter.
+- **Sığınağın havasını koru.** İki modda da 100 puanla başlarsın. Her hatalı onay 25 puan götürür. Sabahları en fazla 10 puan geri gelir. Hava sıfıra düştüğü anda kapı kapanır.
 
 Beşinci gün son belgeyi damgaladığında en uzun doğru karar serini, toplam cezanı ve kalan kredini görürsün. Üç rütbeden hangisini alacağını isabet oranın, cezaların ve disiplin kaydın belirler.
 
-Rüşvet almadan beş günü tamamlayıp **Temiz Eller** başarımını kazanabilir misin? Sekiz yerel başarımı takip et. Son beş vardiyandaki doğru kararlarını, kasa bakiyelerini ve rütbelerini karşılaştır.
+Rüşvet almadan beş günü tamamlayıp **Temiz Eller** başarımını kazanabilir misin? Hikâyedeki sekiz yerel başarımı takip et. Son beş vardiyandaki doğru kararlarını, kasa bakiyelerini ve rütbelerini karşılaştır.
+
+**Sonsuz Nöbet’te kaç gün dayanabilirsin?** Her sabah altı kişi kapıda. 30 başvurunun sırası karışır, dördüncü günden itibaren radyasyon sınırı düşer. Kasa eksiye indiği anda nöbetin biter. Hikâyene kaldığın yerden dönebilir, sonra en iyi gün ve doğru karar rekorlarını geçmeyi deneyebilirsin.
 
 Tek oyunculu bu 2D simülasyonda bütün kontroller aynı masada. Fareyle veya klavyeyle oyna, tam ekrana geç, Esc ile duraklat ve oyun sırasında Türkçe ile İngilizce arasında geçiş yap. İlerlemen otomatik olarak cihazına kaydedilir.
 
@@ -38,7 +41,7 @@ Border Control: 2048
 
 ### Short description
 
-It’s −18°C outside. You have five days and 30 people to screen. In this short checkpoint sim, inspect permits, take Geiger readings and decide who gets through Gate 07. The morning radio brings news of yesterday’s decisions. Every night, the power and water bills come due.
+Scan papers. Scan people. Every wrong admission poisons the shelter from within. Listen to the Geiger counter, inspect seals and decide who gets through Gate 07. Screen 30 applicants over a five-day story or beat your record in Endless Shift.
 
 ### About This Game
 
@@ -49,24 +52,27 @@ Now he’s back at your desk. His seal is valid. His region is on the list. The 
 You’re on duty at Gate 07, the entrance to the northern shelter. Six people step up to your window each day. A medic is due on shift. A courier just wants to get an envelope through the gate. You have two stamps. Which one do you reach for?
 
 - **Check the rulebook every morning.** Start with expiry dates, region codes and official seals. By the second morning, anyone arriving from C-03 also needs medical clearance.
-- **Listen to the Geiger counter.** Watch the display as the clicks pick up. From day two, a reading of 3.0 mSv or higher means you must turn the applicant away. You can stamp a permit without scanning, but the limit still applies.
+- **Listen to the Geiger counter.** Watch the display as the clicks pick up. From day two of the story, a reading of 3.0 mSv or higher means you must turn the applicant away. You can stamp a permit without scanning, but the limit still applies.
 - **Spot conflicting accounts.** Martial law takes effect on day three. Compare each person’s stated point of departure with the region on their permit. Look out for suspicious or smudged seals.
 - **Tune in each morning.** You might hear what happened to someone you let through yesterday. On day four, rations are running low. Someone slides money across your desk. Which stamp do you reach for?
-- **Set aside 20 credits for tonight.** A correct call earns 10 credits. A mistake costs 15. If the power and water bills leave you in the red, your run ends in bankruptcy.
+- **Set aside 20 credits for tonight.** A correct call earns 10 credits. A mistake costs 15. In story mode, if the power and water bills leave you in the red, your run ends in bankruptcy.
+- **Keep the air clean.** Start with 100 air points in either mode. Each wrong approval costs 25 points. Recover up to 10 each morning. The gate closes as soon as the air runs out.
 
 Make it through all five days to see your longest streak of correct calls, total penalties and remaining credits. Your accuracy, penalties and disciplinary record determine which of three ranks you earn.
 
-Can you earn **Clean Hands** by finishing all five days without taking a bribe? Track eight local achievements and compare your correct calls, closing balance and rank across your last five shifts.
+Can you earn **Clean Hands** by finishing all five days without taking a bribe? Track eight local story achievements and compare your correct calls, closing balance and rank across your last five shifts.
+
+**How long can you last in Endless Shift?** Face six people each morning from a shuffled pool of 30. The radiation limit drops from day four onward. Go into debt and your run ends on the spot. Separate saves let you return to your story, then try to beat your best day and correct call count.
 
 In this 2D single-player sim, everything you need fits on one screen. Play with a mouse or keyboard. Go fullscreen, pause with Esc or switch between English and Turkish mid-shift. Your progress saves automatically on your device.
 
 ---
 
-## Ekip içi hazırlık notları · v1.0.2
+## Ekip içi hazırlık notları · v1.1.0
 
 Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. Aşağıdaki plan, tahminler ve kaynaklar ekip içindir. Yüklemeleri ve Windows testlerini [yayın kontrol listesinden](LAUNCH_CHECKLIST.md) takip edin.
 
-[Sekiz başarım](ACHIEVEMENTS.json) ve vardiya geçmişi yerel olarak saklanır. Steamworks bağlantısı bulunmadığı için mağazada Steam Başarımları veya Steam Cloud desteğini işaretlemeyin.
+Hikâyedeki [sekiz başarım](ACHIEVEMENTS.json), vardiya geçmişi ve Sonsuz Nöbet rekorları yerel olarak saklanır. Steamworks bağlantısı bulunmadığı için mağazada Steam Başarımları veya Steam Cloud desteğini işaretlemeyin.
 
 [Basın kiti](PRESS_KIT.md) iki dilde kısa tanıtımları ve on Full HD ekran görüntüsünü içerir.
 
@@ -89,7 +95,7 @@ Yukarıdaki metinleri Steamworks’te ilgili dilin ayrı alanlarına aktarın. A
 | Boş alan / Available space | 1 GB | 2 GB |
 | Ekran / Display | 1280 × 720 | 1920 × 1080 |
 
-Dağıtılacak Windows paketinde soğuk açılışı, geçici dosyalar dahil en yüksek disk kullanımını ve beş günlük oynanış boyunca bellek kullanımını ölçün. İki çözünürlükte metinleri, taramayı, damga animasyonunu, tam ekranı, dil geçişini ve kayıttan devamı kontrol edin.
+Dağıtılacak Windows paketinde soğuk açılışı, geçici dosyalar dahil en yüksek disk kullanımını ve iki modda uzun oturumlar boyunca bellek kullanımını ölçün. İki çözünürlükte metinleri, HAVA göstergesini, taramayı, damga animasyonunu, tam ekranı, dil geçişini ve kayıttan devamı kontrol edin.
 
 ### Görsel üretim planı
 

@@ -1,27 +1,43 @@
 # Sınır Kontrolü: 2048 — Ses kılavuzu
 
-Oyunda hazır bir MP3 kaydı yok. Kâğıt, damga, Geiger sayacı ve sonuç tonları Web Audio ile üretilir. Oynamak için Node.js veya internet gerekmez. Ana menüde, masada ve Esc menüsünde ses düğmesine tıkla veya düğme odaktayken Enter ya da Boşluk tuşuna bas. Sesi açınca hafif bir tık duyarsın. Kapatınca çalan efektler hemen kesilir. Esc menüsündeki tık vardiyayı devam ettirmez.
+Bu sürüm dört kısa efekt ve iki stereo döngü içerir. [Ses kaynakları ve ölçümler](LICENSES.md) dosyasında altı MP3’ün üretim bilgilerini ve SHA-256 değerlerini bulabilirsin.
+
+Oyun, kullanılabilen yerel MP3 kayıtlarını Web Audio ile çalar. Kâğıt, damga, Geiger sayacı, telsiz ve sonuç tonları için kayıtsız da çalışabilen sesler vardır. Oynamak için Node.js veya internet gerekmez.
+
+Ana menüde, masada ve Esc menüsünde ses düğmesine tıkla veya düğme odaktayken Enter ya da Boşluk tuşuna bas. Sesi açınca hafif bir tık duyarsın. Kapatınca efektler ve arka plan hemen kesilir. Esc menüsündeki tık vardiyayı devam ettirmez.
 
 ## Hızlı Kurulum
 
 1. Ticari kullanıma ve açık dağıtıma izin veren kayıtları seç. Aşağıdaki lisans notlarını kontrol et.
-2. İstediğin kayıtları `audio/` klasörüne `paper.mp3`, `stamp_approve.mp3`, `stamp_reject.mp3`, `geiger_tick.mp3` veya `alarm_soft.mp3` adıyla koy.
+2. `audio/` klasörüne ihtiyacına göre `paper.mp3`, `stamp.mp3`, `geiger.mp3`, `radio.mp3`, `ambience.mp3` ve `music.mp3` ekle. Önceki dosya adları da desteklenir.
 3. Proje kökünde `node audio/prepare.cjs` çalıştır ve `index.html` dosyasını yeniden aç.
-4. Eksik efektleri oyun kendisi üretir. Bir kayıt eklediğinde, değiştirdiğinde veya kaldırdığında aynı komutu tekrarla.
+4. Bir kayıt eklediğinde, değiştirdiğinde veya kaldırdığında aynı komutu tekrarla. Yayın için ardından `node scripts/build-release-bundle.cjs` ve `node scripts/release-check.cjs` çalıştır.
 
 ## Kayıt seçimi
 
-Konuşma, müzik ve arka plan gürültüsü içermeyen kayıtlar seç. Tablodaki ideal süre, baştaki sessizliği çıkardıktan sonra duyulan bölümü gösterir. Dosya tepe seviyeleri, oyunun her efekt için kullandığı seviyeye en yakın tam dBFS değerleridir. Bunları dışa aktarırken hedef olarak kullan. Oyun kayıtları çalarken tepe seviyesini ayrıca ayarlar.
+Kısa efektler için konuşma, müzik ve arka plan gürültüsü içermeyen kayıtlar seç. Tablodaki ideal süre, baştaki sessizliği çıkardıktan sonra duyulan bölümü gösterir. Dosya tepe seviyeleri, oyunun her efekt için kullandığı seviyeye en yakın tam dBFS değerleridir. Oyun kayıtları çalarken tepe seviyesini ayrıca ayarlar.
 
 | Dosya | İdeal süre (sn) | Oynatma sınırı (sn) | Dosya tepe seviyesi (dBFS) | Envato araması | Freesound araması |
 | --- | ---: | ---: | ---: | --- | --- |
 | `paper.mp3` | 0,35 | 0,80 | −20 | paper slide on wooden desk | single paper sheet slide |
+| `stamp.mp3` | 0,45 | 0,60 | −10 | rubber stamp office | single stamp impact |
+| `geiger.mp3` | 0,012 | 0,018 | −18 | Geiger counter single click | single Geiger pulse |
+| `radio.mp3` | 1,00 | 1,50 | −18 | short radio static | radio squelch |
 | `stamp_approve.mp3` | 0,18 | 0,24 | −10 | heavy rubber stamp on desk | office stamp thud |
 | `stamp_reject.mp3` | 0,15 | 0,24 | −10 | dry metal stamp impact | mechanical stamp clack |
 | `geiger_tick.mp3` | 0,012 | 0,018 | −18 | single Geiger counter click | geiger single tick |
 | `alarm_soft.mp3` | 0,25 | 0,50 | −23 | soft warning buzzer short | low error beep |
 
-Belge masaya gelirken kısa bir kâğıt sürtünmesi duyulur. Onay için tok, ret için metalik bir damga seç. Geiger kaydı tek tık içersin. Oyun bu tıkı 0,68 saniyede normal ölçümde 6 kez, yüksek dozda 22 kez çalar. Alarm yalnızca hatalı karardan sonra duyulur. Doğru kararın kısa sonuç tonu her zaman Web Audio ile üretilir.
+Belge masaya gelirken kâğıt sesi, bülten açılırken telsiz paraziti duyulur. Onayda `stamp_approve.mp3`, rette `stamp_reject.mp3` önceliklidir. İlgili kayıt yoksa iki işlem de `stamp.mp3` dosyasını kullanır. Geiger kaydı tek tık içersin. `geiger_tick.mp3` varsa oyun bunu, yoksa `geiger.mp3` dosyasını seçer. Oyun bu tıkı 0,68 saniyede normal ölçümde 6 kez, yüksek dozda 22 kez çalar. Alarm yalnızca hatalı karardan sonra duyulur. Doğru kararın sonuç tonu ve ses açma tıkı her zaman Web Audio ile üretilir.
+
+## Döngüler
+
+| Dosya | Süre | En büyük dosya | Oyundaki yaklaşık tepe |
+| --- | --- | --- | --- |
+| `ambience.mp3` | 20–45 saniye | 2 MiB | −30 dBFS |
+| `music.mp3` | 60–120 saniye | 5 MiB | −27 dBFS |
+
+Ortam sesi ve müzik yalnızca kontrol masasında çalar. Her biri bağımsızdır. Birini eklemek yeterlidir. Bir dosya eksikse ilgili katman sessiz kalır. Esc sırasında döngüler duraklar, masaya dönünce sürer. Rapor ve final açıldığında kapanırlar. Döngüleri başı ve sonu birbirine uyacak şekilde hazırla. Geçişte tık olmaması için oyun iki uca da 80 ms yumuşatma uygular.
 
 ## Lisans ve paylaşım
 
@@ -33,7 +49,7 @@ Bu depo herkese açık. MP3 dosyaları `manifest.js` içinden de çıkarılabili
 ## Kaydı oyuna ekleme
 
 1. Başlangıçtaki boşluğu kırp. Özellikle damga ve Geiger seslerinde vuruş başa yakın olsun. Efektin doğal sönümünün tablodaki oynatma sınırına sığdığını kontrol et.
-2. Her kaydı tercihen mono, 44,1 veya 48 kHz ve 128 kbit/sn MP3 olarak dışa aktar. Dosya başına sınır **256 KiB (262.144 bayt)** ve **4 saniye**. Oyun baştaki sessizliği ayıklar, sesi tek kanala indirir ve oynatma sınırını aşan bölümü keser.
+2. MP3 kayıtlarını 44,1 veya 48 kHz, en fazla 320 kbit/sn olarak dışa aktar. Kısa efektlerde dosya başına sınır **256 KiB (262.144 bayt)** ve **4 saniye**. Döngüler için yukarıdaki sınırlar geçerlidir. Oyun sesleri 24 kHz’de işler. Kısa efektleri tek kanala indirir, baştaki sessizliği ayıklar ve oynatma sınırını aşan bölümü keser. Oyun ve fragman, stereo ortam ve müzik kayıtlarının sol ve sağ kanallarını korur.
 3. İstediğin dosyaları bu klasöre tam olarak tablodaki adlarla koy. Bir tanesi bile yeterlidir. Bilgisayarında Node.js varsa proje kökünde şu komutu çalıştır.
 
    ```sh
@@ -46,6 +62,8 @@ Her ekleme, değiştirme veya kaldırmadan sonra aynı komutu çalıştır. Web 
 
 ## Dosyalar nasıl seçilir?
 
-`prepare.cjs` yalnızca tabloda adı geçen dosyaları inceler. Eksik dosyaları atlar. Boyut sınırını aşan dosyalar, sembolik bağlantılar ve geçerli MP3 çerçeveleri içermeyen dosyalar için uyarı verir. Diğer kayıtları Base64 biçiminde `manifest.js` içine gömer. Bu sayede oyun yerel dosyadan açıldığında MP3 adreslerine ayrıca istek göndermez.
+`prepare.cjs` yalnızca tablolardaki dosya adlarını inceler. Eksik dosyaları atlar. Boyut veya süre sınırını aşan dosyalar, sembolik bağlantılar ve geçerli MP3 çerçeveleri içermeyen dosyalar için uyarı verir. Diğer kayıtları Base64 biçiminde `manifest.js` içine gömer. Bu sayede oyun yerel dosyadan açıldığında MP3 adreslerine ayrıca istek göndermez.
 
-Oyun `audio/manifest.js` dosyasını `game.js` öncesinde yükler. `ENABLE_EXTERNAL_AUDIO` değeri otomatik belirlenir. Kayıt henüz hazır değilse, çözülemezse, 4 saniyeyi aşarsa veya çok sessizse ilgili efekt Web Audio ile üretilir. Bir sesin hatası diğer efektleri etkilemez. İlk oynatma için tarayıcı kullanıcı etkileşimi bekleyebilir.
+Oyun `audio/manifest.js` dosyasını `game.js` öncesinde yükler. `ENABLE_EXTERNAL_AUDIO` değeri otomatik belirlenir. Kısa kayıt henüz hazır değilse, çözülemezse veya çok sessizse oyun yedek sesi üretir. Bir sesin hatası diğer efektleri etkilemez. İlk oynatma için tarayıcı kullanıcı etkileşimi bekleyebilir.
+
+Fragman betiği de aynı sesleri kaydeder. Yayımlamadan önce lisansın oyun, açık kaynak dosyaları ve tanıtım videosunda dağıtıma izin verdiğini kontrol et.

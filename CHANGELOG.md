@@ -1,5 +1,21 @@
 # Sınır Kontrolü: 2048 · Border Control: 2048
 
+## v1.1.0 · Hava ve Sonsuz Nöbet / Air and Endless Shift
+
+**TR**
+
+- Her iki modda da HAVA 100 puanla başlar. Her hatalı onay 25 puan götürür. Her sabah en fazla 10 puan geri gelir. Sıfırda vardiya **Sığınak Kirlendi** sonucuyla hemen biter ve sicile işlenir.
+- **Sonsuz Nöbet** ana menüden veya beş günlük hikâyenin finalinden açılır. Her gün altı kişi gelir. Dördüncü günden itibaren doz sınırı kademeli olarak düşer. Kasa eksiye indiğinde nöbet hemen biter.
+- İki modun kayıtları ayrıdır. Eski kayıtlar 100 hava puanıyla devam eder. Sıfırlama diğer modu, rekorlarını, sicilini ve sekiz hikâye başarımını korur.
+- Kâğıt, damga, telsiz ve Geiger için dört yeni ses eklendi. Masada 36 saniyelik sığınak ortamı ve 96 saniyelik müzik stereo döngüler hâlinde çalar.
+
+**EN**
+
+- AIR starts at 100 in both modes. Each wrong approval costs 25 points. Recover up to 10 points each morning. At zero, **Bunker Contaminated** ends the run immediately and goes on your record.
+- Start **Endless Shift** from the main menu or after the five-day story. Screen six people each day as the radiation limit falls from day four onward. A negative balance ends the run immediately.
+- The two modes save separately. Older saves resume with 100 air points. Resetting one mode keeps the other save, personal bests, history and eight story achievements.
+- New paper, stamp, radio and Geiger effects accompany two stereo loops at the desk, with 36 seconds of bunker ambience and 96 seconds of music.
+
 ## v1.0.2 · Ses ve destek / Sound and support
 
 - **TR** Sesi açtığında kısa bir tık duyarsın. Üç ses düğmesi de durumunu ekran okuyucuya bildirir. **EN** A short click plays when you enable sound. All three sound buttons announce their state to screen readers.

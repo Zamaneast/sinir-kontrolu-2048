@@ -18,10 +18,11 @@ const publishSteps = "steam_store/PUBLISH_STEPS.md";
 const publisher = ".github/workflows/publish-release.yml";
 const releaseNotes = ".github/release-notes.md";
 const pressKit = "steam_store/PRESS_KIT.md";
+const listing = "steam_store/STEAM_LISTING.md";
 const support = "steam_store/SUPPORT_FAQ.md";
 const distributionTests = "node scripts/distribution-check.test.cjs";
 const versionedDocs = [
-  pressKit, "steam_store/STEAM_LISTING.md", "steam_store/COMPLIANCE_NOTES.md",
+  pressKit, listing, "steam_store/COMPLIANCE_NOTES.md",
   "steam_store/steampipe/README.md", "steam_store/steampipe/app_build.vdf", releaseNotes
 ];
 const required = [
@@ -59,9 +60,12 @@ function checkVersion() {
     assert.equal(firstVersion, version, file + " içinde ilk sürüm " + tag + " olmalı");
   }
   const history = text(changelog);
-  assert(history.includes("## " + tag + " ") && history.includes("## v1.0.0 ") &&
-    history.includes("## v1.0.1 ") && history.includes(support) &&
-    history.includes(pressKit), "CHANGELOG.md bakım sürümünü, basın kitini ve ilk kararlı sürümü içermeli");
+  const headings = [tag, "v1.0.2", "v1.0.1", "v1.0.0"].map(v => history.indexOf("## " + v + " "));
+  assert(headings.every((n, i) => n >= 0 && (!i || n > headings[i - 1])) &&
+    history.includes(support) && history.includes(pressKit),
+    "CHANGELOG.md içinde güncel ve önceki sürümler, destek ve basın kiti bulunmalı");
+  const current = history.slice(headings[0], headings[1]);
+  assert(current.includes("**TR**") && current.includes("**EN**"), "Güncel sürüm notları TR ve EN içermeli");
   for (let minor = 1; minor <= 9; minor++) {
     assert(history.includes("| v0." + minor + ".0 |"), "CHANGELOG.md eski sürüm özeti eksik");
   }
@@ -70,7 +74,10 @@ function checkVersion() {
     assert(versions?.every(v => v === tag), file + " sürümü " + tag + " olmalı");
   }
   const pipeline = text(publisher);
-  assert(pipeline.includes("refs/tags/" + tag + "'") && pipeline.includes("-n " + artifact + " ") &&
+  assert(pipeline.includes("tags: ['v*']") && pipeline.includes("if: github.ref == 'refs/tags/" + tag + "'") &&
+    pipeline.includes("needs: [windows, trailer]") && pipeline.includes("-n " + artifact + " ") &&
+    pipeline.includes("unzip -t " + artifact + ".zip") &&
+    pipeline.includes('--title "Border Control 2048 · ' + tag + '" --notes-file ' + releaseNotes) &&
     pipeline.includes("dist/" + artifact + ".zip") && pipeline.includes("dist/Border-Control-2048-" + version + "-1080p.mp4"),
     "Yayın iş akışının etiketi veya paket adı hatalı");
   for (const file of ["README.md", checklist, trailerGuide]) {
@@ -101,7 +108,7 @@ function checkVersion() {
 
 function checkSupport(tag) {
   const faq = text(support);
-  for (const doc of [pressKit, "steam_store/STEAM_LISTING.md"]) {
+  for (const doc of [pressKit, listing]) {
     assert(text(doc).includes("](SUPPORT_FAQ.md)"), doc + " destek sayfasına bağlanmalı");
   }
   const base = "https://github.com/Zamaneast/sinir-kontrolu-2048";
@@ -113,6 +120,15 @@ function checkSupport(tag) {
 
 function checkPressKit(tag) {
   const doc = text(pressKit);
+  const copy = text(listing);
+  for (const hook of [
+    "Sadece kâğıtları değil, insanları da tara — aldığın her yanlış kişi sığınağı içeriden zehirler.",
+    "Scan papers. Scan people. Every wrong admission poisons the shelter from within."
+  ]) {
+    assert(doc.includes(hook), pressKit + " içinde tanıtım cümlesi eksik — " + hook);
+    const short = copy.split("\n").find(line => line.startsWith(hook));
+    assert(short && [...short].length <= 300, listing + " kısa açıklaması eksik veya 300 karakteri aşıyor — " + hook);
+  }
   const repo = "https://github.com/Zamaneast/sinir-kontrolu-2048";
   const raw = "https://raw.githubusercontent.com/Zamaneast/sinir-kontrolu-2048/" + tag + "/";
   const links = new Set(Array.from(doc.matchAll(/\]\((https:\/\/[^)]+)\)/g), match => match[1]));
@@ -145,6 +161,8 @@ function checkCampaignUI() {
   for (const id of ["title-play", "radio-bulletin", "radio-text", "begin-shift", "shift-note",
     "discipline", "day-report", "final-screen", "final-count", "total-correct", "total-wrong",
     "title-awards", "pause-awards", "archive-dialog", "archive-close", "achievement-list", "history-list", "award-toast",
+    "airMeter", "airValue", "airFill", "endlessButton", "endlessLabel", "endlessBest",
+    "finalEndlessButton", "pauseMenu", "reportMenu", "chapter-day",
     "sound", "title-sound", "pause-sound"]) {
     assert(ids.filter(value => value === id).length === 1, "index.html içinde bir adet #" + id + " olmalı");
   }
@@ -193,7 +211,12 @@ function checkManifest() {
   // Comparing to a fresh, in-memory rendering also detects stale or missing MP3s,
   // unknown keys, invalid base64 and any extra JS without running the submitted code.
   const { generateManifest } = require("../audio/prepare.cjs");
-  const { output, count } = generateManifest(message => { throw Error(message); });
+  const { output, count, files } = generateManifest(message => { throw Error(message); });
+  // Optional loops and legacy effects may coexist with the four current one-shots.
+  const names = ["paper", "stamp", "geiger", "radio", "ambience", "music",
+    "stamp_approve", "stamp_reject", "geiger_tick", "alarm_soft"];
+  const expected = names.map(name => "audio/" + name + ".mp3").filter(file => fs.existsSync(path.join(root, file)));
+  assert.deepEqual(files, expected.sort(), "MP3 kaynakları ile ses listesi eşleşmiyor");
   assert(text("audio/manifest.js") === output,
     "audio/manifest.js kaynaklarla eşleşmiyor. MP3 dosyalarını kontrol et ve node audio/prepare.cjs çalıştır.");
   assert(text("game.js").includes("window.AudioContext"), "Web Audio yedeği eksik");
@@ -228,7 +251,7 @@ function main() {
   checkPressKit(tag);
   console.log("OK", pressKit, "· TR/EN · 10 ekran görüntüsü · 1920×1080");
   checkCampaignUI();
-  console.log("OK kampanya · telsiz bülteni, vardiya, disiplin ve final alanları");
+  console.log("OK hikâye ve Sonsuz Nöbet · HAVA, telsiz, vardiya, disiplin, rekorlar ve final alanları");
   checkAchievements();
   console.log("OK", achievements, "·", awardIds.length, "benzersiz kimlik · TR/EN ad ve açıklama · arşiv");
   const sounds = checkManifest();
