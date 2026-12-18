@@ -1,6 +1,7 @@
 "use strict";
 // Read-only release checks. Run from any directory with Node.js 24.
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { checkPng, checkJpeg } = require("./check-image.cjs");
@@ -20,6 +21,7 @@ const releaseNotes = ".github/release-notes.md";
 const pressKit = "steam_store/PRESS_KIT.md";
 const listing = "steam_store/STEAM_LISTING.md";
 const support = "steam_store/SUPPORT_FAQ.md";
+const provenance = "audio/LICENSES.md";
 const distributionTests = "node scripts/distribution-check.test.cjs";
 const versionedDocs = [
   pressKit, listing, "steam_store/COMPLIANCE_NOTES.md",
@@ -27,7 +29,7 @@ const versionedDocs = [
 ];
 const required = [
   "index.html", "style.css", "game.js", "README.md", workflow, checklist,
-  support, "audio/README.md", "scripts/distribution-check.cjs", "scripts/distribution-check.test.cjs",
+  support, provenance, "scripts/shift.test.cjs", "audio/README.md", "scripts/distribution-check.cjs", "scripts/distribution-check.test.cjs",
   changelog, publishSteps, manifestFile, "scripts/build-release-bundle.cjs",
   trailerWorkflow, trailerGuide, "steam_store/record_trailer.cjs",
   "audio/manifest.js", "audio/prepare.cjs", "desktop/icon.ico", "desktop/icon.svg",
@@ -60,7 +62,7 @@ function checkVersion() {
     assert.equal(firstVersion, version, file + " içinde ilk sürüm " + tag + " olmalı");
   }
   const history = text(changelog);
-  const headings = [tag, "v1.0.2", "v1.0.1", "v1.0.0"].map(v => history.indexOf("## " + v + " "));
+  const headings = [tag, "v1.1.0", "v1.0.2", "v1.0.1", "v1.0.0"].map(v => history.indexOf("## " + v + " "));
   assert(headings.every((n, i) => n >= 0 && (!i || n > headings[i - 1])) &&
     history.includes(support) && history.includes(pressKit),
     "CHANGELOG.md içinde güncel ve önceki sürümler, destek ve basın kiti bulunmalı");
@@ -93,6 +95,12 @@ function checkVersion() {
     '"productName": "Border Control 2048"', '--win portable --x64', "path: desktop/dist/Border Control 2048.exe",
     "name: " + artifact, "ProductVersion -notmatch '" + pattern + "'", "FileVersion -notmatch '" + pattern + "'"]) {
     assert(win.includes(field), workflow + " sürüm alanı eksik veya hatalı — " + field);
+  }
+  for (const file of [workflow, trailerWorkflow, publisher]) {
+    const job = text(file);
+    const shift = job.indexOf("node scripts/shift.test.cjs");
+    assert(shift >= 0 && shift < job.indexOf("node scripts/release-check.cjs"),
+      file + " içinde vardiya testi yayın denetiminden önce çalışmalı");
   }
   for (const [file, command] of [[workflow, "node audio/prepare.cjs"], [trailerWorkflow, "node steam_store/record_trailer.cjs"]]) {
     const job = text(file);
@@ -162,6 +170,8 @@ function checkCampaignUI() {
     "discipline", "day-report", "final-screen", "final-count", "total-correct", "total-wrong",
     "title-awards", "pause-awards", "archive-dialog", "archive-close", "achievement-list", "history-list", "award-toast",
     "airMeter", "airValue", "airFill", "endlessButton", "endlessLabel", "endlessBest",
+    "radioEndless", "radioLimit", "radioBestDay", "radioBestCorrect",
+    "reportEndless", "reportLimitLabel", "reportLimit", "reportBestDay", "reportBestCorrect",
     "finalEndlessButton", "pauseMenu", "reportMenu", "chapter-day",
     "sound", "title-sound", "pause-sound"]) {
     assert(ids.filter(value => value === id).length === 1, "index.html içinde bir adet #" + id + " olmalı");
@@ -207,6 +217,25 @@ function checkAchievements() {
   assert.deepEqual(embedded, records, "game.js içindeki başarımlar " + achievements + " ile eşleşmiyor");
 }
 
+// Compare active MP3s with their published SHA-256 entries. Archived sources
+// may be absent when using the Web Audio fallback or an alternate sound pack.
+function checkAudioHashes(files) {
+  const active = new Set(files);
+  const checked = new Set();
+  for (const line of text(provenance).split("\n")) {
+    const cells = line.split("|").map(cell => cell.trim());
+    const name = cells[1]?.match(/^`([a-z0-9_-]+\.mp3)`$/i)?.[1];
+    if (!name || !active.has("audio/" + name)) continue;
+    assert(!checked.has(name), provenance + " içinde birden fazla etkin kayıt — " + name);
+    const sha = cells.at(-2)?.match(/^`([a-f0-9]{64})`$/i)?.[1];
+    assert(sha, provenance + " içinde SHA-256 değeri eksik veya bozuk — " + name);
+    const actual = createHash("sha256").update(read("audio/" + name)).digest("hex");
+    assert.equal(actual, sha.toLowerCase(), name + " için SHA-256 değeri " + provenance + " ile eşleşmiyor");
+    checked.add(name);
+  }
+  return checked.size;
+}
+
 function checkManifest() {
   // Comparing to a fresh, in-memory rendering also detects stale or missing MP3s,
   // unknown keys, invalid base64 and any extra JS without running the submitted code.
@@ -220,7 +249,7 @@ function checkManifest() {
   assert(text("audio/manifest.js") === output,
     "audio/manifest.js kaynaklarla eşleşmiyor. MP3 dosyalarını kontrol et ve node audio/prepare.cjs çalıştır.");
   assert(text("game.js").includes("window.AudioContext"), "Web Audio yedeği eksik");
-  return count;
+  return { count, checked: checkAudioHashes(files) };
 }
 
 function checkReleaseManifest() {
@@ -255,7 +284,7 @@ function main() {
   checkAchievements();
   console.log("OK", achievements, "·", awardIds.length, "benzersiz kimlik · TR/EN ad ve açıklama · arşiv");
   const sounds = checkManifest();
-  console.log("OK audio/manifest.js ·", sounds, "MP3 · Web Audio yedeği");
+  console.log("OK audio/manifest.js ·", sounds.count, "MP3 ·", sounds.checked, "SHA-256 · Web Audio yedeği");
   checkPng(read("desktop/icon.png"), 256, 256, true);
   console.log("OK desktop/icon.png · 256×256");
   const manifest = checkReleaseManifest();

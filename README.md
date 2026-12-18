@@ -2,16 +2,16 @@
 
 [Oyunu tarayıcıda aç](https://zamaneast.github.io/sinir-kontrolu-2048/) · [Destek / Support](steam_store/SUPPORT_FAQ.md) · [Basın kiti / Press kit](steam_store/PRESS_KIT.md) · [GitHub deposu](https://github.com/Zamaneast/sinir-kontrolu-2048)
 
-**v1.1.0** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Hikâyede 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli. **Sonsuz Nöbet**’te ise sıra her seferinde değişir. İki modda da hatalı onaylar içerideki havayı kirletir.
+**v1.1.1** · Kuzey Sığınağı, Kapı 07. Dışarıda hava her gün biraz daha soğuyor. Hikâyede 17–21 Aralık 2048 boyunca 30 kişinin belgesini denetle. Bazı kararlarının sonucunu ertesi sabah telsizden öğreneceksin. Kural kitapçığını her sabah yeniden oku. Tek ihlal, başvuruyu reddetmek için yeterli. **Sonsuz Nöbet**’te ise sıra her seferinde değişir. İki modda da hatalı onaylar içerideki havayı kirletir.
 
 ## English quick start
 
 [Play in your browser](https://zamaneast.github.io/sinir-kontrolu-2048/) or extract the source ZIP and open `index.html`. Select **TR / EN** to switch to English. **Start** opens the five-day story. **Endless Shift** is available from the main menu and the story ending. Each mode saves separately on this device.
 
 - Read the radio bulletin and press **Enter** or click **Begin Shift**. Check six permits a day against the rulebook and watch the hints below the desk. Press **T** to scan, **A** or **←** to approve, **D** or **→** to reject. Press **Esc** to pause, change language or sound, toggle full screen or return to the menu. **Enter** and **Space** activate focused buttons.
-- **AIR** starts at 100. A wrong approval costs 25 points. Recover 10 each morning, up to 100. The meter turns amber below 50 and red at 25 or less. At zero, **Bunker Contaminated** ends your run immediately and goes on your record.
+- **AIR** starts at 100. A wrong approval costs 25 points. Recover 10 each morning, up to 100. At 50 or less the meter turns amber. At 25 or less it turns red with higher contrast. The music and ambience shift gently at each threshold. At zero, **Bunker Contaminated** ends your run immediately and goes on your record.
 - Both modes charge 20 credits per day. In the story, a negative closing balance ends the run. Your calls can change the next bulletin, and a bribe can cost you the top rank.
-- In **Endless Shift**, the 30 applicants arrive in random order. From day four the radiation limit drops by 0.1 mSv a day to a minimum of 2.0 mSv. A negative balance ends the run immediately.
+- In **Endless Shift**, the 30 applicants arrive in random order. From day four the radiation limit drops by 0.1 mSv a day to a minimum of 2.0 mSv. A negative balance ends the run immediately. Check today’s limit in the bulletin and tomorrow’s in the report. Both show your best day and your record for correct decisions. The final report shows the limit in effect when your run ended.
 - Open **Achievements** from the title screen or pause menu to check eight local story achievements and your last five runs. Resetting a mode keeps the other save, your history, achievements and personal bests. **Erase all data and achievements** asks for confirmation and keeps only your language and sound preferences.
 
 ## Kurulum ve çalıştırma
@@ -43,7 +43,7 @@ Tüm işlemleri fareyle de yapabilirsin. **TR / EN** düğmesi başlık ekranın
 
 Başlık ekranında, masada veya Esc menüsünde **Tab** ile ses düğmesine gel. **Enter** veya **Boşluk** ile sesi açınca kısa bir tık duyarsın. Düğmenin etiketi ve ekran okuyucu açık veya kapalı durumunu bildirir. Sesi kapattığında çalmakta olan sesler durur.
 
-Kısa MP3 efektleri bulunmadığında telsiz, kâğıt, Geiger, damga ve sonuç sesleri Web Audio ile üretilir. Masada ortam sesi ve müzik için iki ayrı döngü desteklenir. Dağıtımına izin verilen kayıtları eklemek için [ses kılavuzuna](audio/README.md) bak. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
+Oyunda kâğıt, damga, telsiz ve Geiger için dört kısa MP3 ile masada çalan iki stereo döngü var. Bir efekt eksikse Web Audio yedek sesi üretir. [Ses kılavuzu](audio/README.md) kayıt seçimini, [kaynak beyanı](audio/LICENSES.md) altı dosyanın üretim bilgilerini ve ölçümlerini içerir. Tarayıcı ilk kullanıcı etkileşimine kadar ses çalmayabilir.
 
 ## Başarımlar ve vardiya geçmişi
 
@@ -56,11 +56,13 @@ Hikâyenin beşinci gününü bitirdiğinde, iflas ettiğinde veya sığınak ki
 
 ## Hava ve kirlenme
 
-**HAVA** iki modda da 100 puanla başlar. Reddetmen gereken birini onaylarsan 25 puan kaybedersin. Hatalı ret havayı etkilemez. Her yeni günün başında 10 puan geri gelir. Gösterge 100’ü geçmez. 50’nin altında kehribar rengine, 25 ve altında kırmızıya döner. Puan sıfıra indiği anda **Sığınak Kirlendi** sonucu sicile işlenir ve nöbet biter.
+**HAVA** iki modda da 100 puanla başlar. Reddetmen gereken birini onaylarsan 25 puan kaybedersin. Hatalı ret havayı etkilemez. Her yeni günün başında 10 puan geri gelir. Gösterge 100’ü geçmez. 50 ve altında kehribar rengine, 25 ve altında kırmızıya döner. Her iki eşikte de ortam sesi ile müziğin dengesi hafifçe değişir. Kritik değeri okumayı kolaylaştırmak için kırmızı uyarının kontrastı artırıldı. Puan sıfıra indiği anda **Sığınak Kirlendi** sonucu sicile işlenir ve nöbet biter.
 
 ## Sonsuz Nöbet
 
 Ana menüde veya beş günlük hikâyenin finalinde **Sonsuz Nöbet**’i seç. Her gün rastgele altı kişi gelir. 30 kişi de kontrolden geçene kadar aynı kişiyi ikinci kez görmezsin. Sonra sıra yeniden karışır. Belge ayrıntıları her nöbette değişir. İlk üç gün kitapçıktaki kurallar aşamalı olarak devreye girer. Dördüncü günden itibaren doz sınırı her gün 0,1 mSv azalır. 2,0 mSv’de sabit kalır.
+
+Sabah bülteninde bugünün, gün sonu raporunda yarının doz sınırına bak. İlk gün doz sınırı yoktur. İflas veya kirlenme nedeniyle nöbet biterse rapor son günün sınırını gösterir. İki ekranda da **En İyi Gün** ve **En Çok Doğru** rekorlarını görebilirsin.
 
 Günlük gider 20 kredidir. Bir kararın ya da giderin ardından kasa eksiye düşerse nöbet o anda biter. En ileri günün (`bestEndlessDay`) ve en yüksek doğru karar sayın (`bestEndlessCorrect`) yerel profilinde saklanır. Başarımlar yalnız hikâyede açılır.
 
@@ -101,14 +103,14 @@ Hikâyede beşinci günü hava tükenmeden ve borçsuz bitirirsen 30 dosyadaki d
 
 Hava kaldığı sürece hikâye finalinde önce iflas, ardından ceza eşiği kontrol edilir. Dördüncü yanlışta ceza 60 krediye ulaşır ve sonuç **Sınır İhlali** olur. Rüşvet alındığında en iyi sonuç **Şüpheli Nöbetçi** olur.
 
-v0.2–1.0.2 kayıtlarında hava değeri yoksa 100 puanla devam edersin. Aynı profilde ve adreste v0.2–v0.8 kayıtları `sinir-kontrolu-2048:shift-v5` biçimine aktarılır. v0.9 ve v1.0 bu biçimi zaten kullanır. Yalnızca eski kayıttan doğrulanabilen başarımlar açılır. Tarama yapıldığına dair kayıt yoksa **Geiger Gözcüsü** verilmez. Üçüncü günü borçsuz tamamlayan eski bir kayıttan dördüncü güne geçebilirsin. Önceki kayıtta bulunmayan seçimler boş bırakılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
+v0.2–1.1.0 arasındaki kayıtlar desteklenir. Hava değeri kayıtlıysa korunur, eksikse 100 puanla devam edersin. Aynı profilde ve adreste v0.2–v0.8 kayıtları `sinir-kontrolu-2048:shift-v5` biçimine aktarılır. v0.9, v1.0 ve v1.1 bu biçimi zaten kullanır. Yalnızca eski kayıttan doğrulanabilen başarımlar açılır. Tarama yapıldığına dair kayıt yoksa **Geiger Gözcüsü** verilmez. Üçüncü günü borçsuz tamamlayan eski bir kayıttan dördüncü güne geçebilirsin. Önceki kayıtta bulunmayan seçimler boş bırakılır. Eski sürümün karar sırası bilinmediğinde yıldızlı seri değeri yalnızca kesin olarak belirlenebilen kısmı gösterir. Yeni vardiyalarda tüm seri bilgisi korunur.
 
 ## Windows x64 sürümünü indirme
 
-1. [v1.1.0 sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.0) **Border-Control-2048-1.1.0-Windows-x64.zip** ve **SHA256SUMS.txt** dosyalarını indir.
+1. [v1.1.1 sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.1) **Border-Control-2048-1.1.1-Windows-x64.zip** ve **SHA256SUMS.txt** dosyalarını indir.
 2. [Dosya doğrulama ve SmartScreen adımlarını](steam_store/PUBLISH_STEPS.md) izle. Arşivde imzasız `Border Control 2048.exe` ve sürümün Git kimliğini taşıyan `RELEASE_MANIFEST.json` yer alır. Kurulum gerekmez.
 
-[Publish verified game](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) iş akışı sürüm etiketinde Windows ve fragman işlerini birlikte başlatır. İki iş de geçerse v1.1.0 için kalıcı indirmeleri yayımlar. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) ayrı çalıştırılırsa yalnızca test amaçlı geçici bir EXE arşivi üretir.
+[Publish verified game](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) iş akışı sürüm etiketinde Windows ve fragman işlerini birlikte başlatır. İki iş de geçerse v1.1.1 için kalıcı indirmeleri yayımlar. [Build Windows portable](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/build-windows.yml) ayrı çalıştırılırsa yalnızca test amaçlı geçici bir EXE arşivi üretir.
 
 Electron paketi GitHub'ın Windows makinesinde oluşturulur. İş akışı önce EXE adını, sürümü ve gömülü simgeyi, ardından uygulamanın açılışını ve kayıt erişimini denetler. Oyuncunun bilgisayarında derleme araçlarına ihtiyaç yoktur. Taşınabilir uygulama açılırken geçici dizin kullanır. Windows kayıtları, önceki sürümle aynı `%APPDATA%\Sinir-Kontrolu-2048` profilinde tutulur. Tarayıcı kayıtları ayrıdır.
 
@@ -130,7 +132,7 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 
 ## Fragman ve SteamPipe
 
-[İngilizce oynanış fragmanını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.1.0/Border-Control-2048-1.1.0-1080p.mp4). Bu 54 saniyelik sesli kayıt oyun içinden alınmıştır. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
+[İngilizce oynanış fragmanını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.1.1/Border-Control-2048-1.1.1-1080p.mp4). Bu 54 saniyelik sesli kayıt oyun içinden alınmıştır. [Kayıt rehberi](steam_store/trailer/README.md) yerelde veya GitHub'da yeni çekimin nasıl alınacağını açıklar.
 
 [SteamPipe kılavuzunda](steam_store/steampipe/README.md) Windows paketini hazırlama, dosya listesini önizleme ve SteamCMD ile yükleme adımları yer alır. VDF dosyalarında uygulama ve depo kimlikleri yer tutucudur. GitHub Actions, Steam'e yükleme veya dal değişikliği yapmaz.
 
@@ -148,8 +150,8 @@ Araç, `index.html` içindeki sığınak sahnesini, amblemi ve İngilizce harfle
 | [Basın kiti](steam_store/PRESS_KIT.md) | İki dilde tanıtım metinleri, fragman, kapsüller ve on Full HD oyun görüntüsü |
 | `.nojekyll` | GitHub Pages için doğrudan statik yayın |
 | `.github/workflows/build-windows.yml` | Windows için taşınabilir uygulama derlemesi ve açılış testi |
-| `audio/manifest.js` | Harici ses listesi. Kayıt yoksa boş listeyle gelir. |
-| `audio/prepare.cjs` ve `audio/README.md` | İsteğe bağlı sesleri hazırlama aracı ve rehberi |
+| `audio/manifest.js` | Dört kısa efekt ve iki stereo döngünün gömülü MP3 verileri |
+| `audio/prepare.cjs` · `audio/README.md` · `audio/LICENSES.md` | Ses hazırlama aracı, ses kılavuzu ve kaynak beyanı |
 | [steam_store/STEAM_LISTING.md](steam_store/STEAM_LISTING.md) | Türkçe ve İngilizce mağaza taslağı, etiket, sistem ve görsel planı |
 | [steam_store/ACHIEVEMENTS.json](steam_store/ACHIEVEMENTS.json) | Sekiz yerel başarımın Türkçe ve İngilizce tanımları |
 | [steam_store/LAUNCH_CHECKLIST.md](steam_store/LAUNCH_CHECKLIST.md) | Donanım ve ses testleri, Steamworks başvurusu, mağaza ve SteamPipe adımları |
@@ -180,7 +182,7 @@ Dağıtım kontrolleri dört belgenin yerel bağlantılarını ve iki SteamPipe 
 
 Yayın öncesinde proje kökünde Node.js 24 ile `node scripts/release-check.cjs` çalıştır. Ek paket gerekmez. Araç dosyalara yazmadan zorunlu kaynakları, sürüm numaralarını, iki moda ait ekran öğelerini, HAVA göstergesini, oyundaki sekiz başarımın Türkçe ve İngilizce tanımlarla eşleşmesini, Steam görsellerinin ölçülerini, saydamlığı ve ses listesini denetler. GitHub Actions, etiketin de eşleşmesini bekler. Hata varsa komut 1 döndürür ve Windows paketlemesi başlamaz.
 
-Ses dosyaları değiştiyse `node audio/prepare.cjs` ile listeyi, ardından `node scripts/build-release-bundle.cjs` ile paket bilgilerini güncelle. Görsel hatasında ilgili üretim komutunu çalıştır. Ardından yayın denetimini tekrarla.
+Ses dosyaları değiştiyse [kaynak beyanını](audio/LICENSES.md) ve SHA-256 değerlerini güncelle. `node audio/prepare.cjs` ile listeyi, ardından `node scripts/build-release-bundle.cjs` ile paket bilgilerini yenile. Görsel hatasında ilgili üretim komutunu çalıştır. Ardından yayın denetimini tekrarla. [Fiziksel Windows testi ve son miks dinlemesi](steam_store/LAUNCH_CHECKLIST.md) ayrı yapılır.
 
 <details>
 <summary>Test için doğru karar dizileri ve beklenen sonuçlar</summary>
@@ -203,4 +205,4 @@ Hava ve iflası ayrı denemek için ilk gün `aaaaaa` kararlarını ver. Üçün
 
 Hatasız oyunda 30 doğru ve 200 krediyle **Örnek Memur** olur, **Kusursuz Vardiya** başarımını açarsın. İlk gün dört doğru ve iki yanlışla gider sonrası −10 kredi kalır ve iflas ekranı açılır. Node.js varsa `node --check game.js` ile sözdizimini denetleyebilirsin.
 
-v1.1.0, ilk kararlı sürümün kayıtlarıyla uyumludur. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.
+v1.1.1, ilk kararlı sürümün kayıtlarıyla uyumludur. Steam mağazası yayını, Steamworks entegrasyonu ve cihazlar arasında kayıt eşitleme içermez.

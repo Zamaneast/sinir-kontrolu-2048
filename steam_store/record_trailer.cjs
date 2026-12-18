@@ -27,8 +27,33 @@ function run(args) {
 function listenToGame() {
   const start = AudioBufferSourceNode.prototype.start;
   const stop = AudioBufferSourceNode.prototype.stop;
+  const connect = AudioBufferSourceNode.prototype.connect;
+  const setTarget = AudioParam.prototype.setTargetAtTime;
   const loops = new Map();
+  const outputs = new WeakMap(), curves = new WeakMap();
   window.recorded = [];
+  // Match the desk's per-track GainNodes on the capture clock. The actual
+  // AudioContext clock advances at wall speed, even across omitted cases.
+  function levelAt(curve, time) {
+    if (!curve) return 1;
+    if (curve.from === curve.target) return curve.target;
+    const elapsed = Math.max(0,time-curve.time)/curve.tau;
+    return curve.target+(curve.from-curve.target)*Math.exp(-elapsed);
+  }
+  AudioBufferSourceNode.prototype.connect = function (output,...args) {
+    if (this.loop && output instanceof GainNode) outputs.set(this,output.gain);
+    return connect.call(this,output,...args);
+  };
+  AudioParam.prototype.setTargetAtTime = function (target,when,constant) {
+    const result = setTarget.call(this,target,when,constant);
+    const curve = curves.get(this);
+    if (curve) {
+      // In-game air transitions always start at context.currentTime.
+      const time = performance.now();
+      Object.assign(curve,{time,from:levelAt(curve,time),target,tau:1000*constant});
+    }
+    return result;
+  };
   function encode(pcm) {
     const data = new Uint8Array(pcm.buffer,pcm.byteOffset,pcm.byteLength);
     let binary = "";
@@ -38,8 +63,12 @@ function listenToGame() {
   }
   AudioBufferSourceNode.prototype.start = function (...args) {
     const time = performance.now(), b = this.buffer;
-    if (this.loop) loops.set(this,{time,b});
-    else window.recorded.push({time, rate:b.sampleRate, channels:b.numberOfChannels, pcm:encode(b.getChannelData(0))});
+    if (this.loop) {
+      const gain=outputs.get(this);
+      const curve=gain && {time,from:gain.value,target:gain.value,tau:1};
+      if (gain) curves.set(gain,curve);
+      loops.set(this,{time,b,curve});
+    } else window.recorded.push({time, rate:b.sampleRate, channels:b.numberOfChannels, pcm:encode(b.getChannelData(0))});
     return start.apply(this, args);
   };
   AudioBufferSourceNode.prototype.stop = function (...args) {
@@ -52,15 +81,16 @@ function listenToGame() {
     const clips = window.recorded.splice(0);
     if (loops.size) {
       const mixed = new Float32Array(2*count*rate/fps);
-      for (const {time,b} of loops.values()) {
+      for (const {time,b,curve} of loops.values()) {
         if (b.numberOfChannels>2 || b.sampleRate!==rate) throw Error("Unexpected loop format");
         const from = (elapsed-Math.round((time-origin)*fps/1000))*rate/fps;
         const left = b.getChannelData(0);
         const right = b.numberOfChannels===2 ? b.getChannelData(1) : left;
         for (let i=0;i<mixed.length/2;i++) {
           const pos=(from+i)%left.length;
-          mixed[2*i]+=left[pos];
-          mixed[2*i+1]+=right[pos];
+          const level=levelAt(curve,origin+elapsed*1000/fps+i*1000/rate);
+          mixed[2*i]+=left[pos]*level;
+          mixed[2*i+1]+=right[pos]*level;
         }
       }
       clips.push({loops:loops.size,rate,channels:2,pcm:encode(mixed)});
@@ -110,7 +140,7 @@ async function capture(tmp, browser) {
   if (await page.getAttribute("html","lang") !== "en") await tap("title-lang");
   assert.equal(await page.getAttribute("html","lang"), "en");
   const release=(await page.locator("small.build").textContent()).trim();
-  assert.equal(release,process.env.TRAILER_VERSION || "v1.1.0","Wrong game version for this trailer");
+  assert.equal(release,process.env.TRAILER_VERSION || "v1.1.1","Wrong game version for this trailer");
   const award=page.locator("#award-toast");
   assert.equal(await award.count(),1);
   let sawAward=false;

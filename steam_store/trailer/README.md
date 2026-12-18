@@ -1,8 +1,8 @@
 # Border Control: 2048 · İngilizce oynanış fragmanı
 
-**v1.1.0** · 54 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
+**v1.1.1** · 54 saniye · 1920 × 1080 · 30 kare/sn · H.264 MP4 · AAC stereo 48 kHz
 
-[MP4 dosyasını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.1.0/Border-Control-2048-1.1.0-1080p.mp4). İndirdiğin dosyayı [sürümdeki](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.0) SHA256SUMS.txt ile karşılaştırabilirsin. [Yayın iş akışındaki](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) geçici arşivin adı **Border-Control-2048-Trailer-1080p**. MP4 tarayıcı oyununa veya Windows uygulamasına eklenmez.
+[MP4 dosyasını indir](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/download/v1.1.1/Border-Control-2048-1.1.1-1080p.mp4). İndirdiğin dosyayı [sürümdeki](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.1) SHA256SUMS.txt ile karşılaştırabilirsin. [Yayın iş akışındaki](https://github.com/Zamaneast/sinir-kontrolu-2048/actions/workflows/publish-release.yml) geçici arşivin adı **Border-Control-2048-Trailer-1080p**. MP4 tarayıcı oyununa veya Windows uygulamasına eklenmez.
 
 ## Yeniden kaydetme
 
@@ -10,7 +10,7 @@
 
 **Yerelde.** Yalnızca fragman üretimi için Node.js 24, kurulu Google Chrome, Playwright Core ve `libx264` ile AAC destekli FFmpeg gerekir. FFmpeg sistem yolunda yoksa `FFMPEG_PATH` ile çalıştırılabilir dosyayı belirt. Oyunu çalıştırmak için bunlar gerekmez.
 
-PowerShell'de temiz v1.1.0 kaynak klasöründen aşağıdaki komutları çalıştır. Buluttaki kayıt iş akışında olduğu gibi önce oyun kurallarını test et, ardından yayın denetimini çalıştır. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
+PowerShell'de temiz v1.1.1 kaynak klasöründen aşağıdaki komutları çalıştır. Buluttaki kayıt iş akışında olduğu gibi önce oyun kurallarını test et, ardından yayın denetimini çalıştır. Geçici araç klasörüne kurulum oyun dosyalarını değiştirmez.
 
 ```powershell
 node scripts/shift.test.cjs
@@ -52,5 +52,5 @@ Fragman, oyunun Web Audio üzerinden çaldığı sesleri zamanlarıyla toplar. `
 ## Teslim kontrolü
 
 - Betik oyun sürümünü, en az bir görünür başarım bildirimini, `Under Watch` sonucunu, 30 kararı, 1.620 kareyi ve 25 tek seferlik sesi denetler. Masada etkin döngüler bu sayıya dahil değildir. Tarayıcı uyarısı ya da hatası varsa veya FFmpeg görüntü ve sesi baştan sona çözemezse kayıt başarısız olur.
-- Oynatıcıda damga seslerinin görüntüyle eşleşmesini ve yüksek doz Geiger tıkırtısını kontrol et. FFprobe kuruluysa teknik özellikleri `ffprobe -hide_banner steam_store/trailer/gameplay_trailer_1080p.mp4` ile görebilirsin.
+- Oynatıcıda damga seslerinin görüntüyle eşleşmesini ve yüksek doz Geiger tıkırtısını kulakla kontrol et. Geiger tıklarının ortam sesi ve müzik altında kaybolmadığını dinle. Son miks için [Windows dinleme kontrolünü](../LAUNCH_CHECKLIST.md) de tamamla. FFprobe kuruluysa teknik özellikleri `ffprobe -hide_banner steam_store/trailer/gameplay_trailer_1080p.mp4` ile görebilirsin.
 - [Valve'ın fragman kılavuzuna](https://partner.steamgames.com/doc/store/trailer) göre **Trailers** alanında İngilizce temel video olarak seç, **Gameplay** kategorisini kullan ve işlenmiş önizlemeyi kontrol et. Kayıt aracı Steam'e dosya göndermez.

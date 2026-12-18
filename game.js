@@ -19,6 +19,11 @@ const COPY = {
   endless: ["SONSUZ NÖBET","ENDLESS SHIFT"],
   endlessResume: ["SONSUZ NÖBET · DEVAM","ENDLESS SHIFT · RESUME"],
   endlessBest: ["Rekor · Gün {0} / {1} doğru","Best · Day {0} / {1} correct"],
+  limitToday: ["DOZ SINIRI","DOSE LIMIT"],
+  limitTomorrow: ["YARINKİ SINIR","NEXT LIMIT"],
+  noLimit: ["Yok","None"],
+  bestDay: ["EN İYİ GÜN","BEST DAY"],
+  bestCorrect: ["EN ÇOK DOĞRU","MOST CORRECT"],
   endlessIntro: ["Altı kişi yolda. Yanlış kabul havadan 25 puan götürür. Kasa eksiye düşerse kapıyı kapat.","Six arrivals. A wrong approval costs 25 air points. Shut the gate if the till goes negative."],
   endlessOrder: ["Filtreler yıpranıyor. Bugün {0} mSv ve üzerini geri çevir. Çıkış kodlarını karşılaştır.","Filters are wearing out. Reject readings of {0} mSv and above. Cross-check departure codes."],
   endlessNext: ["Sabaha hava +{0} puan. Yeni genelgeyi oku.","Air recovers {0} points by morning. Read the new order."],
@@ -26,7 +31,7 @@ const COPY = {
   endlessRules: ["Filtre denetimi","Filter check"],
   tradeLine: ["Erzak listesi bende.","I have the ration list."],
   endlessHint: ["Sınır {0} mSv. Çıkış kodunu ve tıbbi onayı karşılaştır.","Limit {0} mSv. Check departure codes and medical clearance."],
-  endlessResult: ["{0} doğru · Rekor {1}. gün / {2} doğru","{0} correct · Best day {1} / {2} correct"],
+  endlessResult: ["Kasa eksiye düştü. Nöbeti {0} doğru kararla bitirdin.","The till is short. You finished with {0} correct."],
   contaminated: ["Kirlenme","Pollution"],
   airFail: ["Sığınak Kirlendi","Bunker Contaminated"],
   airLost: ["Filtre tükendi. Zehirli hava koğuşlara ulaştı.","The filter failed. Toxic air reached the dormitories."],
@@ -594,6 +599,18 @@ function readShift() {
 }
 const finished = s => s.airQuality <= 0 || (s.endless ? s.credits < 0 :
   settled(s) && (s.credits < 0 || s.day === DAYS.length));
+
+// The report previews the next briefing only when a new day will start.
+function shiftBrief(s, report) {
+  if (!s.endless) return null;
+  const tomorrow = report && !finished(s);
+  const day = s.day + Number(tomorrow);
+  return {
+    label: t(tomorrow ? "limitTomorrow" : "limitToday"),
+    limit: day === 1 ? t("noLimit") : doseLabel(doseLimit(day, true)) + " mSv",
+    bestDay: s.bestEndlessDay, bestCorrect: s.bestEndlessCorrect
+  };
+}
 function validSummary(row) {
   return row && Number.isSafeInteger(row.date) && row.date > 0 && row.date < 8640000000000000
     && Number.isInteger(row.day) && row.day >= 1 && row.day <= (row.endless === true ? 2900000 : DAYS.length)
@@ -700,6 +717,7 @@ function createFoley() {
   const playing = new Set();
   const beds = new Map();
   const loops = new Map();
+  let airStage = 0;
   let atDesk = false;
   let ready = Promise.resolve([]);
   let enabled = false;
@@ -756,18 +774,18 @@ function createFoley() {
     try {
       const decoder = new window.OfflineAudioContext(1, 1, rate);
       ready = Promise.all([
-        loadClip(decoder, "paper", .8, .105),
+        loadClip(decoder, "paper", .8, .135),
         loadClip(decoder, "stamp", .60, .32),
         loadClip(decoder, "stamp_approve", .24, .32),
         loadClip(decoder, "stamp_reject", .24, .32),
-        loadClip(decoder, "geiger", .018, .13),
-        loadClip(decoder, "geiger_tick", .018, .13),
+        loadClip(decoder, "geiger", .018, .103),
+        loadClip(decoder, "geiger_tick", .018, .103),
         loadClip(decoder, "alarm_soft", .5, .074),
-        loadClip(decoder, "radio", 1.5, .12)
+        loadClip(decoder, "radio", 1.5, .145)
       ]).then(async () => {
         // Keep only one long stereo decode in memory at a time.
-        await loadClip(decoder, "ambience", 45, .032, 20);
-        await loadClip(decoder, "music", 120, .045, 60);
+        await loadClip(decoder, "ambience", 45, .026, 20);
+        await loadClip(decoder, "music", 120, .031, 60);
         return [...clips.keys(), ...beds.keys()];
       });
     } catch { /* Playback still works in browsers without offline decoding. */ }
@@ -789,14 +807,32 @@ function createFoley() {
   }
 
   function silence(sources) {
-    for (const source of sources.values()) {
+    for (const { source, level } of sources.values()) {
       try {
         source.onended = null;
         source.disconnect();
         source.stop();
+        level?.disconnect();
       } catch { /* Already silent. */ }
     }
     sources.clear();
+  }
+
+  // Bring the machinery forward while withdrawing the music. Leave the
+  // paper, counter and decision cues independent of air quality.
+  function bedLevel(name) {
+    return 1 + (name === "ambience" ? .12 : -.12) * airStage;
+  }
+
+  function setAir(value) {
+    const next = value <= 25 ? 2 : value <= 50 ? 1 : 0;
+    if (next === airStage) return;
+    airStage = next;
+    for (const [name, { level }] of loops) {
+      // Exponential approach, 95% of the change in 1.2 seconds.
+      try { level.gain.setTargetAtTime(bedLevel(name), context.currentTime, .4); }
+      catch { /* A closed audio context must not interrupt scoring. */ }
+    }
   }
 
   function syncLoops() {
@@ -806,11 +842,14 @@ function createFoley() {
       if (loops.has(name)) continue;
       try {
         const source = context.createBufferSource();
+        const level = context.createGain();
+        level.gain.value = bedLevel(name);
         source.buffer = buffer;
         source.loop = true;
-        source.connect(context.destination);
+        source.connect(level);
+        level.connect(context.destination);
         source.start();
-        loops.set(name, source);
+        loops.set(name, { source, level });
       } catch { /* Short effects remain available if a background track fails. */ }
     }
   }
@@ -868,14 +907,15 @@ function createFoley() {
         cache.set(key, buffer);
       }
       const source = context.createBufferSource();
+      const effect = { source };
       source.buffer = cache.get(key);
       source.onended = () => {
-        playing.delete(source);
+        playing.delete(effect);
         if (key === "preview" && paused) suspendOutput();
       };
       source.connect(context.destination);
       source.start();
-      playing.add(source);
+      playing.add(effect);
     } catch { /* An unavailable output must not interrupt a decision. */ }
   }
 
@@ -974,8 +1014,8 @@ function createFoley() {
         if (paused) suspendOutput();
       }
     },
-    ready, unlock, preview, paper, scan, stamp, radio, desk, pause, resume,
-    stop() { atDesk = false; stopAll(); }
+    ready, unlock, preview, paper, scan, stamp, radio, desk, setAir, pause, resume,
+    stop() { atDesk = false; airStage = 0; stopAll(); }
   };
 }
 
@@ -1415,7 +1455,8 @@ function drawBook() {
 
 function drawCounters() {
   const air = state.airQuality;
-  document.body.dataset.air = air <= 25 ? "critical" : air < 50 ? "warning" : "normal";
+  audio.setAir(air);
+  document.body.dataset.air = air <= 25 ? "critical" : air <= 50 ? "warning" : "normal";
   $("airMeter").setAttribute("aria-valuenow", air);
   text("airValue", air + "%");
   $("airFill").style.width = air + "%";
@@ -1562,11 +1603,24 @@ function bulletin(s) {
   if (s.day === 5 && bribe) return t("bribeYes");
   return t("radio" + s.day);
 }
+function drawShiftBrief(panel) {
+  const brief = shiftBrief(state, panel === "report");
+  $(panel + "Endless").hidden = !brief;
+  const dialogId = panel === "radio" ? "radio-bulletin" : "day-report";
+  const description = panel === "radio" ? "radio-text" : "report-note";
+  $(dialogId).setAttribute("aria-describedby", brief ? description + " " + panel + "Endless" : description);
+  if (!brief) return;
+  if (panel === "report") text("reportLimitLabel", brief.label);
+  text(panel + "Limit", brief.limit);
+  text(panel + "BestDay", brief.bestDay);
+  text(panel + "BestCorrect", brief.bestCorrect);
+}
 function showBulletin() {
   phase = "radio";
   $("console").inert = true;
   text("radio-date", (state.endless ? "∞ " : "") + t("dayNumber", state.day) + "  /  " + dateLabel(state.day));
   text("radio-text", bulletin(state));
+  drawShiftBrief("radio");
   $("radio-bulletin").hidden = false;
   focusOn("begin-shift");
   audio.radio();
@@ -1661,6 +1715,7 @@ function showReport() {
   if (!state.endless && !failed && state.day === DAYS.length) return showFinal();
   $("day-report").hidden = false;
   $("day-report").classList.toggle("failed", failed);
+  drawShiftBrief("report");
   text("report-title", t(toxic ? "airFail" : failed ? "reportFail" : "report"));
   text("report-subtitle", (state.endless ? "∞ " : "") + t("dayNumber", state.day) + "   /   " + dateLabel(state.day));
   text("report-correct", state.correct);
@@ -1677,7 +1732,7 @@ function showReport() {
     : state.endless ? t(state.airQuality === 100 ? "fullAir" : "endlessNext", Math.min(10, 100 - state.airQuality))
     : t(["tomorrow","curfew","shortage","shutdown"][state.day-1]);
   text("report-note", state.endless && failed && !toxic
-    ? t("endlessResult", totals(state).correct, state.bestEndlessDay, state.bestEndlessCorrect) : note);
+    ? t("endlessResult", totals(state).correct) : note);
   text("restart-label", t(failed ? "restart" : "next"));
   focusOn("restart");
 }

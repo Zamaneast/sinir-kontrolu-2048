@@ -1,6 +1,6 @@
 # Border Control: 2048 · Steamworks inceleme notları
 
-**v1.1.0 · Gönderim öncesi taslak.** [Steamworks içerik anketini](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) doldururken yanıtları gönderilecek Windows paketi, mağaza sayfası ve fragmanla karşılaştır. Genel içerik ve yetişkin içeriği bölümlerinde tüm dosyaları değerlendir. Oyunda kıyamet sonrası bir sığınak, radyasyon riski, sığınak havasının kirlenmesi, geçiş reddi, kıtlık, rüşvet, insani istisnalar ve iflas temaları var. Dördüncü gün kontrol masasındaki ışık 1,3 saniye hafifçe dalgalanır. Hareketi azaltma tercihinde yalnızca sabit bir ton değişimi görülür.
+**v1.1.1 · Gönderim öncesi taslak.** [Steamworks içerik anketini](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) doldururken yanıtları gönderilecek Windows paketi, mağaza sayfası ve fragmanla karşılaştır. Genel içerik ve yetişkin içeriği bölümlerinde tüm dosyaları değerlendir. Oyunda kıyamet sonrası bir sığınak, radyasyon riski, sığınak havasının kirlenmesi, geçiş reddi, kıtlık, rüşvet, insani istisnalar ve iflas temaları var. Dördüncü gün kontrol masasındaki ışık 1,3 saniye hafifçe dalgalanır. Hareketi azaltma tercihinde yalnızca sabit bir ton değişimi görülür.
 
 ## Kayıt ve başarım kapsamı
 
@@ -21,8 +21,8 @@ Arayüz, 30 karakter portresi, sığınak, amblem ve harfler projeye özgü SVG,
 
 ## Ses ve lisans kayıtları
 
-Bu sürümdeki altı MP3, Teknik Yönetmen (Grok Bot) tarafından proje için oluşturuldu. Üretim beyanı, kullanılan yazılımlar, dosya özetleri ve ölçümler [ses kaynakları kaydında](../audio/LICENSES.md) bulunur. Önceden üretilmiş içerik beyanına bu efektleri, ortam sesini ve müziği dahil et.
+1.1.0 sürümünde eklenen altı MP3, Teknik Yönetmen (Grok Bot) tarafından proje için oluşturuldu. Bu bakım sürümünde dosyalar aynı kaldı. Oyun, ortam sesi ve müzik seviyelerini HAVA değerine göre ayarlar. Üretim beyanı, kullanılan yazılımlar, dosya özetleri ve ölçümler [ses kaynakları kaydında](../audio/LICENSES.md) bulunur. Önceden üretilmiş içerik beyanına bu efektleri, ortam sesini ve müziği dahil et.
 
 Oyun ve 54 saniyelik fragman kısa efektler için Web Audio veya ses listesindeki MP3 kayıtlarını kullanır. Masada etkinse ortam sesi ve müzik döngüleri de fragmana girer. Dört kısa efekt ile iki döngünün kaynağını ve dağıtım izinlerini son sürümdeki `audio/manifest.js` ve [sürüm listesi](RELEASE_MANIFEST.json) ile karşılaştır. Eksik kısa efektleri Web Audio üretir.
 
-Her yeni ses için [ses kılavuzunu](../audio/README.md) izle. `audio/LICENSES.md` içinde dosya adını, eser sahibini, kaynak adresini, lisans adını ve sürümünü, edinme tarihini, değişiklikleri ve gerekli atıfları kaydet. Özel belgeleri açık depoya koyma. Oyunda, fragmanda ve herkese açık depoda dağıtım izinlerini ayrı ayrı doğrula. `audio/manifest.js` dosyası ses verisini de içerir. Yayın öncesinde ses listesini ve bu beyanı son paketle karşılaştır.
+Her yeni ses için [ses kılavuzunu](../audio/README.md) izle. `audio/LICENSES.md` içinde dosya adını, eser sahibini, kaynak adresini, lisans adını ve sürümünü, edinme tarihini, değişiklikleri SHA-256 değerini ve gerekli atıfları kaydet. Özel belgeleri açık depoya koyma. Oyunda, fragmanda ve herkese açık depoda dağıtım izinlerini ayrı ayrı doğrula. `audio/manifest.js` dosyası ses verisini de içerir. Yayın öncesinde ses listesini ve bu beyanı son paketle karşılaştır.

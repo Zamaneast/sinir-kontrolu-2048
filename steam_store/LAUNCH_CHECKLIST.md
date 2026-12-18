@@ -1,41 +1,48 @@
 # Sınır Kontrolü: 2048 · Yayın kontrol listesi
 
-**v1.1.0 · Windows x64**
+**v1.1.1 · Windows x64**
 
-Bu sürümde iki oyun modu, HAVA göstergesi ve ayrı kayıtlar var. [Oyuncu desteğini](SUPPORT_FAQ.md) son paketle karşılaştır. Steam mağaza yayını henüz yapılmadı. Her kutuyu ilgili testi veya işlemi tamamladığında işaretle.
+Bu bakım sürümünde HAVA uyarılarını, ses dengesini ve Sonsuz Nöbet’te gün geçişlerini kontrol et. [Oyuncu desteğini](SUPPORT_FAQ.md) son paketle karşılaştır. Steam mağaza yayını henüz yapılmadı. Her kutuyu yalnız ilgili işlem bitince işaretle.
 
-Kaynak klasöründe Node.js 24 ile sırayla `node scripts/shift.test.cjs`, `node scripts/release-check.cjs` ve `node scripts/distribution-check.test.cjs` çalıştır. Üç komut da 0 koduyla bitmeli. Windows, fragman ve GitHub yayın iş akışları aynı kontrolleri yapar.
+Kaynak klasöründe Node.js 24 ile sırayla `node scripts/shift.test.cjs`, `node scripts/release-check.cjs` ve `node scripts/distribution-check.test.cjs` çalıştır. Üç komut da 0 koduyla bitmeli. Windows, fragman ve GitHub yayın iş akışları aynı kontrolleri yapar. Fiziksel cihaz testi ve kulakla son miks kontrolü için ayrı sonuç kaydı gerekir.
 
 - [ ] **Sesi dene.** Başlıkta, masada ve Esc menüsünde Tab ile ses düğmesine gel. Enter ve Boşluk tuşlarını iki dilde de dene. Sesi açarken tek bir tık duyulmalı. Düğmenin adı ve basılı durumu değişmeli. Duraklatılmış vardiya beklemeye devam etmeli.
 
-## 1. Düşük donanımlı Windows 10 ve 11 x64 cihazlarında beş kontrol
+## 1. İmzasız Windows EXE’sini fiziksel, düşük donanımlı cihazda dene
 
-- [ ] **Dosyayı doğrula.** [GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.0) `Border-Control-2048-1.1.0-Windows-x64.zip` ve `SHA256SUMS.txt` dosyalarını indir. PowerShell’de `Get-FileHash` ile önce arşivi, sonra çıkarılan EXE’yi ve manifesti listedeki SHA-256 değerleriyle karşılaştır. Eşleşmezse dur.
-- [ ] **İlk açılışı dene.** Paket imzasız. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) uyarısı çıkarsa metni ve sürümü kaydet. Uyarıyı atlama veya korumayı kapatma. Engellenen cihazda testi durdur ve imzalı paketle yeniden dene.
-- [ ] **Performansı ölç.** İşletim sistemi, işlemci, grafik birimi ve RAM'i kaydet. 1280 × 720 ve 1920 × 1080'de soğuk açılış süresini, en yüksek bellek ve disk kullanımını ölç. [Gereksinim tahminlerini](STEAM_LISTING.md) gerçek sonuçlarla güncelle.
+- [ ] **Dosyayı doğrula.** [GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.1) `Border-Control-2048-1.1.1-Windows-x64.zip` ve `SHA256SUMS.txt` dosyalarını indir. PowerShell’de `Get-FileHash` ile önce arşivi, sonra çıkarılan EXE’yi ve manifesti listedeki SHA-256 değerleriyle karşılaştır. Eşleşmezse dur.
+- [ ] **İlk açılışı dene.** Düşük donanımlı fiziksel Windows 10 ve 11 x64 cihazlarda imzasız `Border Control 2048.exe` dosyasını ayrı test profiliyle aç. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) uyarısı çıkarsa metni ve sürümü kaydet. Uyarıyı atlama veya korumayı kapatma. Engellenen cihazda testi durdur ve imzalı paketle yeniden dene.
+- [ ] **Performansı ölç.** Test tarihini, EXE’nin SHA-256 değerini, Windows sürümünü, işlemciyi, grafik birimini ve RAM’i kaydet. 1280 × 720 ve 1920 × 1080'de soğuk açılış süresini, en yüksek bellek ve disk kullanımını ölç. Vardiya geçişlerinde takılma, ses kesilmesi veya gecikme varsa adımlarını yaz. [Gereksinim tahminlerini](STEAM_LISTING.md) gerçek sonuçlarla güncelle.
 - [ ] **Bir vardiyayı tamamla.** Beş günde 30 başvuruyu incele. Her sabah telsiz bültenini Enter ile veya tek tıkla geç. Kısa paraziti, taramayı, iki damgayı ve günlük 20 kredi giderini doğrula. [Hatasız karar dizileriyle](../README.md#hızlı-doğrulama) 40, 80, 120, 160 ve 200 kredi ile Örnek Memur rütbesini bekle. Türkçe ve İngilizce ipuçlarını, sesi, Esc ve tam ekranı dene. Dördüncü gün ışık 1,3 saniye hafifçe dalgalanmalı. Azaltılmış harekette yalnız sabit ton değişimini görmelisin.
 - [ ] **Kaydı geri yükle.** İkinci bir vardiyada bir karardan sonra uygulamayı kapatıp aç. Devam Et ile sıradaki belgeyi, bakiyeyi ve dil tercihini kontrol et. Sıfırla ile ilk güne dön. İlk gün iki yanlış ve dört doğru kararla −10 kredi, iflas ve yeniden başlatmayı doğrula. Varsa eski üçüncü gün kaydından dördüncü güne geç. Bilinmeyen geçmiş seçimlere sonuç atanmamalı.
 
 ### Hava ve Sonsuz Nöbet
 
-- [ ] İki modda da 100 hava puanıyla başla. Hatalı onayda 25 puan düşmeli, hatalı rette hava aynı kalmalı. Her sabah 10 puan eklenmeli. Üst sınır 100. Gösterge 50’nin altında kehribar rengine, 25 ve altında kırmızıya dönmeli.
+- [ ] İki modda da 100 hava puanıyla başla. Hatalı onayda 25 puan düşmeli, hatalı rette hava aynı kalmalı. Her sabah 10 puan eklenmeli. Üst sınır 100. Gösterge 50 ve altında kehribar rengine, 25 ve altında kırmızıya dönmeli. Her iki çözünürlükte kritik uyarının rakamlarını ve etiketini oku. Renk dışında yüzde değeri de görünmeli.
 - [ ] Hikâyede ilk günü hatasız geçir. İkinci gün altı başvuruyu da onayla. Üçüncü güne 35 hava puanıyla başla ve ilk iki başvuruyu onayla. **Sığınak Kirlendi / Bunker Contaminated** sonucu hemen açılmalı ve sicile bir kez eklenmeli.
 - [ ] Ana menüden ve beş günlük finalden **Sonsuz Nöbet**’e gir. Günde altı kişiyi incele. 30 kişi bitmeden sıra tekrarlanmamalı. Kademeli kuralları ve 20 kredilik günlük gideri kontrol et. Dördüncü gün sınır 2,9 mSv olmalı. Her gün 0,1 mSv düşüp 2,0 mSv’de sabitlenmeli. Kasa eksiye veya hava sıfıra indiği anda nöbet bitmeli. Bu modda başarım açılmamalı.
+- [ ] Sabah bültenindeki **Doz Sınırı** ile kitapçığı karşılaştır. İlk gün **Yok**, ikinci ve üçüncü gün 3,0 mSv olmalı. Gün sonunda **Yarın Sınır** değerinin ertesi sabah doğru devredildiğini doğrula. İflas veya kirlenme raporunda son günün sınırını bekle. **En İyi Gün** ve **En Çok Doğru** iki ekranda da doğru görünmeli. Türkçe ve İngilizceyi kontrol et.
 - [ ] Menüye dön, iki kaydı ayrı ayrı sürdür. Esc menüsünden birini sıfırlayıp diğerinin ilerlemesini ve Sonsuz Nöbet rekorlarını doğrula. Sicilde ∞ işaretini ve uygulamayı yeniden açınca en iyi gün ile doğru karar sayısını kontrol et.
 
 ### Yerel başarımlar ve geçmiş
 
 - [ ] **Paneli dene.** Başlık ve Esc menülerinden **Başarımlar (X/8)** panelini aç. [Sekiz tanımı](ACHIEVEMENTS.json) iki dilde karşılaştır. Enter ve Boşluk ile düğmeleri etkinleştir. Bildirimler alt durum şeridinde sırayla üçer saniye görünmeli. Kitapçık, karar gerekçesi ve düğmeler okunur kalmalı. Hareketi azaltma ayarını da dene.
 - [ ] **Arşivi doğrula.** Altı vardiya bitir. **Son 5 Vardiya** sekmesinde yalnızca son beş kaydın tarih, gün, kasa, doğru ve yanlış sayıları, rüşvet durumu ve rütbesini kontrol et. Normal sıfırlama ve uygulamayı yeniden açma arşivi korumalı.
-- [ ] **Kayıt aktarımını ve silmeyi sına.** Ayrı bir test profilinde v0.2–1.0.2 kayıtlarının aktarımını dene. Hava alanı eksikse ilk değer 100 olmalı. Eski kayıtta tarama kanıtı yoksa **Geiger Gözcüsü** açılmamalı. Yeni oyunda yüksek dozu ölçüp reddederek başarımı doğrula. Panelde **Tüm Verileri ve Başarımları Sil** seçeneğinden önce vazgeç, ardından yeniden açıp onayla. İki kayıt ve rekorlar silinmeli. Yalnız dil ve ses tercihleri kalmalı.
+- [ ] **Kayıt aktarımını ve silmeyi sına.** Ayrı bir test profilinde v0.2–1.1.0 kayıtlarının aktarımını dene. Hava alanı eksikse ilk değer 100 olmalı. Mevcut hava değeri ve iki modun kayıtları korunmalı. Eski kayıtta tarama kanıtı yoksa **Geiger Gözcüsü** açılmamalı. Yeni oyunda yüksek dozu ölçüp reddederek başarımı doğrula. Panelde **Tüm Verileri ve Başarımları Sil** seçeneğinden önce vazgeç, ardından yeniden açıp onayla. İki kayıt ve rekorlar silinmeli. Yalnız dil ve ses tercihleri kalmalı.
 
 **Ek senaryolar** · İnsani istisnayı onaylayınca 15 kredi ceza alıp ertesi sabah olumlu haber aldığını doğrula. Rüşveti kabul edince kasa 10 kredi artmalı, yanlış sayısı yükselmeli ve disiplin notu düşmeli. Vardiya notunu kontrol et. Hava tükenmeden 30 kararda üç yanlış ve rüşvet yoksa Örnek Memur, rüşvet varsa Şüpheli Nöbetçi, dört yanlışta Sınır İhlali bekle.
 
-## 2. İsteğe bağlı ses kayıtları
+## 2. Ses seviyelerini ölç ve son miksi kulakla kontrol et
+
+- [ ] **Ölçümleri kaydet.** [Kaynak ölçümlerini](../audio/LICENSES.md) son oyunun çıkışıyla ayrı değerlendir. Aynı çıkış ayarında masadaki ortam sesi, müzik ve kısa efektler birlikte çalarken HAVA 100, 50 ve 25 için tepe seviyesini ve ortalama düzeyi ölç. Ölçüm aracını, birimi, örnek süresini ve varsa kırpılmayı kaydet.
+- [ ] **Son miksi kulakla dinle.** Fiziksel Windows cihazında aynı EXE’yi önce kulaklıkla, sonra hoparlörle dene. İlk gün üst üste beş onay ver. Dördüncü onayda HAVA 50’ye, beşincide 25’e iner. Her eşikte karar öncesi ve sonrası birkaç saniye dinle. Ortam sesi ile müzik yumuşak geçiş yapmalı. Kâğıt, telsiz, iki damga ve düşük/yüksek doz tıkırtıları ayırt edilebilmeli.
+- [ ] **Kesintileri ara.** Masada 100 saniyeden uzun bekleyerek her iki döngünün birleşimlerini dinle. Esc ile duraklat, geri dön ve sesi kapatıp aç. Patlama, ani seviye sıçraması, bozulma veya istenmeyen kesinti varsa cihazı ve adımı kaydet. İki dinleme sonucunu da tarihle birlikte yaz.
+
+### Ses kaynaklarını doğrula
 
 - [ ] Ticari kullanıma ve dağıtıma izin veren kayıtların kaynağını, lisansını ve gerekli atıfları sakla. MP3 ve gömülü veriyi açık depoda paylaşma hakkını ayrıca doğrula.
-- [ ] [Ses kılavuzuna](../audio/README.md) göre `audio/` klasörüne dört kısa efekt (`paper.mp3`, `stamp.mp3`, `geiger.mp3`, `radio.mp3`) ve iki döngü (`ambience.mp3`, `music.mp3`) ekle. Kısa efektler en fazla 256 KiB ve 4 saniye olmalı. Ortam sesi 20–45 saniye ve en fazla 2 MiB, müzik 60–120 saniye ve en fazla 5 MiB olmalı.
-- [ ] Proje kökünde `node audio/prepare.cjs`, `node scripts/build-release-bundle.cjs` ve `node scripts/release-check.cjs` çalıştır. `RELEASE_MANIFEST.json` içindeki dosyaları seçtiğin kayıtlarla karşılaştır. Çıktıdaki üst sınır eski efekt adlarını da içerir. Altı yeni dosyayı kullandığında altı etkin kayıt bekle. Masada iki döngüyü, tek seferlik efektleri, sessiz modu ve eksik efektler için Web Audio yedeğini dene. Web için `audio/manifest.js` dosyasını güncelle. Windows derlemesinde aynı MP3 kaynakları bulunmalı. Yeni EXE ile ilk bölümdeki testleri tekrarla.
+- [ ] [Ses kılavuzuna](../audio/README.md) göre `audio/` klasöründeki dört kısa efekt (`paper.mp3`, `stamp.mp3`, `geiger.mp3`, `radio.mp3`) ve iki döngü (`ambience.mp3`, `music.mp3`) için [kaynak beyanını](../audio/LICENSES.md) ve SHA-256 değerlerini kontrol et. Kısa efektler en fazla 256 KiB ve 4 saniye olmalı. Ortam sesi 20–45 saniye ve en fazla 2 MiB, müzik 60–120 saniye ve en fazla 5 MiB olmalı.
+- [ ] Ses kaynakları değiştiyse önce beyanı ve özetleri güncelle. Sonra proje kökünde `node audio/prepare.cjs`, `node scripts/build-release-bundle.cjs` ve `node scripts/release-check.cjs` çalıştır. `RELEASE_MANIFEST.json` içindeki dosyaları seçtiğin kayıtlarla karşılaştır. Çıktıdaki üst sınır eski efekt adlarını da içerir. Bu sürümde altı etkin kayıt bekle. Masada iki döngüyü, tek seferlik efektleri, sessiz modu ve eksik efektler için Web Audio yedeğini dene. Web için `audio/manifest.js` dosyasını güncelle. Windows derlemesinde aynı MP3 kaynakları bulunmalı. Yeni EXE ile ilk bölümdeki testleri tekrarla.
 
 ## 3. Steamworks hesabını ve uygulamayı hazırla
 

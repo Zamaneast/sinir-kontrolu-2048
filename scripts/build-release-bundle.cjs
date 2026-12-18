@@ -9,7 +9,7 @@ const { checkPng, checkJpeg } = require("./check-image.cjs");
 const { generateManifest } = require("../audio/prepare.cjs");
 
 const root = path.resolve(__dirname, "..");
-const version = "1.1.0";
+const version = "1.1.1";
 const manifestFile = "steam_store/RELEASE_MANIFEST.json";
 const awardIds = [
   "FIRST_SHIFT", "CLEAN_HANDS", "BRIBE_TAKER", "MERCIFUL_GUARD",

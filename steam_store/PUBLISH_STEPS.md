@@ -1,18 +1,22 @@
-# Border Control 2048 · v1.1.0 · Steam yayın adımları
+# Border Control 2048 · v1.1.1 · Steam yayın adımları
 
-## 1. Windows paketini beş dakikada dene
+## 1. İmzasız Windows EXE’sini fiziksel cihazda dene
 
-Önce proje kökünde sırayla `node scripts/shift.test.cjs`, `node scripts/release-check.cjs` ve `node scripts/distribution-check.test.cjs` çalıştır. [Destek sayfasını](SUPPORT_FAQ.md) ve bağlantılarını kontrol et.
+Önce proje kökünde sırayla `node scripts/shift.test.cjs`, `node scripts/release-check.cjs` ve `node scripts/distribution-check.test.cjs` çalıştır. [Destek sayfasını](SUPPORT_FAQ.md) ve bağlantılarını kontrol et. GitHub Actions tamamlandıktan sonra aşağıdaki iki testi ayrıca yap. Sonuçlar kaydedilene kadar kutuları açık bırak.
 
-[GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.0) Windows x64 ZIP’ini ve `SHA256SUMS.txt` dosyasını indir. PowerShell’de `Get-FileHash .\Border-Control-2048-1.1.0-Windows-x64.zip` sonucunu listedeki ZIP özetiyle karşılaştır. Eşleşirse arşivi çıkar ve EXE’yi de aynı şekilde doğrula.
+[GitHub sürümünden](https://github.com/Zamaneast/sinir-kontrolu-2048/releases/tag/v1.1.1) Windows x64 ZIP’ini ve `SHA256SUMS.txt` dosyasını indir. PowerShell’de `Get-FileHash .\Border-Control-2048-1.1.1-Windows-x64.zip` sonucunu listedeki ZIP özetiyle karşılaştır. Eşleşirse arşivi çıkar ve EXE’yi de aynı şekilde doğrula.
 
-- **0–1 dk** · Windows 10/11’de imzasız `Border Control 2048.exe` dosyasını aç. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) engellerse uyarıyı kaydet ve testi durdur. Korumayı kapatma.
-- **1–3 dk** · Ayrı test profilinde dili değiştir, telsizi Enter ile geç. Geiger’i, sesi ve iki damgayı dene. İlk günü `A D A D D A` ile bitirince 40 kredi ve 100 hava puanı kalmalı.
-- **3–5 dk** · İkinci güne geç, Esc ile sicili aç, tam ekranı dene. Ana menüden Sonsuz Nöbet’e gir. Uygulamayı kapatıp aç. Dil, iki modun ilerlemesi ve ilk başarımı kontrol et. [Donanım denetimlerini](LAUNCH_CHECKLIST.md) ayrıca tamamla.
+- [ ] **Düşük donanım testi.** Düşük donanımlı fiziksel Windows 10 ve 11 x64 cihazlarda ilk beş dakikayı aşağıdaki sırayla dene. Cihaz özelliklerini, Windows sürümünü, EXE özetini, soğuk açılış süresini, en yüksek bellek ve disk kullanımını kaydet. 1280 × 720 ve 1920 × 1080’de kritik HAVA yüzdesini, gün geçişlerini ve tarama tepkisini kontrol et.
 
-## 2. İsteğe bağlı sesler
+  - **0–1 dk** · Windows 10/11’de imzasız `Border Control 2048.exe` dosyasını aç. [SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) engellerse uyarıyı kaydet ve testi durdur. Korumayı kapatma.
+  - **1–3 dk** · Ayrı test profilinde dili değiştir, telsizi Enter ile geç. Geiger’i, sesi ve iki damgayı dene. İlk günü `A D A D D A` ile bitirince 40 kredi ve 100 hava puanı kalmalı.
+  - **3–5 dk** · İkinci güne geç, Esc ile sicili aç, tam ekranı dene. Ana menüden Sonsuz Nöbet’e gir. Uygulamayı kapatıp aç. Dil, iki modun ilerlemesi ve ilk başarımı kontrol et. [Donanım denetimlerini](LAUNCH_CHECKLIST.md) ayrıca tamamla.
 
-Oyun Web Audio ile hazır. Sesleri değiştireceksen dağıtım hakkı olan dört kısa efekt ve iki döngüden oluşan [MP3 paketini](../audio/README.md) kaynak kopyasının `audio/` klasörüne koy. Kaynak ve lisansı kaydet. Etkin ortam sesi ve müzik fragmana da girer. Proje kökünde sırayla `node audio/prepare.cjs`, `node scripts/build-release-bundle.cjs` ve `node scripts/release-check.cjs` çalıştır. Değişiklik için yeni Windows paketi üret ve yeniden test et. Mevcut EXE değişmez.
+## 2. Son miksi kulakla kontrol et
+
+- [ ] **Dinleme testi.** Fiziksel cihazda imzasız EXE’yi kulaklık ve hoparlörle ayrı ayrı dinle. İlk gün ilk beş kişiyi onayla. Dördüncü ve beşinci kararlarda HAVA 50’ye ve 25’e inerken ortam sesi ve müzik hafifçe değişmeli. İki eşikte de kısa efektler ve Geiger tıkırtıları seçilebilmeli. Masada 100 saniyeden uzun bekle, döngü birleşimlerinde ani ses veya kesinti olup olmadığını dinle. Çıkış ayarını, cihazı, tarihi ve sonucu [ses ölçümleriyle](LAUNCH_CHECKLIST.md) birlikte kaydet.
+
+Dört efekt ve iki stereo döngü [ses kaynakları kaydında](../audio/LICENSES.md) belgelenmiştir. Dosya değişirse [ses kılavuzuna](../audio/README.md) uygun kayıtları `audio/` klasörüne koy. Kaynak, izin ve SHA-256 bilgilerini güncelle. Etkin ortam sesi ve müzik fragmana da girer. Proje kökünde sırayla `node audio/prepare.cjs`, `node scripts/build-release-bundle.cjs` ve `node scripts/release-check.cjs` çalıştır. Yeni Windows paketi üret ve yeniden test et.
 
 ## 3. Steamworks ve Windows yüklemesi
 

@@ -28,23 +28,27 @@ svg{display:block}
 .steel::before,.paper::before,.workspace::before,.stamp-button::before,#scan::before{
   content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);opacity:.35;mix-blend-mode:overlay;border-radius:inherit
 }
-.topbar{z-index:2;display:flex;align-items:center;padding:0 19px;gap:15px;box-shadow:inset 0 2px #51564c,inset 0 -3px #141815,0 5px 11px #08070570;border-bottom:1px solid #84664b}
+/* Keep the readouts above both the alarm vignette and the fault flash. */
+.topbar{z-index:4;display:flex;align-items:center;padding:0 19px;gap:15px;box-shadow:inset 0 2px var(--air-wire,#51564c),inset 0 -3px #141815,0 5px 11px #08070570;border-bottom:1px solid #84664b}
+.topbar.steel{background:linear-gradient(105deg,#2d3431,#212623 35%,#242825 70%,#191f1d)}
+.topbar::before{z-index:-1;opacity:.2}
 .brand{display:flex;align-items:center;gap:12px}
 .brand svg{width:50px;height:53px;color:#d79855;filter:drop-shadow(0 2px #171912)}
 h1,.doc-header h2,.rulebook h2,.stamp-button,#scan,.sheet h2{font-family:var(--bold);font-weight:900}
 .brand h1{font-size:23px;letter-spacing:.1px;text-shadow:0 2px #171912}
-.brand h1 span{color:#e0a560}
-.brand p{font:700 11.5px var(--type);letter-spacing:1.55px;margin-top:4px;color:#b8b7a8}
+.brand h1 span{color:#ffc579}
+.brand p{font:700 12px var(--type);letter-spacing:1.55px;margin-top:4px;color:#d7d8c9}
 .metrics{flex:1;display:grid;grid-template-columns:1.23fr .88fr 1.08fr 1.05fr 1.04fr}
 .metrics>div{border-left:1px solid #121614;box-shadow:inset 1px 0 #ffffff20;padding:0 7px 0 13px;white-space:nowrap}
-.metrics small{display:block;color:#c7c6b8;margin-bottom:5px;letter-spacing:.6px}
+.metrics small{display:block;color:#e1e1d3;margin-bottom:5px;letter-spacing:.6px}
 .metrics strong{display:block;font:700 25px/1 var(--type);letter-spacing:1px;text-shadow:0 2px #151716}
 .metrics b{font-weight:700}
-.metrics i,.metrics em{font:700 18px var(--type);opacity:.73}
+.metrics i,.metrics em{font:700 18px var(--type)}
 .metrics em{font-size:16px}
 .gold{color:var(--amber)}.green{color:var(--green)}.red{color:var(--red)}
+.metrics{--amber:#ffc881;--green:#b6e5ae;--red:#ffab99}
 .settings{display:flex;gap:10px}
-.settings button{display:flex;align-items:center;justify-content:center;gap:6px;height:39px;background:linear-gradient(#414740,#303531);box-shadow:0 3px #0f1211,0 0 0 2px #141917,inset 0 1px #717465;color:#e5dfc9;font:700 13px var(--type)}
+.settings button{display:flex;align-items:center;justify-content:center;gap:6px;height:39px;background:linear-gradient(#343d37,#272d29);box-shadow:0 3px #0f1211,0 0 0 2px #141917,inset 0 1px #717465;color:#f4ecd6;font:700 13px var(--type)}
 .settings svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.9;fill:none}
 #sound{width:122px}
 #reset{width:39px}
@@ -299,7 +303,8 @@ html:lang(tr) .language span:first-child,html:lang(en) .language span:last-child
 .brand p{letter-spacing:1.15px}
 .settings{gap:9px}
 #pause{width:42px}
-#lang{width:79px;color:#c5c8bb;gap:7px;font-size:14px}
+#lang{width:79px;color:#dfe0d6;gap:7px;font-size:14px}
+html:lang(tr) #lang span:first-child,html:lang(en) #lang span:last-child{color:#ffce82}
 #sound{width:125px}
 .tally i{font-style:normal}
 .tally>span+span b{color:#863222}
@@ -440,13 +445,13 @@ html:lang(tr) .language span:first-child,html:lang(en) .language span:last-child
 @keyframes award-in{from{opacity:0;translate:5px 0}to{opacity:1;translate:0 0}}
 
 /* Filter gauge and steady edge light. Leave the decision rail and paper unobscured. */
-#console{--air-color:#abdec1}
-body[data-air="warning"] #console{--air-color:#ffc077;--air-halo:#ef95252b}
-body[data-air="critical"] #console{--air-color:#ff957b;--air-halo:#ef492a47}
-#airMeter{display:grid;grid-template-columns:1fr auto;align-content:space-between;align-items:center;padding-right:3px;color:var(--air-color)}
-#airMeter small{display:flex;align-items:center;gap:4px;margin:0;color:inherit;font-size:13px}
+#console{--air-color:#b5efd1}
+body[data-air="warning"] #console{--air-color:#ffce81;--air-wire:#d28b38;--air-halo:#ef95252b}
+body[data-air="critical"] #console{--air-color:#ffae9f;--air-wire:#db6047;--air-halo:#ef492a47}
+#airMeter{display:grid;grid-template-columns:1fr auto;column-gap:6px;align-content:space-between;align-items:center;padding:0 3px 0 10px;color:var(--air-color)}
+#airMeter small{display:flex;align-items:center;gap:4px;margin:0;color:inherit;font-size:14px}
 #airMeter svg{width:18px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
-#airValue{font-size:18px;letter-spacing:0}
+#airValue{font-size:20px;letter-spacing:0}
 .air-track{grid-column:1/-1;position:relative;height:14px;margin:5px 0 3px;background:#141b18;
   box-shadow:0 1px #596257,0 -1px #101412,inset 0 1px 3px #090b0b}
 #airFill{display:block;width:100%;height:100%;background:linear-gradient(#fff2,#10181326),currentColor}
@@ -456,6 +461,17 @@ body[data-air="critical"] #console{--air-color:#ff957b;--air-halo:#ef492a47}
   .air-edge{transition:box-shadow .4s ease}
   #airFill{transition:width .3s ease}
 }
+
+/* The receiver and the paper ledger share one row with three readouts. */
+.shift-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;white-space:nowrap;
+  padding:8px 0;font:700 20px/1.15 var(--type);border-block:1px solid var(--rule)}
+.shift-stats div+div{border-left:1px solid var(--rule)}
+.shift-stats dt{font-size:14px;letter-spacing:.65px;margin-bottom:4px}
+#radioEndless{--rule:#79947b;color:#d1e4c4;background:#09171170;margin-top:14px}
+#radioEndless dd{color:#ecffdc}
+#radioEndless div:first-child dd{color:#ffd08c}
+#reportEndless{--rule:#8c7959;color:#30291d;background:#6c58250a;margin-top:9px}
+#reportEndless div:first-child dd{color:#571d10}
 
 /* Endless duty shares the gate terminal and the end-of-shift paperwork. */
 #endlessButton,#finalEndlessButton{display:flex;align-items:center;color:#ecf0db;background:linear-gradient(112deg,#344740,#22332f);

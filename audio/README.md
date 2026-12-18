@@ -15,17 +15,17 @@ Ana menüde, masada ve Esc menüsünde ses düğmesine tıkla veya düğme odakt
 
 ## Kayıt seçimi
 
-Kısa efektler için konuşma, müzik ve arka plan gürültüsü içermeyen kayıtlar seç. Tablodaki ideal süre, baştaki sessizliği çıkardıktan sonra duyulan bölümü gösterir. Dosya tepe seviyeleri, oyunun her efekt için kullandığı seviyeye en yakın tam dBFS değerleridir. Oyun kayıtları çalarken tepe seviyesini ayrıca ayarlar.
+Kısa efektler için konuşma, müzik ve arka plan gürültüsü içermeyen kayıtlar seç. Tablodaki ideal süre, baştaki sessizliği çıkardıktan sonra duyulan bölümü gösterir. Oyun, kayıtları yüklerken tepe seviyelerini ayrı ayrı ayarlar. Tabloda oyun içindeki değerleri görebilirsin.
 
-| Dosya | İdeal süre (sn) | Oynatma sınırı (sn) | Dosya tepe seviyesi (dBFS) | Envato araması | Freesound araması |
+| Dosya | İdeal süre (sn) | Oynatma sınırı (sn) | Oyundaki tepe (dBFS) | Envato araması | Freesound araması |
 | --- | ---: | ---: | ---: | --- | --- |
-| `paper.mp3` | 0,35 | 0,80 | −20 | paper slide on wooden desk | single paper sheet slide |
+| `paper.mp3` | 0,54 | 0,80 | −17,4 | paper slide on wooden desk | single paper sheet slide |
 | `stamp.mp3` | 0,45 | 0,60 | −10 | rubber stamp office | single stamp impact |
-| `geiger.mp3` | 0,012 | 0,018 | −18 | Geiger counter single click | single Geiger pulse |
-| `radio.mp3` | 1,00 | 1,50 | −18 | short radio static | radio squelch |
+| `geiger.mp3` | 0,012 | 0,018 | −19,7 | Geiger counter single click | single Geiger pulse |
+| `radio.mp3` | 1,00 | 1,50 | −16,8 | short radio static | radio squelch |
 | `stamp_approve.mp3` | 0,18 | 0,24 | −10 | heavy rubber stamp on desk | office stamp thud |
 | `stamp_reject.mp3` | 0,15 | 0,24 | −10 | dry metal stamp impact | mechanical stamp clack |
-| `geiger_tick.mp3` | 0,012 | 0,018 | −18 | single Geiger counter click | geiger single tick |
+| `geiger_tick.mp3` | 0,012 | 0,018 | −19,7 | single Geiger counter click | geiger single tick |
 | `alarm_soft.mp3` | 0,25 | 0,50 | −23 | soft warning buzzer short | low error beep |
 
 Belge masaya gelirken kâğıt sesi, bülten açılırken telsiz paraziti duyulur. Onayda `stamp_approve.mp3`, rette `stamp_reject.mp3` önceliklidir. İlgili kayıt yoksa iki işlem de `stamp.mp3` dosyasını kullanır. Geiger kaydı tek tık içersin. `geiger_tick.mp3` varsa oyun bunu, yoksa `geiger.mp3` dosyasını seçer. Oyun bu tıkı 0,68 saniyede normal ölçümde 6 kez, yüksek dozda 22 kez çalar. Alarm yalnızca hatalı karardan sonra duyulur. Doğru kararın sonuç tonu ve ses açma tıkı her zaman Web Audio ile üretilir.
@@ -34,10 +34,14 @@ Belge masaya gelirken kâğıt sesi, bülten açılırken telsiz paraziti duyulu
 
 | Dosya | Süre | En büyük dosya | Oyundaki yaklaşık tepe |
 | --- | --- | --- | --- |
-| `ambience.mp3` | 20–45 saniye | 2 MiB | −30 dBFS |
-| `music.mp3` | 60–120 saniye | 5 MiB | −27 dBFS |
+| `ambience.mp3` | 20–45 saniye | 2 MiB | −31,7 dBFS |
+| `music.mp3` | 60–120 saniye | 5 MiB | −30,2 dBFS |
 
-Ortam sesi ve müzik yalnızca kontrol masasında çalar. Her biri bağımsızdır. Birini eklemek yeterlidir. Bir dosya eksikse ilgili katman sessiz kalır. Esc sırasında döngüler duraklar, masaya dönünce sürer. Rapor ve final açıldığında kapanırlar. Döngüleri başı ve sonu birbirine uyacak şekilde hazırla. Geçişte tık olmaması için oyun iki uca da 80 ms yumuşatma uygular.
+Ortam sesi ve müzik yalnızca kontrol masasında çalar. Bir dosya eksikse ilgili katman sessiz kalır. Esc sırasında döngüler duraklar, masaya dönünce sürer. Rapor ve final açıldığında kapanırlar. Döngüleri başı ve sonu birbirine uyacak şekilde hazırla. Geçişte tık olmaması için oyun iki uca da 3 ms yumuşatma uygular.
+
+HAVA 50 puana düştüğünde ortam sesinin kazancı %12 artar, müziğinki %12 azalır. 25 puanda bu farklar normal seviyeye göre %24 olur. Filtre toparlandığında geçiş tersine işler. Her değişimin %95’i yaklaşık 1,2 saniyede tamamlanır. Belge, telsiz, Geiger ve damga seviyeleri hava kalitesine bağlı olarak değişmez.
+
+Bu sürümdeki 36 ve 96 saniyelik iki döngü 288 saniyede yeniden aynı noktaya gelir. Chrome’da çözülen verilerle ölçülen ortak arka plan seviyesi üç kademede de −39,8 ile −39,7 LUFS arasındadır. Kâğıt ve telsiz yaklaşık −33 LUFS, damga ise −25 LUFS seviyesindedir. Bunlar oyun içi dijital ölçümlerdir. Hoparlör ve kulaklıkla son dinleme için [yayın kontrol listesini](../steam_store/LAUNCH_CHECKLIST.md) kullan.
 
 ## Lisans ve paylaşım
 

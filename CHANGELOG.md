@@ -1,5 +1,19 @@
 # Sınır Kontrolü: 2048 · Border Control: 2048
 
+## v1.1.1 · Ses dengesi ve nöbet bilgileri / Audio balance and shift details
+
+**TR**
+
+- HAVA 50’ye ve 25’e düştüğünde ortam sesi ile müziğin dengesi yumuşak bir geçişle değişir. Kritik HAVA değerinin kontrastı artırıldı.
+- Sonsuz Nöbet’te sabah bülteni bugünün, gün sonu raporu yarının doz sınırını gösterir. Her ikisinde de en iyi gününü ve doğru karar rekorunu görebilirsin.
+- Ses seviyeleri yeniden dengelendi. Altı MP3, oyun kuralları, kayıtlar ve sekiz hikâye başarımı korundu.
+
+**EN**
+
+- The balance between bunker ambience and music shifts gently when AIR reaches 50 and 25. The critical AIR reading now has higher contrast.
+- In Endless Shift, the morning bulletin shows today’s radiation limit and the evening report shows tomorrow’s. Both show your best day and your record for correct decisions.
+- Audio levels have been rebalanced. The six MP3s, game rules, saves and eight story achievements carry over unchanged.
+
 ## v1.1.0 · Hava ve Sonsuz Nöbet / Air and Endless Shift
 
 **TR**

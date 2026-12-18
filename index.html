@@ -7,9 +7,9 @@
   <meta name="description" content="Kuzey Sığınağı'nda beş gün, otuz kişi. Telsizi dinle, belgeleri incele, radyasyonu ölç ve kapıdan kimin geçeceğine karar ver.">
   <title>Sınır Kontrolü: 2048</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23212625' d='M0 0H60V60H0Z'/%3E%3Cpath fill='%23eab36e' d='M5 48L30 6 55 48H39V32H21V48Z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1.1.0">
-  <script src="audio/manifest.js?v=1.1.0" defer></script>
-  <script src="game.js?v=1.1.0" defer></script>
+  <link rel="stylesheet" href="style.css?v=1.1.1">
+  <script src="audio/manifest.js?v=1.1.1" defer></script>
+  <script src="game.js?v=1.1.1" defer></script>
 </head>
 <body data-air="normal">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -244,7 +244,7 @@
         <span id="menu-sound-label"></span>
       </button>
     </div>
-    <small class="build">v1.1.0</small>
+    <small class="build">v1.1.1</small>
   </section>
   <div id="console" tabindex="-1" hidden>
     <header class="topbar steel">
@@ -393,13 +393,18 @@
         <div class="band" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
         <div class="air-date"><b id="radio-date"></b><span>FM 96.4</span></div>
         <p id="radio-text"></p>
+        <dl id="radioEndless" class="shift-stats" hidden>
+          <div><dt data-i18n="limitToday"></dt><dd id="radioLimit"></dd></div>
+          <div><dt data-i18n="bestDay"></dt><dd id="radioBestDay"></dd></div>
+          <div><dt data-i18n="bestCorrect"></dt><dd id="radioBestCorrect"></dd></div>
+        </dl>
       </div>
       <footer><i class="screw"></i><span class="grille"></span>
         <button id="begin-shift" type="button"><span data-i18n="begin"></span><kbd>ENTER ↵</kbd></button>
         <i class="screw"></i></footer>
     </article>
   </section>
-  <section id="day-report" class="overlay" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
+  <section id="day-report" class="overlay" role="dialog" aria-modal="true" aria-labelledby="report-title" aria-describedby="report-note" hidden>
     <div class="sheet paper">
       <div class="sheet-top"><svg aria-hidden="true"><use href="#emblem"/></svg><div><span data-i18n="station"></span> / <span data-i18n="gate"></span><small id="report-subtitle"></small></div></div>
       <h2 id="report-title"></h2>
@@ -412,6 +417,11 @@
         <div><dt><span data-i18n="expenses"></span></dt><dd id="report-cost"></dd></div>
         <div><dt><span data-i18n="change"></span></dt><dd id="report-change"></dd></div>
         <div><dt><span data-i18n="net"></span></dt><dd id="report-net"></dd></div>
+      </dl>
+      <dl id="reportEndless" class="shift-stats" hidden>
+        <div><dt id="reportLimitLabel" data-i18n="limitTomorrow"></dt><dd id="reportLimit"></dd></div>
+        <div><dt data-i18n="bestDay"></dt><dd id="reportBestDay"></dd></div>
+        <div><dt data-i18n="bestCorrect"></dt><dd id="reportBestCorrect"></dd></div>
       </dl>
       <p id="report-note"></p>
       <div class="report-actions">
